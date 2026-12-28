@@ -1,0 +1,52 @@
+# Check a release
+
+Use the repository root with Node 22.12+, Python 3.10+, Chromium and FFmpeg. Set `CHROME` to the browser executable if needed. These checks generate their own test data and use local assets. The browser harness redirects the sample's Three.js CDN imports to the local npm copy.
+
+```sh
+npm install --no-save --no-package-lock three@0.170.0 playwright-core @napi-rs/canvas
+python3 -m pip install numpy pillow playwright
+S=plugins/jalaaapeno/skills/jalaaapeno
+python3 tools/package.py --check
+node tests/feel.mjs
+node tests/stack.mjs
+node tests/shorts.mjs
+PBR_BROWSER=1 python3 tests/pbr_test.py -v
+python3 tests/native.py
+```
+
+For the material render test, set `CHROME` explicitly on machines where Chromium lives outside /usr/bin. The native trace uses available C++17, Godot 4, Lua and Mono runtimes. Check the printed skips. Language tests alone cannot verify a build inside an editor.
+
+## Blender and Three.js
+
+Use a new output directory each time. Build a hinged cube in factory Blender, reimport it and exercise the animation and socket through the game kit.
+
+```sh
+D=$(mktemp -d)
+blender -b --factory-startup --python-exit-code 1 --python tests/rig.py --python "$S/scripts/blender_export.py" -- "$D/test.glb" --uv --rig --clip Idle --size 1 1 1
+node tests/rig.mjs "$D/test.glb"
+```
+
+## Game and capture
+
+Use a fresh browser profile. The door test saves an in-progress game inside that isolated profile. It verifies collision, key consumption and restoration across both current and older save formats.
+
+```sh
+D=$(mktemp -d)
+node "$S/scripts/playthrough.mjs" "$S/assets/index.html" 500 "$D/bot"
+doors=$(node -e 'console.log(JSON.stringify([["doors",0.1,require("node:fs").readFileSync("tests/doors.js","utf8")]]))')
+node "$S/scripts/check.mjs" "$S/assets/index.html" "$D/check" "$doors" 390x844 phone
+node "$S/scripts/film.mjs" "$S/assets/index.html" making "$D/making" 360x640 24 --stills --guides
+node "$S/scripts/film.mjs" "$S/assets/index.html" hype "$D/hype" 432x768 24 --tier=phone --stills
+```
+
+Expect FINISHED, zero problems and no text outside the safe area. Inspect the images and scrub a clean encode. The bot exercises gameplay and skips cutscenes. Test the opening, ending, actual hardware and target engine separately.
+
+To exercise the standalone canvas capture route without loading Three.js, use the same output directory.
+
+```sh
+node "$S/scripts/film.mjs" "$S/assets/stack.html" making "$D/layers" 360x640 24 --stills --guides
+node "$S/scripts/film.mjs" "$S/assets/stack.html" making "$D/layers.mp4" 540x960 24
+ffprobe -loglevel error -show_entries stream=width,height,codec_name,duration,nb_frames -of compact "$D/layers.mp4"
+```
+
+The demo lasts four seconds and contains 96 frames at this rate.

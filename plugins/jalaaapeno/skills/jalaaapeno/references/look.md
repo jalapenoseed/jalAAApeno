@@ -4,7 +4,7 @@
 
 | Name | What changes | Also do by hand |
 |---|---|---|
-| `snes` | 224 lines, 12 shades a channel, dither, no relief | fewer colours, big readable shapes, fixed camera. For real pixel sprites use a sprite-stacking skill |
+| `snes` | 224 lines, 12 shades a channel, dither, no relief | fewer colours, big readable shapes, fixed camera. For real slices use the included `sprite-stack.js` renderer |
 | `ps1` | 240 lines, 32 shades, dither, no relief, no occlusion | short fog, `cells` 60 to 90, few props |
 | `ps2` | 448 lines, faint relief, soft glow | plain interiors, strong colour per place |
 | `ps3` | 720 lines, full relief, muted colour, heavier vignette | wet ground, haze, one warm lamp |
@@ -28,7 +28,7 @@ Add one at a time and take the same picture before and after.
 | Step | In the kit |
 |---|---|
 | 1 Plain blocks | `stage.show('clay')` |
-| 2 Photoscans | `SURFACES`, or CC0 scans from Poly Haven or ambientCG with the licence noted |
+| 2 Reference-based materials | Compare multiple approved photos or scans. Author new maps using the materials guide, or write a project-specific `SURFACES` definition |
 | 3 Metal flake paint | `surface('paint', { flake: true })` |
 | 4 Cloth | `Cloth` |
 | 5 Reflections | `water()` mirrors the scene, everything else reflects the sky |

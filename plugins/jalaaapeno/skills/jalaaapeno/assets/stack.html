@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rally coupe · sprite stack turntable</title>
+<style>
+  body{margin:0;display:grid;place-items:center;height:100dvh;background:#0e192b;color:#f6edcd;font:600 17px system-ui;overflow:hidden}
+  canvas{image-rendering:pixelated;touch-action:none;cursor:grab}
+  canvas:active{cursor:grabbing}
+  button{font:inherit;background:#152c42;color:inherit;border:1px solid #467185;border-radius:2em;padding:.6em 1em}
+  nav{position:fixed;top:6%;display:flex;gap:8px}
+  nav[hidden]{display:none}
+</style>
+<canvas width="72" height="128" aria-label="A red rally coupe. Drag to rotate."></canvas>
+<nav><button id="spin">Pause</button><button id="split">Separate layers</button></nav>
+<script type="module">
+import {drawStacks, makeRacer} from './sprite-stack.js'
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const coupe=makeRacer(), pieces=coupe.layers.map(layer=>({...coupe,layers:[layer]}))
+const film=new URLSearchParams(location.search).has('still')
+const state={angle:.6, spread:0, spinning:true, separate:false}
+const spin=document.getElementById('spin'), split=document.getElementById('split')
+function resize(){
+  const factor=film ? innerWidth/72 : Math.max(1, Math.floor(Math.min(innerWidth/72,innerHeight/128)))
+  canvas.style.width=72*factor+'px'
+  canvas.style.height=128*factor+'px'
+}
+resize()
+addEventListener('resize',resize)
+function draw(){
+  const x=film?32:36, y=70+Math.round(state.spread*6)
+  ctx.fillStyle='#0e192b'
+  ctx.fillRect(0,0,72,128)
+  for(let j=0;j<128;j++)for(let i=0;i<72;i++){
+    const r=Math.hypot(i-x,(j-y)*1.7)
+    if(r>32)continue
+    ctx.fillStyle=r<17?'#101c30':r<24?'#29465b':r<25?'#70c4bc':r<27?'#26405b':
+      r<28?'#192d43':r<29?'#32526b':'#112337'
+    ctx.fillRect(i,j,1,1)
+  }
+  const items=pieces.map((stack,i)=>({stack,x,y,z:i*(1+state.spread*2.3),angle:state.angle}))
+  drawStacks(ctx,items)
+}
+if (film) {
+  document.querySelector('nav').hidden=true
+  window.__shorts={
+    world:{name:'Rally coupe'},
+    plans:{
+      making:{bpm:120,shots:[
+        {time:4,text:'Ten pixel slices',frame(g,t,u){state.spread=Math.sin(Math.PI*u);state.angle=.6+u*1.1}},
+        {time:4,text:'One rotating car',frame(g,t,u){state.spread=0;state.angle=1.7+u*Math.PI*2}}
+      ]},
+      hype:{bpm:120,shots:[{time:8,text:'Rally coupe',frame(g,t,u){state.angle=.6+u*Math.PI*2}}]}
+    },
+    render:draw
+  }
+  draw()
+  window.__ready=true
+} else {
+  spin.onclick=()=>{state.spinning=!state.spinning;spin.textContent=state.spinning?'Pause':'Spin'}
+  split.onclick=()=>{state.separate=!state.separate;split.textContent=state.separate?'Assemble':'Separate layers'}
+  let anchor, last
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);anchor=e.clientX}
+  canvas.onpointermove=e=>{
+    if(canvas.hasPointerCapture(e.pointerId)){state.angle+=(e.clientX-anchor)*.02;anchor=e.clientX}
+  }
+  canvas.onlostpointercapture=()=>{anchor=undefined}
+  function tick(t){
+    const dt=Math.min(.05,(t-(last??t))*.001)
+    last=t
+    if(state.spinning && anchor===undefined)state.angle+=dt
+    state.spread+=(Number(state.separate)-state.spread)*(1-Math.exp(-10*dt))
+    draw()
+    requestAnimationFrame(tick)
+  }
+  requestAnimationFrame(tick)
+}
+</script>
+</html>

@@ -1,78 +1,60 @@
 # jalAAApeno
 
-One idea in, a finished small game out. A skill for Claude, by Jalapeño Seed Productions.
+A game production skill for Claude by Jalapeño Seed Productions. Start with a playable adventure, build rotating pixel art, or bring an existing game in for a focused polish pass.
 
-![Gameplay from the sample game, Low Water](previews/trailer.gif)
+![Low Water shots with the new caption placement](previews/shorts.jpg)
 
-[Watch the trailer with sound](previews/trailer.mp4)
+## Version 0.2.0
 
-Most one-shot games look cheap because the AI has to invent a renderer, a character and a combat system in the same breath. jalAAApeno brings those along, so the effort goes into the story, the place and the feel.
-
-## What you get from one sentence
-
-- **Design:** GDD, story, lore, and image prompts for modular characters, clothing and props
-- **People:** smooth skinned characters grown in code, with faces, planted feet, swappable clothes and a character creator
-- **World:** terrain, weather, water, trees, cloth in the wind, and houses you can walk into
-- **Play:** quests, dialogue, loot, melee and guns, enemies that warn before they strike, saves
-- **Feel:** coyote time, input buffering, hitstop, and hints that appear only when you are stuck
-- **Screens:** logo, splash, loading, title, settings, bag, cutscenes and an ending
-- **Films:** a 9:16 hype trailer and a 9:16 making-of, both shot inside the game
-
-![Dialogue, an interior, a fight and the bodycam look](previews/game.jpg)
-
-## Looks
-
-`snes` `ps1` `ps2` `ps3` `ps5` `bodycam`. Switch any time in the settings. They are style filters over the same models, not a claim about any console.
-
-![Wireframe, clay, normals, blown-up character, depth, shade and each look](previews/making-of.jpg)
+- **Game feel is included.** Play the core action, score nine checks, address the weakest three and replay. The [complete pass](plugins/jalaaapeno/skills/jalaaapeno/references/game-feel.md) includes 12 genres, TypeScript helpers, accessibility, realism and the blind photo comparison. No second skill install is required.
+- **Original materials.** Work from orthographic views, fine detail, relief, wear and multi-view evidence. Use Gaussian splats as a spatial reference where available. Have the AI author new maps for the game. The [packer and loader](plugins/jalaaapeno/skills/jalaaapeno/references/materials.md) handle normal conventions, height, bump, occlusion, roughness and metalness. No personal texture library is included.
+- **True sprite stacks.** [Build a rotating sprite](plugins/jalaaapeno/skills/jalaaapeno/references/sprite-stacking.md) from stacked slices or aligned views. The separate 3D looks are `snes`, `ps1`, `ps2`, `ps3`, `ps5` and `bodycam`.
+- **Production tools.** Follow the optional [Asset Forge workflow](plugins/jalaaapeno/skills/jalaaapeno/references/production.md), export and reimport GLBs in Blender, then use the Unreal Editor importer or [native movement helpers](plugins/jalaaapeno/skills/jalaaapeno/references/engines.md) for Unreal, Unity, Godot and Roblox.
+- **Controls and camera.** The sample has radial touch steering, cancellation and sustained-load resolution scaling. The [motion guide](plugins/jalaaapeno/skills/jalaaapeno/references/motion.md) covers launch momentum, framing opponents on phones, spatial sound, layered particles and replay checks.
+- **Portrait trailers.** Gameplay and making-of captures support [timed captions and review guides](plugins/jalaaapeno/skills/jalaaapeno/references/shorts.md). Keep the lower 35% clear of added text. The renderer also reserves room around the top and the right-side buttons.
 
 ## Install
 
-**Claude Code**
+For Claude Code, add the marketplace and install the plugin.
 
-```bash
+```sh
 claude plugin marketplace add jalapenoseed/jalAAApeno
 claude plugin install jalaaapeno@jalapenoseed-jalaaapeno
 ```
 
-**Claude app**
+For the Claude app, download [jalaaapeno.zip](jalaaapeno.zip) and upload it where you manage skills. The archive uses the same [SKILL.md](plugins/jalaaapeno/skills/jalaaapeno/SKILL.md), scripts and references as the plugin.
 
-Download [`jalaaapeno.zip`](jalaaapeno.zip) and upload it where you manage your skills.
+## Try it
 
-## Use
+- “One shot me a game about a lighthouse keeper who steals ships.”
+- “MEGACOOK the ski jump. Keep my speed off the lip and show the same landing before and after.”
+- “Build a little courier van from pixel slices. Let me swap the roof rack and rotate it.”
+- “HYPERREALISM on the wet harbor wall. Make a modular corner and an end piece. Show what changes when it dries.”
+- “Make a 9:16 gameplay short and a making-of. Keep the subtitles above the username.”
 
-- "One shot me a game about a lighthouse keeper who steals ships."
-- "jalAAApeno this prototype. Bodycam look."
-- "Make me a PS1 style horror game in a car wash."
+See the [game commands](plugins/jalaaapeno/skills/jalaaapeno/references/commands.md) for PREP, SWARM, BOSS, LOOP, CRITIC and the individual art, gameplay and performance checks.
 
-It checks which tools you have, says what is missing and how to get it, and builds either way.
+## Play Low Water
 
-## Play the sample
+The included browser game features a flooded valley, two interiors, modular characters, combat, loot, dialogue, a quest and saves.
 
-```bash
+```sh
 cd plugins/jalaaapeno/skills/jalaaapeno/assets
 npx serve
 ```
 
-Open the address it prints. WASD to move, F to hit, Space to jump, C to dodge, E to use, F2 for creator tools. On a phone, drag one side to walk and the other to look, and tap to hit.
+Open the printed address. For the rotating coupe demonstration, open `/stack.html` on the same server. [Watch the four-second demo](previews/sprite-stack.mp4) or drag the car and use **Separate layers** to inspect the slices.
 
-## Check a game
+Use WASD to move, F to attack, Space to jump, C to dodge, E to interact and F2 for creator tools. On touchscreens, drag to walk or look and tap to strike. The web sample imports Three.js from a CDN. For local testing, install Three.js r170 and Playwright Core as described in [the test guide](tests/README.md).
 
-Run these in your game's folder, after `npm i three@0.170.0 playwright-core`:
+![Dialogue, interior, combat and bodycam](previews/game.jpg)
 
-| Script | What it does |
-|---|---|
-| `doctor.mjs` | Lists the tools you have and how to get the rest |
-| `check.mjs` | Takes screenshots and reports errors |
-| `playthrough.mjs` | A bot plays the quest from start to finish |
-| `film.mjs` | Shoots the 9:16 films. Needs ffmpeg |
-| `bundle.mjs` | Packs the game's code into one HTML file |
+[Original sample trailer with sound](previews/trailer.mp4) · [Original making-of frames](previews/making-of.jpg). These archived previews predate the updated Shorts layout.
 
-## Not there yet
+## Scope and validation
 
-- Speed has not been measured on a real graphics card or phone.
-- Faces and bodies are good for pure code. Better ones need outside models, and rigged GLB import has had only a basic test.
-- `snes` is a filter, not true pixel art.
-- Only the browser version is ready-made. Unreal, Godot, Unity and Roblox have a guide.
+The browser adventure is ready to run. The native targets include starter code and integration instructions. They still require their engines, projects, scene setup and platform tests. Asset Forge and Blender are optional external tools. Material packing uses Python with NumPy and Pillow. The AI or an artist creates the input maps. The packer converts and checks them. A generated volume needs inspection for hidden cavities and alignment. The Blender fixture exercises a small rig. Test each production character and clip in the target game. Real GPU and phone performance are unmeasured.
 
-Third-party notices are in [CREDITS.md](CREDITS.md).
+To rebuild the upload, run `python3 tools/package.py` from the repository root. Use `python3 tools/package.py --check` to verify the ZIP against the source tree. The packaging allowlist excludes generated media, research inputs, tests and repository previews.
+
+[Credits and notices](CREDITS.md)

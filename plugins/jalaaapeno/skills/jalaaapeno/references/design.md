@@ -31,7 +31,7 @@ Before you write it: list the five ideas anybody would have, and use none of the
 
 ## Image sheets, for Nano Banana or any other image tool
 
-One sheet for one job. Modular means every piece can be cut out and used alone, so ask for clear space round each one. Keep one style line and paste it into every prompt.
+Start from the multi-view evidence and scale ledger in the materials guide. Make original art from the observations. One sheet for one job. Modular means every piece can be cut out and used alone, so ask for clear space round each one. Keep one style line and paste it into every prompt.
 
 **Style line:** `<look>, <three colours>, neutral grey background, even soft light, no text, no logos, nothing cropped`
 
@@ -39,7 +39,7 @@ One sheet for one job. Modular means every piece can be cut out and used alone, 
 2. **Wardrobe:** "The same character's clothes laid out as separate pieces, one to a cell: hat, coat, shirt, trousers, boots, gloves, belt, pack. Each shown empty as if worn, front and back. <style line>"
 3. **Face:** "The same face: neutral, talking, pain, joy, eyes closed. Front view. <style line>"
 4. **Props:** "Nine separate objects from <place>, one to a cell, three-quarter view, same scale. <style line>"
-5. **Material:** "Flat photograph straight down on <material>, 1 metre across, even overcast light, no shadows, no objects." Check that it tiles.
+5. **Material:** "Flat photograph straight down on <material>, 1 metre across, even overcast light, no shadows, no objects." Use this as a study. Author matching albedo, height, bump and surface masks, then check the assembled tile in motion.
 6. **Key frame:** "Film still: <the one picture this game is for>, <hour>, <lens>."
 
 Check hands, seams, straps that go nowhere, and that front and back agree. Use the finished turnaround as the reference picture for sheets 2 and 3, so it stays the same person.

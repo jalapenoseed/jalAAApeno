@@ -175,7 +175,7 @@ void main(){ float ph=(vUv.x-.5)*6.28318,th=(vUv.y-.5)*3.14159; vec3 d=vec3(cos(
     this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.16, 0.55, 1.4); this.bloom.renderToScreen = false;
     this.meterMat = shader('varying vec2 vUv; uniform sampler2D t; void main(){ vec3 c=vec3(0.); for(int i=0;i<16;i++) c+=log2(vec3(1e-4)+dot(texture2D(t,vUv+(vec2(float(i%4),float(i/4))-1.5)/48.).rgb,vec3(.2126,.7152,.0722))); gl_FragColor=vec4(vec3(c.x/16./20.+.7),1.); }', { t: { value: this.comp.texture } });
     this.outMat = shader(`varying vec2 vUv; uniform sampler2D t; uniform vec4 lens; uniform float ev,contrast,sat,vig,grain,frame,flash; uniform vec3 tint; uniform vec2 px; void main(){ vec2 z=vUv-.5, uv=vUv; if(lens.x>0.){ float a=px.y/px.x; vec2 y=z*vec2(max(a,1.),max(1./a,1.)); vec2 e=.5*vec2(max(a,1.),max(1./a,1.)); uv=.5+z*(1.+lens.x*dot(y,y))/(1.+lens.x*dot(e,e)); } vec3 c=texture2D(t,uv).rgb; if(lens.y>0.){ vec2 o=z*dot(z,z)*lens.y*8.; c.r=texture2D(t,uv+o).r; c.b=texture2D(t,uv-o).b; } if(lens.z<.5){ vec3 bl=.25*(texture2D(t,uv+vec2(px.x,0.)).rgb+texture2D(t,uv-vec2(px.x,0.)).rgb+texture2D(t,uv+vec2(0.,px.y)).rgb+texture2D(t,uv-vec2(0.,px.y)).rgb); c=max(c+clamp((c-bl)*.35,-.25*c,.25*c),0.); } c*=exp2(ev)*tint; vec2 q=vUv-.5; c*=1.-vig*smoothstep(.15,.75,dot(q,q)*2.); gl_FragColor=vec4(c+flash,1.);\n#include <tonemapping_fragment>\n float l=dot(gl_FragColor.rgb,vec3(.2126,.7152,.0722)); gl_FragColor.rgb=max(mix(vec3(l),gl_FragColor.rgb,sat),0.); gl_FragColor.rgb=pow(gl_FragColor.rgb/.18,vec3(contrast))*.18;\n#include <colorspace_fragment>\n gl_FragColor.rgb+=(fract(52.98*fract(dot(gl_FragCoord.xy+frame*5.588,vec2(.0671,.00584))))-.5)*grain; if(lens.z>.5){ vec2 q=floor(vUv/px); float b=mod(q.x,2.)*2.+mod(q.y,2.)*3.-4.*mod(q.x,2.)*mod(q.y,2.)*.5; gl_FragColor.rgb=floor(gl_FragColor.rgb*lens.z+(b/4.-.35)*lens.w*.7+.5)/lens.z; } }`, { t: { value: this.comp.texture }, ev: { value: 0 }, contrast: { value: 1 }, sat: { value: 1 }, vig: { value: 0 }, grain: { value: 0 }, frame: cam.frame, flash: { value: 0 }, tint: { value: col('#fff') }, lens: { value: new THREE.Vector4() }, px: { value: new THREE.Vector2() } }, { toneMapped: true });
-    this.setSky({}); this.resize(); addEventListener('resize', () => this.resize()); this.late = 0;
+    this.setSky({}); this.resize(); addEventListener('resize', () => this.resize()); this.pacing = new FramePacer();
   }
   /** hour 0..24, haze 1 clean .. 8 thick, cover 0..1 clouds, ground: colour below the horizon, turn: which way the sun stands (radians) */
   setSky({ hour = 17.2, haze = 1.6, cover = 0.45, ground = '#4a4538', turn = 0.6, seed = 3 }) {
@@ -186,7 +186,14 @@ void main(){ float ph=(vUv.x-.5)*6.28318,th=(vUv.y-.5)*3.14159; vec3 d=vec3(cos(
   }
   resize() { const w = innerWidth, h = innerHeight, full = Math.min(devicePixelRatio || 1, Math.sqrt(this.tier.pixels / (w * h))), r = this.look?.lines ? Math.min(full, this.look.lines / Math.min(w, h)) : full * this.scaleNow, W = Math.max(2, Math.round(w * r)), H = Math.max(2, Math.round(h * r)); this.gl.setPixelRatio(1); if (this.look?.lines) this.gl.setSize(Math.round(w * full), Math.round(h * full), false); else this.gl.setSize(W, H, false); this.main.setSize(W, H); this.comp.setSize(W, H); this.half.setSize(W >> 1, H >> 1); this.bloom.setSize(W, H); this.airMat.uniforms.px.value.set(2 / W, 2 / H); this.outMat.uniforms.px.value.set(1 / W, 1 / H); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.W = W; this.H = H; }
   /** a camera cut: forget motion blur and set the exposure at once */
-  cut() { this.fresh = true; this.meterNow = true; }
+  cut() {
+    this.fresh = true; this.meterNow = true;
+    if (this.pacing?.restore && this.scaleNow < 1) {
+      this.scaleNow = Math.min(1, this.scaleNow * 1.1);
+      this.pacing.reset();
+      this.resize();
+    }
+  }
   render(dt = 1 / 60) {
     const { gl, camera: c, sun, cam } = this; gl.info.reset(); cam.frame.value = (cam.frame.value + 1) % 64; c.updateMatrixWorld(); this.dome.position.copy(c.position);
     const s = this.shadowSize, t = this.focus, step = (2 * s) / this.tier.shadow, L = this.dir; { const x = V(0, 1, 0).cross(L).normalize(), y = L.clone().cross(x), q = [x, y].map((a) => Math.round(t.dot(a) / step) * step); const p = L.clone().multiplyScalar(t.dot(L)).addScaledVector(x, q[0]).addScaledVector(y, q[1]); sun.target.position.copy(p); sun.position.copy(p).addScaledVector(L, 120); } const k = sun.shadow.camera; if (k.right !== s) { k.left = k.bottom = -s; k.right = k.top = s; k.near = 1; k.far = 260; k.updateProjectionMatrix(); }
@@ -197,8 +204,12 @@ void main(){ float ph=(vUv.x-.5)*6.28318,th=(vUv.y-.5)*3.14159; vec3 d=vec3(cos(
     if (this.meterNow || cam.frame.value % 12 === 0) { pass(gl, this.meterMat, this.meterRT); gl.readRenderTargetPixels(this.meterRT, 0, 0, 12, 12, this.meterPx); let a = 0, n = 0; for (let j = 0; j < 12; j++) for (let i = 0; i < 12; i++) { const w = 1.3 - Math.hypot(i - 5.5, j - 5) / 7.5; a += w * (this.meterPx[(j * 12 + i) * 4] / 255 - 0.7) * 20; n += w; } this.want = clamp((Math.log2(this.key) - a / n) * 0.8, -3, this.night ? 3.2 : 3); if (this.meterNow) { this.ev = this.want; this.meterNow = false; } }
     this.ev = ease(this.ev, this.want ?? 0, this.adapt, dt); const o = this.outMat.uniforms, g = this.grade; o.ev.value = this.ev + (this.night ? -0.9 : 0); o.contrast.value = g.contrast; o.sat.value = g.saturation; o.vig.value = g.vignette; o.grain.value = g.grain; o.tint.value.copy(g.tint); const y = this.look; if (y) o.lens.value.set(y.barrel, y.fringe, y.steps, y.dither); o.flash.value = this.flash ?? 0; pass(gl, this.outMat, null);
   }
-  /** lowers the resolution when frames come late, raises it when they stop */
-  pace(ms) { this.late = ease(this.late, ms > 21 ? 1 : 0, 0.02 * ms, 1); this.held = (this.held ?? 0) + ms; if (this.held < 2500) return; if (this.late > 0.5 && this.scaleNow > 0.55) { this.scaleNow *= 0.86; this.resize(); this.held = 0; } else if (this.late < 0.02 && this.scaleNow < 1 && this.held > 9000) { this.scaleNow = Math.min(1, this.scaleNow * 1.1); this.resize(); this.held = 0; } }
+  // Leave CSS and input at native resolution. Recover detail between shots.
+  pace(ms) {
+    if (this.look?.lines || !this.pacing.observe(ms)) return;
+    const next = Math.max(0.55, this.scaleNow * 0.86);
+    if (next < this.scaleNow) { this.scaleNow = next; this.resize(); }
+  }
 }
 
 // ---------------------------------------------------------------- ground, grass, trees, rocks, water
@@ -351,11 +362,44 @@ export class Puffs {
 }
 
 // ---------------------------------------------------------------- hands, ears, feel, time
+/** Use sustained load. No changes for a single expensive frame or a background tab. */
+export class FramePacer {
+  constructor() { this.reset(); }
+  reset() { this.ms = this.n = this.late = 0; this.restore = false; }
+  observe(ms) {
+    if (!Number.isFinite(ms) || ms <= 0 || ms > 250) { this.reset(); return false; }
+    this.ms += ms;
+    this.n++;
+    this.late += Number(ms > 21);
+    if (this.n >= 90 && this.ms >= 3000) {
+      const ratio = this.late / this.n;
+      this.reset();
+      this.restore = ratio < 0.02;
+      return ratio > 0.5;
+    }
+    return false;
+  }
+}
+
+// Keep the direction of diagonal movement through the dead zone and at full travel.
+export function touchStick(dx, dy, ageMs, radius = 58) {
+  const distance = Math.hypot(dx, dy);
+  if (distance === 0) return { x: 0, y: 0 };
+  const travel = clamp((distance / radius - 0.045) / 0.955);
+  const gain = travel ** 1.22 * (0.5 + 0.5 * clamp(ageMs / 70)) / distance;
+  return { x: dx * gain, y: dy * gain };
+}
+
 /** keys, mouse, touch and pad as one thing. move: {x, y} -1..1. pressed('jump') remembers a press for 120 ms */
 export class Hands {
-  constructor(el, map = { jump: ['Space'], act: ['KeyE', 'Enter'], hit: ['KeyF', 'Mouse0'], dodge: ['KeyC', 'ControlLeft', 'Mouse2'], run: ['ShiftLeft', 'ShiftRight'], heal: ['KeyQ'], bag: ['KeyI', 'Tab'], swap: ['KeyX'], pause: ['Escape', 'KeyP'] }) { this.map = map; this.down = new Set(); this.when = {}; this.move = { x: 0, y: 0 }; this.turn = { x: 0, y: 0 }; this.mirror = false; this.touches = new Map(); this.kind = 'keys'; this.clock = 0; const hit = (c) => { this.down.add(c); for (const k in map) if (map[k].includes(c)) this.when[k] = this.clock; }; addEventListener('keydown', (e) => { if (e.repeat) return; this.kind = 'keys'; hit(e.code); if (/^(Arrow|Space|Tab)/.test(e.code)) e.preventDefault(); }); addEventListener('keyup', (e) => this.down.delete(e.code)); addEventListener('blur', () => { this.down.clear(); this.touches.clear(); }); el.style.touchAction = 'none'; el.addEventListener('contextmenu', (e) => e.preventDefault());
-    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { this.drag = true; hit('Mouse' + e.button); return; } this.kind = 'touch'; const left = e.clientX < innerWidth / 2; this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), walk: left !== this.mirror && ![...this.touches.values()].some((q) => q.walk) }); }); addEventListener('pointermove', (e) => { const t = this.touches.get(e.pointerId); if (!t) { if (document.pointerLockElement || this.drag) { this.turn.x += e.movementX; this.turn.y += e.movementY; } return; } if (!t.walk) { this.turn.x += (e.clientX - t.x) * 1.6; this.turn.y += (e.clientY - t.y) * 1.6; } t.x = e.clientX; t.y = e.clientY; }); const up = (e) => { if (e.pointerType !== 'touch') { this.drag = false; this.down.delete('Mouse' + e.button); return; } const t = this.touches.get(e.pointerId); this.touches.delete(e.pointerId); if (!t || t.walk) return; const dx = e.clientX - t.x0, dy = e.clientY - t.y0, ms = performance.now() - t.t; if (ms < 260 && Math.hypot(dx, dy) < 14) this.when.hit = this.clock; else if (ms < 320 && dy < -45 && Math.abs(dy) > Math.abs(dx)) this.when.jump = this.clock; else if (ms < 320 && Math.hypot(dx, dy) > 45) this.when.dodge = this.clock; }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }
-  read(dt) { this.clock += dt; const D = this.down, k = (...c) => (c.some((x) => D.has(x)) ? 1 : 0); let x = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'), y = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'); for (const t of this.touches.values()) if (t.walk) { const r = 58; x = clamp((t.x - t.x0) / r, -1, 1); y = clamp((t.y0 - t.y) / r, -1, 1); } const pad = navigator.getGamepads?.().find?.((p) => p?.connected); if (pad) { const z = (v) => (Math.abs(v) < 0.14 ? 0 : v); if (z(pad.axes[0]) || z(pad.axes[1])) { x = pad.axes[0]; y = -pad.axes[1]; this.kind = 'pad'; } this.turn.x += z(pad.axes[2] ?? 0) * 900 * dt; this.turn.y += z(pad.axes[3] ?? 0) * 600 * dt; ['jump', 'dodge', 'hit', 'act', '', 'heal', '', 'hit', 'bag', 'pause', 'run', '', 'swap'].forEach((n, i) => { const on = pad.buttons[i]?.pressed; if (on && !this['p' + i]) this.when[n] = this.clock; this['p' + i] = on; }); } const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.move.x = x; this.move.y = y; this.force = Math.min(l, 1); }
+  constructor(el, map = { jump: ['Space'], act: ['KeyE', 'Enter'], hit: ['KeyF', 'Mouse0'], dodge: ['KeyC', 'ControlLeft', 'Mouse2'], run: ['ShiftLeft', 'ShiftRight'], heal: ['KeyQ'], bag: ['KeyI', 'Tab'], swap: ['KeyX'], pause: ['Escape', 'KeyP'] }) { this.map = map; this.down = new Set(); this.when = {}; this.move = { x: 0, y: 0 }; this.turn = { x: 0, y: 0 }; this.mirror = false; this.touches = new Map(); this.kind = 'keys'; this.clock = 0; const hit = (c) => { this.down.add(c); for (const k in map) if (map[k].includes(c)) this.when[k] = this.clock; }; addEventListener('keydown', (e) => { if (e.repeat) return; this.kind = 'keys'; hit(e.code); if (/^(Arrow|Space|Tab)/.test(e.code)) e.preventDefault(); }); addEventListener('keyup', (e) => this.down.delete(e.code)); const release = () => {
+      this.down.clear(); this.touches.clear(); this.drag = false; this.when = {};
+      this.turn.x = this.turn.y = this.move.x = this.move.y = this.force = 0;
+    };
+    addEventListener('blur', release);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) release(); }); el.style.touchAction = 'none'; el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { this.drag = true; hit('Mouse' + e.button); return; } this.kind = 'touch'; const left = e.clientX < innerWidth / 2; this.touches.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), walk: left !== this.mirror && ![...this.touches.values()].some((q) => q.walk) }); }); addEventListener('pointermove', (e) => { const t = this.touches.get(e.pointerId); if (!t) { if (document.pointerLockElement || this.drag) { this.turn.x += e.movementX; this.turn.y += e.movementY; } return; } if (!t.walk) { this.turn.x += (e.clientX - t.x) * 1.6; this.turn.y += (e.clientY - t.y) * 1.6; } t.x = e.clientX; t.y = e.clientY; }); const up = (e) => { if (e.pointerType !== 'touch') { this.drag = false; this.down.delete('Mouse' + e.button); return; } const t = this.touches.get(e.pointerId); this.touches.delete(e.pointerId); if (!t || t.walk || e.type === 'pointercancel') return; const dx = e.clientX - t.x0, dy = e.clientY - t.y0, ms = performance.now() - t.t; if (ms < 260 && Math.hypot(dx, dy) < 14) this.when.hit = this.clock; else if (ms < 320 && dy < -45 && Math.abs(dy) > Math.abs(dx)) this.when.jump = this.clock; else if (ms < 320 && Math.hypot(dx, dy) > 45) this.when.dodge = this.clock; }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }
+  read(dt) { this.clock += dt; const D = this.down, k = (...c) => (c.some((x) => D.has(x)) ? 1 : 0); let x = k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft'), y = k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown'); for (const t of this.touches.values()) if (t.walk) { ({ x, y } = touchStick(t.x - t.x0, t.y0 - t.y, performance.now() - t.t)); } const pad = navigator.getGamepads?.().find?.((p) => p?.connected); if (pad) { const z = (v) => (Math.abs(v) < 0.14 ? 0 : v); if (z(pad.axes[0]) || z(pad.axes[1])) { x = pad.axes[0]; y = -pad.axes[1]; this.kind = 'pad'; } this.turn.x += z(pad.axes[2] ?? 0) * 900 * dt; this.turn.y += z(pad.axes[3] ?? 0) * 600 * dt; ['jump', 'dodge', 'hit', 'act', '', 'heal', '', 'hit', 'bag', 'pause', 'run', '', 'swap'].forEach((n, i) => { const on = pad.buttons[i]?.pressed; if (on && !this['p' + i]) this.when[n] = this.clock; this['p' + i] = on; }); } const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } this.move.x = x; this.move.y = y; this.force = Math.min(l, 1); }
   held(n) { return (this.map[n] ?? []).some((c) => this.down.has(c)); }
   /** uses the press up. window: seconds that it is remembered */
   pressed(n, window = 0.12) { if (this.when[n] !== undefined && this.clock - this.when[n] <= window) { delete this.when[n]; return true; } return false; }
@@ -380,6 +424,6 @@ export class Ears {
 export function run({ stage, step, draw, hands, feel, api = {} }) {
   const H = 1 / 120, still = new URLSearchParams(location.search).has('still'); let acc = 0, last = 0, time = 0;
   const frame = (dt, paint = true) => { hands?.read(dt); const d = feel ? feel.step(dt) : dt; acc = Math.min(acc + d, 0.1); while (acc >= H) { acc -= H; time += H; G.uTime.value = time; step(H, time); } if (paint) { draw(dt, time, acc / H); stage.render(dt); } };
-  const loop = (t) => { const ms = Math.min(t - last, 100); last = t; if (ms > 0) { frame(ms / 1000); stage.pace(ms); } requestAnimationFrame(loop); };
+  const loop = (t) => { const ms = t - last; last = t; if (ms > 0) { frame(Math.min(ms, 100) / 1000); stage.pace(ms); } requestAnimationFrame(loop); };
   window.__game = { ...api, stage, frame, film(dt) { frame(dt); }, advance(s) { const n = Math.max(1, Math.round(s * 60)); for (let i = 0; i < n; i++) { frame(1 / 60, false); draw(1 / 60, time, 0); } stage.cut(); stage.render(1 / 60); }, get time() { return time; } }; if (still) { window.__game.advance(0.1); } else requestAnimationFrame((t) => { last = t; loop(t); }); window.__ready = true;
 }

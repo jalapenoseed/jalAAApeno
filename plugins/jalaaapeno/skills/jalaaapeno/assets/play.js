@@ -17,7 +17,7 @@ export class Solids {
 }
 
 // ---------------------------------------------------------------- rooms you can walk into
-/** a house: { x, z, turn, w, d, h, wall, roof, floor, door: 0..1 along the front, windows, tint, lamp }. Everything inside is placed with inside(x, y, z) */
+/** a house: { id, x, z, turn, w, d, h, wall, roof, floor, door: 0..1 along the front, windows, tint, lamp }. Everything inside is placed with inside(x, y, z) */
 export function house(G, o) {
   const { stage, solids } = G, { x, z, turn = 0, w = 7, d = 6, h = 2.6, wall = 'brick', tint, roof = 'wood', roofTint = '#5a4a3c', floor = 'wood', door = 0.5, doorW = 1.05, windows = true, lamp = '#ffb46a', gable = 1.5 } = o, y = o.y ?? Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => solids.at(x + a * w * 0.5, z + b * d * 0.5))) + 0.06, g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = turn; stage.scene.add(g); const c = Math.cos(turn), s = Math.sin(turn), to = (a, b, q) => V(x + a * c + q * s, y + b, z - a * s + q * c), T = 0.24, W = surface(wall, { world: true, tint, dirt: 0.7, dirtAt: y }), I = surface('concrete', { world: true, tint: o.inside ?? '#d8c7a8' }), F = surface(floor, { world: true }), R = surface(roof, { tint: roofTint }), D = surface('wood', { tint: '#8a6a4c' });
   const add = (gw, gh, gd, px, py, pz, m, solid = true, r = 0.015) => { const q = new THREE.Mesh(block(gw, gh, gd, r), m); q.position.set(px, py, pz); q.castShadow = q.receiveShadow = true; g.add(q); if (solid) { const p = to(px, py, pz); q.userData.solid = solids.box(p.x, p.y, p.z, gw, gh, gd, turn); } return q; };
@@ -28,7 +28,17 @@ export function house(G, o) {
   for (const [a, b, y0, y1] of [...win(w).filter(([a, b]) => b < dx - 0.15 || a > dx + doorW + 0.15)]) { add(0.05, y1 - y0, 0.07, (a + b) / 2, (y0 + y1) / 2, d / 2 - T / 2, D, false); add(b - a, 0.05, 0.07, (a + b) / 2, (y0 + y1) / 2, d / 2 - T / 2, D, false); add(b - a + 0.2, 0.06, 0.2, (a + b) / 2, y0, d / 2 + 0.02, D, false); }
   const hinge = new THREE.Group(); hinge.position.set(dx, 0, d / 2 - T / 2); g.add(hinge); const leaf = new THREE.Mesh(block(doorW - 0.02, 2.05, 0.06, 0.01), D); leaf.position.set(doorW / 2, 1.03, 0); leaf.castShadow = leaf.receiveShadow = true; const knob = new THREE.Mesh(new THREE.SphereGeometry(0.035, 14, 10), surface('metal', { tint: '#c9a45a' })); knob.position.set(doorW - 0.12, 1.02, 0.06); hinge.add(leaf, knob); const dp = to(dx + doorW / 2, 1, d / 2 - T / 2), dsolid = solids.box(dp.x, dp.y, dp.z, doorW, 2, 0.12, turn); let open = 0, goal = 0;
   const L = new THREE.PointLight(lamp, 9, 9, 1.7); L.position.set(0, h - 0.55, 0); g.add(L); const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 10), new THREE.MeshBasicMaterial({ color: K.THREE.Color ? new THREE.Color(lamp).multiplyScalar(6) : lamp })); bulb.position.copy(L.position); g.add(bulb);
-  const H = { group: g, y, to, turn, light: L, add, door: { at: dp, locked: o.locked ?? null, get open() { return goal > 0; }, toggle() { goal = goal ? 0 : 1; dsolid.off = !!goal; G.ears.play({ tone: 130, to: 80, noise: 0.5, cut: 700, time: 0.35, gain: 0.3 }); } }, has(p) { const a = p.x - x, b = p.z - z, u = a * c - b * s, v = a * s + b * c; return Math.abs(u) < w / 2 && Math.abs(v) < d / 2 && p.y > y - 1 && p.y < y + h; } }; G.tick.push((dt) => { open = ease(open, goal, 7, dt); hinge.rotation.y = -open * 1.75; }); G.houses.push(H);
+  const H = { id: o.id ?? `house@${x},${z}`, group: g, y, to, turn, light: L, add, door: {
+    at: dp, locked: o.locked ?? null, get open() { return goal > 0; },
+    // Restore the hinge and collision immediately, without replaying the unlock event or sound.
+    restore(state) {
+      if (!state) return;
+      this.locked = state.locked ?? null;
+      open = goal = !this.locked && state.open ? 1 : 0;
+      dsolid.off = !!goal;
+      hinge.rotation.y = -open * 1.75;
+    },
+    toggle() { goal = goal ? 0 : 1; dsolid.off = !!goal; G.ears.play({ tone: 130, to: 80, noise: 0.5, cut: 700, time: 0.35, gain: 0.3 }); } }, has(p) { const a = p.x - x, b = p.z - z, u = a * c - b * s, v = a * s + b * c; return Math.abs(u) < w / 2 && Math.abs(v) < d / 2 && p.y > y - 1 && p.y < y + h; } }; G.tick.push((dt) => { open = ease(open, goal, 7, dt); hinge.rotation.y = -open * 1.75; }); G.houses.push(H);
   G.touchable({ at: dp, label: () => (H.door.locked && !G.has(H.door.locked) ? 'Locked' : H.door.open ? 'Close' : 'Open'), use: () => { if (H.door.locked && !G.has(H.door.locked)) { G.ears.play({ tone: 200, to: 160, noise: 0.6, cut: 1800, time: 0.12, gain: 0.25 }); G.say(o.lockedLine ?? 'It will not move.'); return; } if (H.door.locked) { G.take(H.door.locked); H.door.locked = null; } H.door.toggle(); G.emit('door', o.id); }, reach: 1.7 }); return H;
 }
 /** furniture and props, all from blocks with rounded edges. at: a point, turn */

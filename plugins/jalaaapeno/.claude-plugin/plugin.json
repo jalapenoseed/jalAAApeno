@@ -1,7 +1,22 @@
 {
   "name": "jalaaapeno",
-  "version": "0.1.0",
-  "description": "Turns one idea into a complete small 3D browser game: story, characters, interiors, loot, combat, quests, sound, menus, cutscenes and 9:16 trailers.",
-  "author": { "name": "Jalapeño Seed Productions", "url": "https://github.com/jalapenoseed" },
-  "keywords": ["gamedev", "one-shot", "threejs", "procedural", "character-creator", "trailer"]
+  "version": "0.2.0",
+  "description": "Build and polish games with integrated game feel, original PBR workflows, sprite stacks, Blender checks, native movement adapters and portrait trailers.",
+  "author": {
+    "name": "Jalapeño Seed Productions",
+    "url": "https://github.com/jalapenoseed"
+  },
+  "keywords": [
+    "gamedev",
+    "one-shot",
+    "threejs",
+    "procedural",
+    "character-creator",
+    "trailer",
+    "game-feel",
+    "sprite-stacking",
+    "pbr",
+    "blender",
+    "jalapenoscript"
+  ]
 }

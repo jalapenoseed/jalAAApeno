@@ -31,7 +31,7 @@ Units are metres, seconds and radians. Y is up. People face +Z when `turn` is 0.
 
 ## Places
 
-- `house(G, { id, x, z, turn, w, d, h, wall, tint, roof, floor, inside, door 0-1, windows, lamp, locked: 'itemId', lockedLine })` returns `{ to(x, y, z), door, turn, light }`. `to` turns a point in the room into a point in the world. The front with the door faces +Z before `turn`.
+- `house(G, { id, x, z, turn, w, d, h, wall, tint, roof, floor, inside, door 0-1, windows, lamp, locked: 'itemId', lockedLine })` returns `{ to(x, y, z), door, turn, light }`. `to` turns a point in the room into a point in the world. The front with the door faces +Z before `turn`. Use a persistent unique ID per building to restore its door, lock and collision after a save. Set objectives to the actual door, then the interior object when the route opens.
 - `prop(G, 'table' | 'chair' | 'shelf' | 'bed' | 'crate' | 'stove', at, turn, { tint })`. Add kinds to `PROPS`: rows of `[w, h, d, x, y, z, material]`.
 - `G.chest(at, table, turn, id)`, `G.item(id, at)`, `G.touchable({ id, at, label, reach, once, use, already, breaks })`. `already` puts a used thing right after loading a save.
 - `surface(name, { tint, scale, world, over, dirt, dirtAt, thru, thin, flake, sway, vertexColors })`. `world: true` for whatever never moves. Names: rock soil turf sand snow bark wood brick concrete cloth leather hair skin metal rust paint. Add your own to `SURFACES`: one `height(u, v)` that tiles is a whole material.
