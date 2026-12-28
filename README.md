@@ -2,7 +2,9 @@
 
 A game production skill for Claude by Jalapeño Seed Productions. Start with a playable adventure, build rotating pixel art, or bring an existing game in for a focused polish pass.
 
-![Low Water shots with the new caption placement](previews/shorts.jpg)
+[![BRAD and Low Water, two games made with jalAAApeno](previews/jalaaapeno-trailer.gif)](previews/jalaaapeno-trailer.mp4)
+
+**[Watch the 32-second trailer with sound](previews/jalaaapeno-trailer.mp4).** It shows two games: **BRAD: Best of Three**, which started as an idea about rock paper scissors, and **Low Water**, which started with no game idea at all. Low Water is included here to play.
 
 ## Version 0.2.0
 
@@ -49,6 +51,8 @@ Use WASD to move, F to attack, Space to jump, C to dodge, E to interact and F2 f
 
 ![Dialogue, interior, combat and bodycam](previews/game.jpg)
 
+![Low Water shots with the new caption placement](previews/shorts.jpg)
+
 [Original sample trailer with sound](previews/trailer.mp4) · [Original making-of frames](previews/making-of.jpg). These archived previews predate the updated Shorts layout.
 
 ## Scope and validation
@@ -57,4 +61,6 @@ The browser adventure is ready to run. The native targets include starter code a
 
 To rebuild the upload, run `python3 tools/package.py` from the repository root. Use `python3 tools/package.py --check` to verify the ZIP against the source tree. The packaging allowlist excludes generated media, research inputs, tests and repository previews.
 
-[Credits and notices](CREDITS.md)
+## License
+
+[MIT](LICENSE). Use it, change it and ship games with it. Keep the notice with copies of the skill. See the [credits and notices](CREDITS.md).
