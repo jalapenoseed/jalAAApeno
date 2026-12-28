@@ -20,9 +20,19 @@ Most one-shot games look cheap because the AI has to invent a renderer, a charac
 
 ![Dialogue, an interior, a fight and the bodycam look](previews/game.jpg)
 
+## New in 0.2
+
+![Five looks of the drawn kit, from the game BRAD: Best of Three](previews/drawn.jpg)
+
+- **One still camera.** From above or behind the shoulder. It stands well back and never turns by itself, and walls in the way are cut away.
+- **Three buttons** on a phone, one corner, left or right hand.
+- **A quiet screen.** No counters or bars while you play.
+- **The drawn kit:** a second engine for comic, print, ink, pencil and paint looks, with small round planets, bullet time and comic strips.
+- **Swarm:** how to split one game between many agents without a mess.
+
 ## Looks
 
-`snes` `ps1` `ps2` `ps3` `ps5` `bodycam`. Switch any time in the settings. They are style filters over the same models, not a claim about any console.
+Realistic kit: `snes` `ps1` `ps2` `ps3` `ps5` `bodycam`. Switch any time in the settings. They are style filters over the same models, not a claim about any console.
 
 ![Wireframe, clay, normals, blown-up character, depth, shade and each look](previews/making-of.jpg)
 
@@ -44,6 +54,7 @@ Download [`jalaaapeno.zip`](jalaaapeno.zip) and upload it where you manage your 
 - "One shot me a game about a lighthouse keeper who steals ships."
 - "jalAAApeno this prototype. Bodycam look."
 - "Make me a PS1 style horror game in a car wash."
+- "One shot a comic-book game on tiny planets, from above. Swarm it."
 
 It checks which tools you have, says what is missing and how to get it, and builds either way.
 
@@ -54,7 +65,7 @@ cd plugins/jalaaapeno/skills/jalaaapeno/assets
 npx serve
 ```
 
-Open the address it prints. WASD to move, F to hit, Space to jump, C to dodge, E to use, F2 for creator tools. On a phone, drag one side to walk and the other to look, and tap to hit.
+The drawn sample is next door, in `drawn`. Open the address it prints. WASD to move, F to hit, Space to jump, C to dodge, E to use, F2 for creator tools. On a phone, drag one side to walk and the other to look, and tap to hit.
 
 ## Check a game
 

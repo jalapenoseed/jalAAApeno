@@ -53,7 +53,7 @@ function bake(kind) {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const o = (j * N + i) * 4, h = at(i, j), e = (x) => clamp(x / 4 + 0.5) * 255; d[o] = e((at(i + 1, j) - at(i - 1, j)) * k); d[o + 1] = e((at(i, j + 1) - at(i, j - 1)) * k); d[o + 2] = clamp(h * 0.7 + 0.3 * h2(i >> 1, j >> 1, 5)) * 255; d[o + 3] = h * 255; }
   const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; baked.set(kind, t); return t;
 }
-export const G = { uTime: { value: 0 }, uWind: { value: new THREE.Vector3(1, 0, 0.35).normalize().multiplyScalar(1) }, uSunV: { value: V(0, 1, 0) }, uSunC: { value: new THREE.Color(1, 1, 1) }, uWater: { value: -1e4 }, uSnow: { value: 0 }, uWet: { value: 0 }, uRelief: { value: 1 } };
+export const G = { uTime: { value: 0 }, uWind: { value: new THREE.Vector3(1, 0, 0.35).normalize().multiplyScalar(1) }, uSunV: { value: V(0, 1, 0) }, uSunC: { value: new THREE.Color(1, 1, 1) }, uWater: { value: -1e4 }, uSnow: { value: 0 }, uWet: { value: 0 }, uRelief: { value: 1 }, uCutP: { value: V() }, uCutR: { value: 0 } };
 const WIND = `uniform float uTime; uniform vec3 uWind; vec3 windAt(vec3 p){ float s=length(uWind)+1e-4; vec2 d=uWind.xz/s, q=vec2(-d.y,d.x); float g=.5+.5*sin(dot(p.xz,d)*.17-uTime*1.1+1.3*sin(dot(p.xz,q)*.07+uTime*.3)); float f=sin(dot(p,vec3(1.7,.6,2.1))-uTime*5.)*.25*g; return vec3(d.x,0.,d.y)*s*(.2+g*g+f); }`;
 /** the same sums as the shaders, so cloth, hair, smoke and grass lean in one gust */
 export function windAt(p, out = V()) { const w = G.uWind.value, s = w.length() + 1e-4, dx = w.x / s, dz = w.z / s, t = G.uTime.value, g = 0.5 + 0.5 * Math.sin((p.x * dx + p.z * dz) * 0.17 - t * 1.1 + 1.3 * Math.sin((-p.x * dz + p.z * dx) * 0.07 + t * 0.3)), f = Math.sin(p.x * 1.7 + p.y * 0.6 + p.z * 2.1 - t * 5) * 0.25 * g; return out.set(dx, 0, dz).multiplyScalar(s * (0.2 + g * g + f)); }
@@ -74,11 +74,12 @@ export function surface(kind, o = {}) {
     Object.assign(s.uniforms, U, G);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vTp,vTn,vWp; uniform vec4 uK; ${WIND}`).replace('#include <project_vertex>', `mat4 tpM=modelMatrix;\n#ifdef USE_INSTANCING\n tpM=modelMatrix*instanceMatrix;\n#endif\n vWp=(tpM*vec4(transformed,1.)).xyz; if(uK.w>0.){ float k=clamp(position.y*.12,0.,1.); vec3 w=windAt(vWp)*uK.w*k*k+.12*uK.w*k*sin(uTime*6.+vWp.x*9.+vWp.z*7.); transformed+=(vec4(w,0.)*tpM).xyz/dot(tpM[0].xyz,tpM[0].xyz); }\n#ifdef TP_WORLD\n vTp=vWp; vTn=normalize(mat3(tpM)*objectNormal);\n#else\n vec3 tpS=vec3(length(tpM[0].xyz),length(tpM[1].xyz),length(tpM[2].xyz)); vTp=position*tpS+tpM[3].xyz*step(.5,float(TP_INST)); vTn=normal;\n#endif\n#include <project_vertex>`).replace('#include <common>', `#ifdef USE_INSTANCING\n#define TP_INST 1\n#else\n#define TP_INST 0\n#endif\n#include <common>`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vTp,vTn,vWp; uniform sampler2D tA,tB; uniform vec4 uK,uR; uniform vec3 cA,cB,dA,dB,uThru,uSunV,uSunC; uniform vec2 uDirt; uniform float uTime,uWater,uSnow,uWet,uRelief; vec3 tpG; float tpCav,tpRough;
+varying vec3 vTp,vTn,vWp; uniform sampler2D tA,tB; uniform vec4 uK,uR; uniform vec3 cA,cB,dA,dB,uThru,uSunV,uSunC; uniform vec2 uDirt; uniform float uTime,uWater,uSnow,uWet,uRelief,uCutR; uniform vec3 uCutP; vec3 tpG; float tpCav,tpRough;
 vec4 tpLook(sampler2D t,vec3 p,vec3 w,out vec3 g){ vec4 x=texture2D(t,p.zy),y=texture2D(t,p.xz),z=texture2D(t,p.xy); vec2 a=x.xy*4.-2.,b=y.xy*4.-2.,c=z.xy*4.-2.; g=w.x*vec3(0.,a.y,a.x)+w.y*vec3(b.x,0.,b.y)+w.z*vec3(c.x,c.y,0.); return x*w.x+y*w.y+z*w.z; }
 vec3 tpHash(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.xxy+p.yxx)*p.zyx); }
 float caustic(vec2 p){ vec2 q=p; float c=0.; for(int i=0;i<3;i++){ q+=vec2(sin(q.y*1.7+uTime*.9),cos(q.x*1.5-uTime*.8))*.6; c+=1./(1.+18.*abs(sin(q.x+q.y*.5))); } return c*.33; }`)
-      .replace('#include <map_fragment>', `vec3 tpW=pow(abs(normalize(vTn)),vec3(5.)); tpW/=tpW.x+tpW.y+tpW.z; vec3 g1,g2; vec4 T=tpLook(tA,vTp*uK.x,tpW,g1);
+      .replace('#include <map_fragment>', `if(uCutR>.1&&vWp.y>uCutP.y+1.){ vec3 cd=uCutP-cameraPosition,ca=vWp-cameraPosition; float cl=length(cd); cd/=cl; float ct=dot(ca,cd); if(ct<cl-.9&&length(ca-cd*ct)/max(ct/cl,.25)<uCutR) discard; }
+vec3 tpW=pow(abs(normalize(vTn)),vec3(5.)); tpW/=tpW.x+tpW.y+tpW.z; vec3 g1,g2; vec4 T=tpLook(tA,vTp*uK.x,tpW,g1);
 #ifdef TP_WORLD
  float fk=smoothstep(25.,140.,length(vViewPosition)); { vec3 gf; vec4 F=tpLook(tA,vTp.zyx*uK.x*.071+.37,tpW,gf); T=mix(T,F,fk*.85); g1=mix(g1,gf,fk*.85); }
 #endif

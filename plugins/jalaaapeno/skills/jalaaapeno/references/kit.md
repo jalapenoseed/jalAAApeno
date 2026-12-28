@@ -10,7 +10,8 @@ Units are metres, seconds and radians. Y is up. People face +Z when `turn` is 0.
 |---|---|
 | `id` `name` `studio` | `id` names the save. Change it for every game |
 | `logo` `studioLogo` | inline SVG. Draw one for this game |
-| `look` `view` | a style name; `'third'` or `'first'` |
+| `look` `view` | a style name; `'top'` (from above, fixed), `'third'` (behind the shoulder) or `'first'`. Players can switch in settings |
+| `heading` | which way the top view looks, in radians. Leave it out to use the start's turn |
 | `sky` | `{ hour 0-24, haze 1-8, cover 0-1, turn, ground }`. Under the horizon it becomes moonlight |
 | `fog` `wind` `water` | `{ density, height, base }`, `[x, 0, z]`, height of the surface or leave it out |
 | `music` | `{ root Hz, scale [semitones], bpm }` or `false` |

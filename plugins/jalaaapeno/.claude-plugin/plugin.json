@@ -1,6 +1,6 @@
 {
   "name": "jalaaapeno",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turns one idea into a complete small 3D browser game: story, characters, interiors, loot, combat, quests, sound, menus, cutscenes and 9:16 trailers.",
   "author": { "name": "Jalapeño Seed Productions", "url": "https://github.com/jalapenoseed" },
   "keywords": ["gamedev", "one-shot", "threejs", "procedural", "character-creator", "trailer"]

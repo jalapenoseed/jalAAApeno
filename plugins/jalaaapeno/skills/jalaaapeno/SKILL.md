@@ -1,22 +1,33 @@
 ---
 name: jalaaapeno
-description: jalAAApeno, the one-shot game skill. Turns one idea into a complete, polished, playable game in one go, with story, lore, GDD, references, materials, models, rigs, animation, interiors, loot, weapons, quests, dialogue, sound, effects, menus, character creator, cutscenes and two 9:16 trailers. Use whenever the user says "jalAAApeno", "one shot", "make me a game", "build a game about...", "turn this idea into a game", asks for an AAA, hyperrealistic, PS5, bodycam, PS1 or SNES style game, or wants a low-poly prototype rebuilt properly.
+description: jalAAApeno, the one-shot game skill. Turns one idea into a complete, polished, playable game in one go, with story, lore, GDD, references, materials, models, rigs, animation, interiors, loot, weapons, quests, dialogue, sound, effects, menus, character creator, cutscenes and two 9:16 trailers. Use whenever the user says "jalAAApeno", "one shot", "make me a game", "build a game about...", "turn this idea into a game", asks for an AAA, hyperrealistic, PS5, bodycam, PS1, SNES, comic, cartoon, planet or 2.5D top-down style game, a game made by a swarm, or wants a low-poly prototype rebuilt properly.
 ---
 
 # jalAAApeno
 
-One idea in, a finished small game out. The renderer, bodies, combat, quests, menus and film camera already exist in `assets/` and have been played start to finish by a bot. Spend your effort on this game's idea, places, people and feel, not on rebuilding those.
+One idea in, a finished small game out. Two engines are ready, both played start to finish by a bot: `assets/` for realistic people and places, `drawn/` for games that look drawn (comic, print, ink, pencil, paint, little planets). Spend your effort on this game's idea, places, people and feel, not on rebuilding those.
 
 A small game that is finished beats a big one that is not. Aim for 10 to 20 minutes of play, one connected place, one strong verb, a beginning and an end. Then offer to grow it.
+
+## Three rules that win over everything else
+
+Players of earlier games said the same three things, so these are not up for taste. Details and numbers: `references/screen.md`, read before stage 1.
+
+1. **One still camera.** Top (2.5D, from above) or behind the shoulder. It never turns, zooms or slides by itself, and it stands well back. Walls in the way are cut away.
+2. **Three buttons at most** on a phone, in one corner, plus a stick that shows only under the thumb.
+3. **A quiet screen.** Him, the threat, the way. No counters or bars while playing. When it is finished, take a third of it away.
 
 ## 1. Start
 
 **Take the idea and go.** Ask at most one round of questions, and only for what the message leaves open and would change the build:
 - the idea, if there is none
 - the look: `snes` `ps1` `ps2` `ps3` `ps5` `bodycam` (default `ps5`)
+- the camera: from above (default on a phone) or behind the shoulder
 - where it runs: browser and phone (default), Unreal, Godot, Unity, Roblox
 
-**Check the tools.** Copy `assets/*` into a new project folder, then:
+**Pick the engine.** Realistic: `assets/`, everything below. Drawn: `drawn/`, read `references/drawn.md`, which replaces the file names and commands below while the stages stay the same.
+
+**Check the tools.** Copy `assets/*` (or `drawn/*`) into a new project folder, then:
 
 ```
 npm init -y && npm i three@0.170.0 playwright-core
@@ -29,16 +40,18 @@ Offer version control in the same message: `git init` with a commit after each s
 
 Paid generations: say what it will cost and wait for a yes. Never put keys in the project.
 
+**Swarm.** If the user asks for a swarm, a team or agents, read `references/swarm.md` first. The lead builds the floor alone, then everyone gets their own files.
+
 ## 2. Build, in this order
 
 Show the user something at each ★. Keep the whole thing playable from stage 4 on.
 
-1. **Design.** Write `GDD.md` from the template in `references/design.md`: the pitch, the verb, the loop, story and lore, cast, places, items, quest steps, art direction, sound. Make choices a person would remember. If an idea is the first one anybody would have, take the third.
+1. **Design.** Write `GDD.md` from the template in `references/design.md`: the pitch, the verb, the camera, the three buttons, the loop, story and lore, cast, places, items, quest steps, art direction, sound. Make choices a person would remember. If an idea is the first one anybody would have, take the third.
 2. **References.** ★ With an image tool, make modular sheets as `references/design.md` describes: turnarounds, one garment to a cell, props, materials, a key frame. Without one, write the same sheet as `person()` slots, colours in hex and `SURFACES` names. The user's own images always win over yours.
 3. **World.** Rewrite `world.js`: `height`, `ground`, `sky`, `water`, `PLACES`, `grow`, `build`. Real units: a person is 1.5 to 2 m, a door 2.05 m. Give every place a silhouette you can name from far away. At least two interiors people can walk into.
 4. **People.** ★ Hero, folk and foes from modular slots. No two alike in build, clothes and way of standing. See `references/kit.md`.
 5. **Play.** Quest steps, talk, loot tables, weapons, foes. Every step needs a `say`, an `at` or `item`, a `when`, and usually a `hint`.
-6. **Feel.** The nine checks below, on the core verb first.
+6. **Feel.** The nine checks below, on the core verb first, then the tests in `references/screen.md`.
 7. **Sound.** Footsteps by surface, swings, hits, doors, a bed of air, music that follows danger. All of it is made in code. Voices only if a tool and the user's yes are there.
 8. **Screens.** Logo as inline SVG drawn for this game, studio card, loading tips that are lore and not instructions, title over the living world, settings, bag, pause, creator, ending.
 9. **Cutscenes.** An opening under 15 seconds and an ending. Shots say what words would otherwise have to.
@@ -81,6 +94,7 @@ node <skill>/scripts/playthrough.mjs index.html 500
 ```
 
 - No errors in either size. The bot must print `FINISHED`. If it gets stuck, a player will too: fix the game, not the bot.
+- Set the stick hard to one side for five seconds: nothing but his position may change on screen. Play it with only the stick and three buttons.
 - Look at a face up close, a hit, both interiors, the worst corner, and the ending. List the three worst things, fix them, look again. Do this at least twice.
 - These checks run without a graphics card. They prove it works, **not** how fast it runs. Never quote a frame rate from them. Ask the user to say how it feels on their machine.
 
@@ -122,4 +136,8 @@ Always look at the stills first, because a film takes about a second a frame wit
 | `references/kit.md` | every field and function | read before stage 3 |
 | `references/design.md` | GDD, story and image-sheet templates | read before stage 1 |
 | `references/look.md` | the graphics ladder, styles, budgets | read before stage 3 |
+| `drawn/` | the second engine, for drawn looks, with its own sample and tools | see `references/drawn.md` |
+| `references/screen.md` | camera, thumbs, clutter: numbers and tests | read before stage 1 |
+| `references/drawn.md` | the drawn engine | read if you use it |
+| `references/swarm.md` | working with many agents | when asked to swarm |
 | `references/engines.md` | Unreal, Godot, Unity, Roblox, models from outside | when needed |

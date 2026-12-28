@@ -6,6 +6,8 @@
 # <Name>
 One sentence a stranger would repeat.
 Verb: what the hands do most.        Look:        Length:
+Camera: from above, or behind the shoulder. One, for the whole game.
+The three buttons:
 The loop: what a minute is, what ten minutes are.
 
 ## Story
