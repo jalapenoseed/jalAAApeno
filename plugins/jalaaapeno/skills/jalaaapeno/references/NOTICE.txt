@@ -1,8 +1,8 @@
 jalAAApeno
 https://github.com/jalapenoseed/jalAAApeno
 
-Game Feel (guide and TypeScript examples, adapted for original materials)
-https://github.com/jalapenoseed/game-feel/tree/556f6696b02fb113ba3a1c05db503a9b9274f7ad
+Game Feel 1.2.0 (guide and TypeScript examples, adapted for original materials)
+https://github.com/jalapenoseed/game-feel/tree/43c50c2c1602a70f998d86ffe603b3b367e54a71
 
 JalapeñoScript (adapted game commands and realism checks)
 https://github.com/jalapenoseed/jalapenoscript/tree/f8668b21eee14c45ae86001ea988606ff4e26a99

@@ -8,7 +8,7 @@
     {
       "name": "jalaaapeno",
       "source": "./plugins/jalaaapeno",
-      "description": "Build and polish games with integrated game feel, original PBR workflows, sprite stacks, Blender checks, native movement adapters and portrait trailers."
+      "description": "Build and polish games with Game Feel, six rendering checks, original PBR workflows, sprite stacks, Blender checks, native movement adapters and portrait trailers."
     }
   ]
 }

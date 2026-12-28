@@ -1,6 +1,6 @@
 ---
 name: jalaaapeno
-description: Build, review and polish games with jalAAApeno. Use for one-shot games, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, reference-driven PBR, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and 9:16 gameplay trailers or making-of films. Includes a playable adventure template, production tools and tests.
+description: Build, review and polish games with jalAAApeno. Use for one-shot games, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and 9:16 gameplay trailers or making-of films. Use VISUALS for 12-model instancing, reference-driven PBR materials, sun shadows, dust particles, volumetric light and color grading. Includes a playable adventure template, production tools and tests.
 ---
 
 # jalAAApeno
@@ -13,7 +13,8 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 
 | Task | Read and use |
 |---|---|
-| Every game build or feel pass | `references/game-feel.md` for all nine checks, genre baselines, accessibility, TypeScript helpers and the full realism tests. Run once as part of the build. |
+| Every game build or feel pass | `references/game-feel.md` for all nine checks, the 3D visual pass, genre baselines, accessibility, TypeScript helpers and the full realism tests. Run once as part of the build. |
+| VISUALS or a rendering request | [Six rendering checks](references/game-feel.md#visual-pass) and, for the browser kit, [controls and test scene](references/look.md#six-rendering-checks). Keep changes within the requested scene or effect. |
 | Movement, action, camera, audio or performance | `references/motion.md` for transitions, touch curves, contact, framing, replay and memory tests. |
 | MEGACOOK, PREP, SWARM, LOOP, BOSS, SKIN, GLOW, WIGGLE, NITRO or other JalapeñoScript | `references/commands.md` for dependencies, exclusion words and acceptance tests. |
 | New game, story, characters or props | `references/design.md` for the GDD, modular sheets and animation slots. |
@@ -46,6 +47,8 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 ## Run the integrated passes
 
 Read the game-feel guide. Play the first minute as a new player and repeat the core verb about ten times. Score teaching, input forgiveness, impact, warnings, in-world information, fair luck, eye guidance, restraint and adaptive help. Fix the three weakest applicable items, then replay the same inputs. Keep feedback responsive during hitstop. For reviews, report the scores without edits.
+
+For 3D builds and polish, include the six rendering checks under eye guidance. **VISUALS** runs them on their own. Implement each applicable step on the chosen route, keeping controls, physics and audio intact. Test instancing with 12 distinct source models, PBR materials, sun shadows, dust particles, volumetric light and the color grade. Compare the same camera path with one change at a time. Report distinct models, placements, draw calls, frame times and any skipped or unverified checks. Keep original material creation and the private library rules in force.
 
 Browser tuning lives in `TUNE` in `play.js`. Start with 100 ms of coyote time, a 130 ms jump buffer and 400–600 ms of attack warning when the genre fits. Test a 14 px thumb nudge, a hard reversal and cancellation on focus loss. Compare landing speed on either side of a seam. Keep threat and goal visible together in portrait. Use a single contact event for pose, sound, spray and optional haptics. Reset hint timers on meaningful progress. Distinguish quick wrong-way cues from the longer 20, 45 and 90 second quest hints.
 

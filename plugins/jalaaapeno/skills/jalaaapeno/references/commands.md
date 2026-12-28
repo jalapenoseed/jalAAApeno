@@ -17,6 +17,7 @@ Treat these as ordinary requests, including case changes, misspellings and synon
 | LORE | Trace cast, motivation and ending against world state and every dialogue branch. |
 | GUTS | Win, lose, retry, then save and reload after consuming a unique item. Verify doors, collision and progression. |
 | DRIP | Compare silhouettes at the smallest in-game size, including a worn variant. |
+| VISUALS | Run the [six rendering checks](game-feel.md#visual-pass). Compare 12-model instancing, PBR materials, sun shadows, dust particles, volumetric light and color grading on the same route. Keep controls, physics and audio unchanged. |
 | SKIN | Generate original project materials. Inspect seams, scale, relief and transitions in three lighting setups. |
 | GLOW | Find player, threat and objective in a grayscale frame, then in the darkest playable shot. |
 | WIGGLE | Replay start, contact, interruption and finish. Inspect loops for jumps, clipping and slipping feet. |

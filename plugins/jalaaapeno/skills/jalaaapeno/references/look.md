@@ -21,6 +21,21 @@ These are looks. They are not a claim about any console.
 4. **Contact.** Occlusion, shadows that are sharp at the foot and soft far away, dirt at the base of walls.
 5. **Air.** Height fog in the sky's own colour, dust the sun shines through.
 
+## Six rendering checks
+
+Use the [Game Feel visual pass](game-feel.md#visual-pass) on the actual game. For the Three.js kit, let `stage = G.stage`. Compare one control at a time at the same internal resolution, exposure and camera position.
+
+| Layer | Where to work in the kit |
+|---|---|
+| Instancing — 12 Models | In `world.grow`, reuse one placement list per model. Add `K.scatter(geometry, material, spots)` to the scene for each compatible part. A tree with separate bark and leaves counts once per placement. Retain its collider. Compare 12 distinct models with individual draws at the same transforms. |
+| PBR Materials (Physically Based Rendering) | Use `K.surface` for procedural surfaces or [author and pack new maps](materials.md) and call `loadPBR` from `assets/pbr.js` on geometry with UV0. Use `stage.show('clay')` to inspect the form, then `stage.show('final')` to check reflections and roughness. |
+| Sun Shadows | Use `stage.setSky` for the sun direction. Keep `stage.focus` near the action. Inspect `castShadow` and `receiveShadow`, then tune `stage.shadowSize` and `stage.sun.shadow.normalBias` while panning across contacts. |
+| Dust Particles | Trigger `G.puffs.emit(point, options)` from dry contacts. Tune count, size, drift and fade. Check the wet branch of `Game.footstep` separately. For an isolated comparison, suppress just the dry burst so splashes and sparks remain. |
+| Volumetric Light | The half-resolution air pass samples the sun shadow map. In Low Water, `Game.draw` eases `stage.fog.dust` toward `stage.look.dust` with an indoor multiplier. Adjust the latter for sustained changes. Set it to zero and allow the transition to settle to isolate shafts while keeping particles. |
+| Color Grade | After selecting a style, compare `stage.grade` against white tint, contrast 1 and saturation 1. Keep AgX active once. Compare the HUD and the darkest part of the route at the same exposure. |
+
+To check the kit in isolation, run `node <skill>/scripts/visuals.mjs` from a project with Three.js r170, Playwright Core and Chrome. Set `CHROME` to the executable if needed. Append a new directory name to save seven comparison frames. The scene generates 12 distinct shapes with four placements each. It checks that instancing reduces draw calls while preserving the picture, then measures pixel changes with each of the other five layers isolated. Draw counts cover every pass, including shadow maps. Record the game's own counts and frame times separately.
+
 ## The twelve-step ladder
 
 Add one at a time and take the same picture before and after.
@@ -36,8 +51,8 @@ Add one at a time and take the same picture before and after.
 | 7 Light through leaves | `surface('turf', { thin: true, thru })`, skin has its own |
 | 8 Soft shadows | built in |
 | 9 Splashes | `G.puffs.emit(…)`, steps in water do it already |
-| 10 Dust in the air | `stage.fog.dust` |
-| 11 Shafts of sun | the same pass, seen when something blocks the sun |
+| 10 Dust particles | `G.puffs.emit(…)` for motes and dry contacts |
+| 11 Shafts of sun | `stage.fog.dust` for scattering through shadowed air |
 | 12 Motion blur | built in, the player stays sharp |
 
 Others: rim light on cloth is `sheen`, light patterns under water and wet shores come with `water`, snow and rain are `uSnow` and `uWet`.

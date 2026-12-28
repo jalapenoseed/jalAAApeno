@@ -13,7 +13,7 @@ entries = {'SKILL.md'}
 for directory, names in {
     'assets': 'index.html stack.html films.js game.js kit.js play.js world.js sprite-stack.js pbr.js',
     'references': 'kit.md design.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md shorts.md sprite-stacking.md NOTICE.txt',
-    'scripts': 'check.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
+    'scripts': 'check.mjs visuals.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
     'engines': 'godot/jal_jump.gd roblox/JalJump.lua unity/JalJump.cs unreal/JalJump.h unreal/import_glb.py',
 }.items():
     entries.update(f'{directory}/{n}' for n in names.split())

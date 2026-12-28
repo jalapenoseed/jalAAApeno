@@ -8,6 +8,7 @@ python3 -m pip install numpy pillow playwright
 S=plugins/jalaaapeno/skills/jalaaapeno
 python3 tools/package.py --check
 node tests/feel.mjs
+node "$S/scripts/visuals.mjs"
 node tests/stack.mjs
 node tests/shorts.mjs
 PBR_BROWSER=1 python3 tests/pbr_test.py -v
@@ -15,6 +16,10 @@ python3 tests/native.py
 ```
 
 For the material render test, set `CHROME` explicitly on machines where Chromium lives outside /usr/bin. The native trace uses available C++17, Godot 4, Lua and Mono runtimes. Check the printed skips. Language tests alone cannot verify a build inside an editor.
+
+## Rendering checks
+
+Run `node "$S/scripts/visuals.mjs" shots/visuals` with an existing parent and a new output directory to inspect seven matched frames. The test renders 48 placements of 12 distinct models with and without GPU instancing. It checks that total draw calls fall and fewer than 0.5% of pixels change by more than three levels in any RGB channel. It then compares the full frame with a clay material, disabled shadow reception, hidden dust particles, zero shaft density and a neutral grade, one change per frame. Each needs more than 50 changed pixels. The test uses software WebGL and a fixed view. Inspect motion, playability and hardware frame times in the target game.
 
 ## Blender and Three.js
 

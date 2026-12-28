@@ -1,7 +1,7 @@
 {
   "name": "jalaaapeno",
-  "version": "0.2.0",
-  "description": "Build and polish games with integrated game feel, original PBR workflows, sprite stacks, Blender checks, native movement adapters and portrait trailers.",
+  "version": "0.3.0",
+  "description": "Build and polish games with Game Feel, six rendering checks, original PBR workflows, sprite stacks, Blender checks, native movement adapters and portrait trailers.",
   "author": {
     "name": "Jalapeño Seed Productions",
     "url": "https://github.com/jalapenoseed"
@@ -17,6 +17,8 @@
     "game-feel",
     "sprite-stacking",
     "pbr",
+    "instancing",
+    "lighting",
     "blender",
     "jalapenoscript"
   ]

@@ -6,8 +6,9 @@ A game production skill for Claude by Jalapeño Seed Productions. Start with a p
 
 **[Watch the 32-second trailer with sound](previews/jalaaapeno-trailer.mp4).** It shows two games: **BRAD: Best of Three**, which started as an idea about rock paper scissors, and **Low Water**, which started with no game idea at all. Low Water is included here to play.
 
-## Version 0.2.0
+## Version 0.3.0
 
+- **Six rendering checks.** Run [VISUALS](plugins/jalaaapeno/skills/jalaaapeno/references/look.md#six-rendering-checks) on a playable route for 12-model instancing, PBR materials, sun shadows, dust particles, volumetric light and color grading. The bundled [browser test](plugins/jalaaapeno/skills/jalaaapeno/scripts/visuals.mjs) generates 12 unique shapes, places four copies of each and compares the same scene with each layer switched individually.
 - **Game feel is included.** Play the core action, score nine checks, address the weakest three and replay. The [complete pass](plugins/jalaaapeno/skills/jalaaapeno/references/game-feel.md) includes 12 genres, TypeScript helpers, accessibility, realism and the blind photo comparison. No second skill install is required.
 - **Original materials.** Work from orthographic views, fine detail, relief, wear and multi-view evidence. Use Gaussian splats as a spatial reference where available. Have the AI author new maps for the game. The [packer and loader](plugins/jalaaapeno/skills/jalaaapeno/references/materials.md) handle normal conventions, height, bump, occlusion, roughness and metalness. No personal texture library is included.
 - **True sprite stacks.** [Build a rotating sprite](plugins/jalaaapeno/skills/jalaaapeno/references/sprite-stacking.md) from stacked slices or aligned views. The separate 3D looks are `snes`, `ps1`, `ps2`, `ps3`, `ps5` and `bodycam`.
@@ -30,6 +31,7 @@ For the Claude app, download [jalaaapeno.zip](jalaaapeno.zip) and upload it wher
 
 - “One shot me a game about a lighthouse keeper who steals ships.”
 - “MEGACOOK the ski jump. Keep my speed off the lip and show the same landing before and after.”
+- “Run VISUALS from the hangar to the runway. Show the six comparisons, count models and instances separately, and report draw calls and frame times.”
 - “Build a little courier van from pixel slices. Let me swap the roof rack and rotate it.”
 - “HYPERREALISM on the wet harbor wall. Make a modular corner and an end piece. Show what changes when it dries.”
 - “Make a 9:16 gameplay short and a making-of. Keep the subtitles above the username.”
