@@ -1,6 +1,6 @@
 ---
 name: jalaaapeno
-description: Build, review and polish games with jalAAApeno. Use for one-shot games, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and 9:16 gameplay trailers or making-of films. Use VISUALS for 12-model instancing, reference-driven PBR materials, sun shadows, dust particles, volumetric light and color grading. Includes a playable adventure template, production tools and tests.
+description: Build, review and polish games with jalAAApeno. Use for one-shot games, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and 9:16 gameplay trailers or making-of films. Use VISUALS for 12-model instancing, reference-driven PBR materials, sun shadows, dust particles, volumetric light and color grading. Use GRAPHICS to search 512 technical terms or choose techniques by style, hardware and frame budget.
 ---
 
 # jalAAApeno
@@ -13,6 +13,7 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 
 | Task | Read and use |
 |---|---|
+| GRAPHICS, a term or a visual problem | [Choosing techniques](references/graphics.md) and only the relevant rows of [the field guide](references/graphics-catalog.md). Search offline with `node <skill>/scripts/graphics.mjs "term"`. For definitions or planning, answer directly without editing the project. |
 | Every game build or feel pass | `references/game-feel.md` for all nine checks, the 3D visual pass, genre baselines, accessibility, TypeScript helpers and the full realism tests. Run once as part of the build. |
 | VISUALS or a rendering request | [Six rendering checks](references/game-feel.md#visual-pass) and, for the browser kit, [controls and test scene](references/look.md#six-rendering-checks). Keep changes within the requested scene or effect. |
 | Movement, action, camera, audio or performance | `references/motion.md` for transitions, touch curves, contact, framing, replay and memory tests. |
@@ -45,6 +46,8 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 8. Build a studio card, title over the world, settings, pause, loading, help, creator and ending as the scope calls for. For a story game, keep the opening short, skippable and visually clear. Check touch reach, safe areas, left-handed controls, keyboard focus and resume. Verify the complete loop again before capture.
 
 ## Run the integrated passes
+
+For new builds, visual polish and performance work, use [the selection guide](references/graphics.md) when choosing techniques. Start with a specific scene or symptom. Match the art direction, active renderer, target hardware and measured frame budget. Choose one to three compatible options, give a cheaper fallback and define a repeatable check. If timing is unknown, keep the first trial small and label estimates. When over budget, profile and reduce cost first. Use the choices within the requested pass. Keep the catalog and viewer outside the game runtime.
 
 Read the game-feel guide. Play the first minute as a new player and repeat the core verb about ten times. Score teaching, input forgiveness, impact, warnings, in-world information, fair luck, eye guidance, restraint and adaptive help. Fix the three weakest applicable items, then replay the same inputs. Keep feedback responsive during hitstop. For reviews, report the scores without edits.
 

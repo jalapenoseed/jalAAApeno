@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Graphics Field Guide · Jalapeño Seed</title>
+<style>
+:root{--ink:#112c27;--muted:#53685f;--mint:#d8f880;--pale:#f6f6ee;--line:#d2dcd0;--dark:#0b2521;--pine:#15604c;--mono:ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;--display:system-ui, -apple-system, "Segoe UI", sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--display);background:var(--pale)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+button{border:0;padding:0;background:none}
+button,a{-webkit-tap-highlight-color:#b7d99866}
+a{color:var(--pine);text-decoration-color:#6a9786;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance}
+h1,h2{letter-spacing:-.055em}
+h3{letter-spacing:-.03em}
+:focus-visible{outline:3px solid #239b79;outline-offset:3px}
+button:active{transform:translateY(1px)}
+.wrap{width:min(1120px,90%);margin:auto}
+header{background:var(--dark);color:var(--pale)}
+.brand,.mast,.actions,.search,.line,.by{display:flex;align-items:center;gap:12px}
+.mast,.line,.by{justify-content:space-between}
+.brand,small,.tag,.readout,.hint{font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.065em}
+.brand{font-size:13px}
+.brand svg{width:29px;color:var(--mint)}
+.mast{min-height:66px;border-bottom:1px solid #fafde42b}
+.mast .tag{color:#a6c0b3}
+.mast button{font-weight:bold;font-size:14px;color:var(--mint)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.art{position:absolute;z-index:-1;right:calc(50% - min(49%,650px));bottom:0;height:100%;width:min(67vw,820px)}
+.art svg{width:100%;height:100%;display:block}
+.intro{padding:44px 0 46px}
+.intro .tag{color:var(--mint);margin-bottom:16px}
+h1{font-size:clamp(49px,6.1vw,82px);line-height:.96}
+h1 em{color:var(--mint);font-style:normal}
+.intro p{font-size:16px;color:#d0dfd2;margin-top:22px}
+.intro p b{color:var(--mint);font-weight:400;margin:0 9px}
+.tools{background:var(--pale);position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+.search{padding:22px 0 13px}
+.entry{display:flex;align-items:center;gap:12px;background:white;flex:1;min-width:0;height:52px;border:1px solid #9eb1a5;border-radius:8px;padding:0 16px}
+.entry:focus-within{box-shadow:0 0 0 2px var(--pine)}
+.entry input{border:0;flex:1;min-width:0;outline:0;background:none;font-size:17px}
+.entry svg{width:20px;height:20px;stroke:var(--pine)}
+.entry input::placeholder{color:#6a796e}
+select{padding:0 15px;border:1px solid #adbbb0;border-radius:8px;background-color:transparent;height:52px;max-width:29%;font-size:15px}
+.tabs{display:flex;align-items:center;gap:7px;overflow:auto;padding:0 1px 15px;scrollbar-width:none}
+.tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:22px;padding:8px 15px;font-weight:700;font-size:14px}
+.tabs button:hover,.save:hover{border-color:var(--pine)}
+.tabs [aria-pressed=true],.fill{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button:focus-visible{outline-offset:-3px}
+#summary{padding:29px 0 20px}
+h2{font-size:32px;line-height:1.13}
+.line{gap:18px}
+#heading{min-width:0;overflow-wrap:anywhere}
+.readout{color:var(--muted);white-space:nowrap}
+.blurb{margin-top:7px;color:#3f5c51;max-width:755px;text-wrap:pretty}
+.bar{display:flex;align-items:baseline;gap:12px;padding:12px 16px;background:#e4ebdd;color:#154e3e;border-top:1px solid #d3deca;border-radius:6px}
+.bar b{font-family:var(--display);font-size:18px;letter-spacing:-.03em}
+.bar small{font-size:11px;flex-shrink:0}
+article{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.85fr) 44px;gap:28px;border-bottom:1px solid var(--line);padding:22px 8px;scroll-margin-top:165px}
+article+.bar{margin-top:24px}
+.head,.desc{overflow-wrap:anywhere;min-width:0}
+.head small{color:var(--pine);font-size:11px;letter-spacing:.045em}
+.head h3{font-size:23px;line-height:1.15;margin:5px 0 8px;overflow-wrap:anywhere}
+.head a{font-size:13px;color:var(--muted)}
+.desc p{line-height:1.48}
+.desc{padding-top:2px}
+.tip{color:var(--pine);margin-top:8px;position:relative;padding-left:23px}
+.tip:before{content:"";position:absolute;left:1px;top:.46em;width:11px;height:6px;border-bottom:1.7px solid currentColor;border-left:1.7px solid currentColor}
+.tip:after{content:"";position:absolute;left:8px;top:calc(.46em + 3px);width:6px;height:6px;border-right:1.7px solid currentColor;border-top:1.7px solid currentColor;transform:rotate(45deg)}
+.save{width:42px;height:42px;border-radius:50%;border:1px solid #a3b8aa;font-size:26px;line-height:1}
+.save[aria-pressed=true]{background:var(--mint);border-color:#9fb96e;font-size:20px;color:transparent;position:relative}
+.save[aria-pressed=true]:before{content:"";position:absolute;left:13px;top:12px;width:13px;height:7px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.fill{padding:13px 19px;border-radius:8px;font-weight:700}
+.actions{margin-top:18px;flex-wrap:wrap}
+.quiet{font-size:14px;color:var(--pine);font-weight:bold}
+.hint{color:#53685f;font-size:11px}
+footer{margin-top:45px;background:#e5ebdf}
+.by{padding:24px 0;font-size:14px}
+.by a{font-weight:bold}
+dialog{width:min(92vw,580px);padding:26px;background:var(--pale);border:none;border-radius:14px;color:var(--ink)}
+dialog::backdrop{background:#0b2521a8}
+dialog textarea{resize:vertical;width:100%;margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:6px;font-size:16px;line-height:1.4;min-height:35vh}
+#close{font-size:26px}
+.empty{border-top:1px solid var(--line);padding:26px 0}
+#end{display:flex;justify-content:center;margin:28px auto 0}
+[hidden],html:not(.active) .js{display:none!important}
+noscript p{padding:25px 0}
+@media(max-width:850px){.art{right:-10%;width:73%}
+.intro{padding:35px 0}
+.tabs button{padding:8px 13px;font-size:13px}
+article{grid-template-columns:1fr 1.5fr 42px;gap:18px}
+.tag{font-size:11px}
+h2{font-size:28px}}
+@media(max-width:620px){.mast{min-height:51px}
+.mast .tag{display:none}
+.brand{font-size:11px}
+.brand svg{width:22px}
+.intro{padding:19px 0 21px}
+.intro .tag{font-size:10px;margin-bottom:12px}
+.intro p{font-size:13px;margin-top:17px;text-shadow:0 1px 5px #0b2521,1px 1px 4px #0b2521}
+.intro p b{margin:0 4px}
+.art{width:78%;right:-11%;opacity:.89}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2521 0%,#0b252155 33%,transparent 56%),linear-gradient(0deg,#0b2521 0%,transparent 27%)}
+.art svg{width:100%;height:100%}
+h1{font-size:clamp(34px,9.8vw,57px);text-shadow:0 2px 10px #0b252180}
+.search{gap:7px;padding:13px 0 10px}
+.entry{height:45px;padding:0 10px;gap:6px}
+.entry input{font-size:16px}
+.entry svg{width:17px}
+select{font-size:13px;max-width:31%;padding:0 4px;height:45px}
+.tabs{padding-bottom:10px;margin-right:-5.5%;padding-right:16px}
+.tabs button{padding:8px 13px}
+.blurb{font-size:15px;line-height:1.43}
+#summary{padding:21px 0 15px}
+.readout{font-size:11px}
+h2{font-size:25px}
+.line{gap:8px}
+.bar{flex-direction:column;gap:2px;padding:10px 12px}
+.bar b{font-size:17px}
+.head h3{font-size:22px;margin:4px 0 3px}
+.head small{font-size:10px}
+.head a{font-size:13px}
+article{grid-template-columns:1fr 42px;gap:10px;padding:16px 2px 18px}
+.desc{grid-column:1/-1;padding:0}
+.desc p{font-size:15px}
+.save{grid-column:2;grid-row:1}
+.by{flex-wrap:wrap}
+.tip{margin-top:6px}
+.by p{font-size:13px}
+.mast button{font-size:13px}
+.hint{font-size:10px}
+article+.bar{margin-top:18px}
+.tools{top:-1px}}
+@media print{.js,.art{display:none!important}
+.by a{display:none}
+#summary.js{display:block!important}
+#summary .blurb,#acts,#end{display:none!important}
+article{break-inside:avoid;grid-template-columns:1fr 2fr;padding:12px 2px;gap:20px}
+article .head h3{font-size:17px}
+.desc{grid-column:auto}
+.desc p{font-size:13px}
+.bar{break-after:avoid}
+header{background:none;color:#112c27}
+.intro{padding:0}
+.intro .tag{display:none}
+h1{font-size:30px}
+h1 em,.intro .tag,.intro p{color:#112c27;text-shadow:none}}
+
+</style>
+</head>
+<body>
+<header id="top"><div class="wrap mast"><div class="brand"><svg viewBox="0 0 36 29" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 24 13 6l5 8L24 3l10 21H2z M10 24l8-10 7 10M22 24l6-12"/></svg> Jalapeño Seed</div><span class="tag">Technical art &nbsp; / &nbsp; jalAAApeno</span><button class="js" id="pick">Shortlist · 0</button></div>
+<div class="hero"><div class="art" aria-hidden="true">
+<svg viewBox="0 0 800 340" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="veil">
+      <stop stop-color="#0b2521"/>
+      <stop offset=".47" stop-color="#0b2521" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 44V0h44" stroke="#75bea2" stroke-opacity=".16"/>
+    </pattern>
+    <path id="ridge" d="M0 271 154 216 195 218 277 172 317 185 398 92 422 75 479 142 497 137 551 185 599 165 614 176 710 97 800 165V450H0Z"/>
+    <path id="slope" d="M0 333 153 310 219 275 239 278 338 203 396 239 456 214 554 271 633 202 652 212 721 177 880 218V430H0Z"/>
+  </defs>
+  <path d="M0 0H800V340H0Z" fill="url(#grid)"/>
+  <circle cx="560" cy="140" r="86" fill="#d8f880"/>
+  <g stroke="#b4e095" stroke-opacity=".48">
+    <circle cx="560" cy="140" r="95"/><circle cx="560" cy="140" r="126" stroke-dasharray="2 6"/>
+    <path d="M283 75h12m-6 -6v12 M689 43h12m-6 -6v12 M740 79h12m-6 -6v12"/>
+  </g>
+  <g stroke="#629d86" fill="#0b2521" stroke-linejoin="round">
+    <use href="#ridge" stroke="#b0e39a" stroke-width="1.7"/>
+    <use href="#ridge" transform="translate(8 17)"/>
+    <use href="#ridge" transform="translate(16 34)"/>
+    <use href="#ridge" transform="translate(24 51)"/>
+    <use href="#ridge" transform="translate(32 68)"/>
+    <use href="#ridge" transform="translate(40 85)"/>
+    <use href="#ridge" transform="translate(48 102)"/>
+    <use href="#slope" stroke="#b0e39a" stroke-width="1.7"/>
+    <use href="#slope" transform="translate(-6 13)"/>
+    <use href="#slope" transform="translate(-12 26)"/>
+    <use href="#slope" transform="translate(-18 39)"/>
+    <use href="#slope" transform="translate(-24 52)"/>
+    <use href="#slope" transform="translate(-30 65)"/>
+    <use href="#slope" transform="translate(-36 78)"/>
+    <use href="#slope" transform="translate(-42 91)"/>
+    <use href="#slope" transform="translate(-48 104)"/>
+    <use href="#slope" transform="translate(-54 117)"/>
+    <use href="#slope" transform="translate(-60 130)"/>
+    <use href="#slope" transform="translate(-66 143)"/>
+  </g>
+  <path d="M0 0H800V340H0Z" fill="url(#veil)"/>
+</svg>
+</div><div class="wrap intro"><div class="tag">Real-time rendering &amp; game feel</div><h1>Game Graphics<br><em>Field Guide</em></h1><p><span id="total">512 terms</span> <b>·</b> <span id="topics">22 topics</span> <b>·</b> <span id="links">@SOURCES@ reference links</span></p></div></div></header>
+<div class="tools js" id="tools"><div class="wrap">
+<div class="search"><label class="entry"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><circle cx="10" cy="10" r="7.7"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="Search all terms" autocomplete="off" placeholder="Search terms"></label>
+<select id="topic" aria-label="Choose a topic"><option value="">All topics</option>@OPTIONS@</select></div>
+<nav class="tabs" aria-label="Collections">
+<button data-page="next">Next 18</button>
+<button data-page="all">All 512</button>
+<button data-page="alpine">Alpine</button>
+<button data-page="fantasy">Fantasy</button>
+<button data-page="mobile">Mobile</button>
+<button data-page="six">Original six</button>
+<button data-page="saved" id="saved">Shortlist · 0</button></nav>
+</div></div>
+<main class="wrap">
+<noscript><p>All entries are listed below. Use Find to locate a term. To filter by collection or collect a shortlist, open this guide in a browser with JavaScript on.</p></noscript>
+<div class="js" id="summary"><div class="line"><h2 id="heading"></h2><span id="counter" role="status" class="readout"></span></div><p class="blurb" id="blurb"></p>
+<div id="acts" class="actions" hidden><button class="fill" id="compose">Build a prompt</button><button id="export" class="quiet">Save list as CSV ↓</button></div></div>
+<div id="list">@ARTICLES@</div><div id="end" class="js"></div>
+</main>
+<footer><div class="wrap by"><p>Each source opens online. The definitions and field tests work offline.</p><a href="#top">Back to top ↑</a></div></footer>
+<dialog id="modal" aria-labelledby="prompt-title"><div class="line"><h2 id="prompt-title">Your game prompt</h2><button id="close" aria-label="Close">×</button></div><textarea id="text" aria-label="Editable prompt"></textarea><div class="actions"><button class="fill" id="copy">Copy prompt</button><span id="feedback" role="status"></span></div></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const storeKey = 'jalapeno-graphics-guide-picks-v1';
+const getTitle = node => node.querySelector('h3').textContent;
+const number = node => Number(node.dataset.idx);
+const norm = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+
+const all = [...document.querySelectorAll('article')];
+const topics = $('topic').options;
+const bookmarks = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+  for (const i of saved) if (Number.isInteger(i) && all[i-1]) bookmarks.add(i);
+} catch { /* This browser may restrict storage for local files. */ }
+
+const terms = all.map(node => {
+  const text = [...node.querySelectorAll('small,h3,a,p')].map(el => el.textContent);
+  return norm([...text, node.querySelector('a').hostname].join(' '));
+});
+$('total').textContent = all.length + ' terms';
+$('topics').textContent = (topics.length - 1) + ' topics';
+$('links').textContent = new Set(all.map(n => n.querySelector('a').getAttribute('href'))).size + ' reference links';
+document.querySelector('[data-page="all"]').textContent = 'All ' + all.length;
+
+// Collections use stable, one-based term numbers from the glossary.
+const sets = {
+ next:['Beyond the original six','Three follow-ups for each starting point. Use + to collect terms for a game prompt.',
+ ['01   Instancing','Keep a crowded scene fast',9,13,17],
+   ['02   PBR materials','Make surfaces react to light',32,41,43],
+   ['03   Sun shadows','Keep feet grounded as the camera moves',81,74,72],
+   ['04   Dust particles','Make motion leave a trail',88,97,109],
+   ['05   Volumetric light','Give distant peaks and light shafts depth',118,120,130],
+   ['06   Color grade','Keep detail when the light changes',143,157,163]],
+ alpine:['Alpine','Suggested tests for the helicopter, ski and wingsuit sequence. Replay the same line at the same speed.',
+ ['01   Helicopter','Push loose snow away from the rotor',90,97,98,99,114],
+   ['02   Ski edges','Leave a continuous trail through a hard carve',88,92,96,109,405],
+   ['03   Alpine light','Separate the ridges and keep snow highlights',118,120,132,135,157,189],
+   ['04   Wingsuit','Hold a readable flight line at speed',326,16,371,410,483,488]],
+ fantasy:['Fantasy','Suggested tests for a top-down town, dungeon and spell fight. Keep the camera height fixed for comparisons.',
+ ['01   Town','Break up stone, tile and timber repetition',175,209,230,331,333],
+   ['02   Dungeon','Make a torchlit exit easy to find',81,126,264,284,422],
+   ['03   Spell combat','Make hits readable in a crowded room',89,103,106,108,235,506],
+   ['04   Characters','Keep feet and weapons connected to the action',384,385,386,390,394],
+   ['05   Harbor','Connect waves, foam and boats',343,349,352,354,321]],
+ mobile:['Mobile','Profile the busiest camera angle on a real device. Compare the same input sequence at the same internal resolution.',
+ ['01   Measure','Find out what is late',492,494,498,500,501],
+   ['02   Visibility','Submit less geometry',1,9,13,16,503],
+   ['03   Pixels','Inspect bandwidth and transparency',179,191,504,505,506],
+   ['04   Motion','Reduce shimmer and trails',188,189,483,488,489]],
+ six:['The original six','Start with these foundations. The 12-model exercise uses distinct source models, with repeated instances of each.',
+ ['01   Scene building','Geometry, materials and light',1,26,249],
+   ['02   Air and finishing','Dust, volumetric lighting and color',86,123,147]]
+};
+// Problem words can surface related techniques even without a literal match.
+const aliases = {
+  plastic:[40,41,42,43,189],
+  snow:[88,89,97,98,109,118,120,143,157,189,331],shimmer:[72,179,184,188,189,469,474],flicker:[72,179,189,469,474],sliding:[385,386,389,405],
+  floating:[64,81,389],blurry:[179,180,184,363,372,474,481],smear:[483,484,486,488,489],
+  lag:[492,494,498,499,500,501],fog:[118,123,124,125,126,127,130],rotor:[90,97,98,114],lighting:[249,274,284,294],sparks:[89,96,101,102,103,110],
+  halo:[120,139,140,374],vsm:[76,77],ssr:[303],grass:[58,60,188,336,339],
+  skis:[88,96,109,405],dust:[86,88,97,98,109],stutter:[494,498,499],shiny:[32,41,43,45],
+  jitter:[494,72],ghosts:[483,486,488,489]};
+const related = word => Object.hasOwn(aliases, word) ? aliases[word] : [];
+let mode = 'next';
+
+function updateButton(node) {
+  const button = node.querySelector('.save');
+  const active = bookmarks.has(number(node));
+  button.textContent = active ? '✓' : '+';
+  button.setAttribute('aria-pressed', String(active));
+  button.title = active ? 'Remove from shortlist' : 'Save to shortlist';
+  button.setAttribute('aria-label', (active ? 'Remove ' : 'Save ') + getTitle(node));
+}
+
+function updateCount() {
+  $('pick').textContent = $('saved').textContent = 'Shortlist · ' + bookmarks.size;
+}
+
+function goTop() {
+  if ($('tools').getBoundingClientRect().top <= 1) $('tools').scrollIntoView();
+}
+
+function choose(page) {
+  mode = page;
+  $('topic').value = '';
+  $('q').value = '';
+  draw();
+  goTop();
+}
+
+function searchResults(query, topic) {
+  const words = query.split(' ');
+  const results = all.filter((node, i) =>
+    (!topic || node.dataset.c === topic) &&
+    words.every(word => terms[i].includes(word) || related(word).includes(i+1))
+  );
+  if (!query) return results;
+  const rank = node => {
+    const title = norm(getTitle(node));
+    if (title === query) return 0;
+    if (title.startsWith(query)) return 1;
+    if (title.includes(query)) return 2;
+    return related(query).includes(number(node)) ? 3 : 4;
+  };
+  return results.sort((a,b) => rank(a) - rank(b));
+}
+
+function draw() {
+  const query = norm($('q').value);
+  const topic = $('topic').value;
+  const filtered = Boolean(query || topic);
+  const collection = sets[mode];
+  const dest = document.createDocumentFragment();
+  let count = 0, heading, blurb;
+  function add(i) {
+    dest.append(all[i - 1]);
+    count++;
+  }
+  function group(label, title) {
+    const bar = document.createElement('div');
+    const tag = document.createElement('small');
+    const name = document.createElement('b');
+    bar.className = 'bar';
+    tag.textContent = label;
+    name.textContent = title;
+    bar.append(tag, name);
+    dest.append(bar);
+  }
+  for (const tab of document.querySelectorAll('[data-page]')) {
+    tab.setAttribute('aria-pressed', String(!filtered && mode === tab.dataset.page));
+  }
+  if (!filtered && collection) {
+    [heading, blurb] = collection;
+    for (const [label, title, ...ids] of collection.slice(2)) {
+      group(label, title);
+      ids.forEach(add);
+    }
+  } else if (!filtered && mode === 'saved') {
+    heading = 'Your shortlist';
+    blurb = 'Build an editable prompt from your picks. Save the CSV to keep a copy across devices.';
+    bookmarks.forEach(add);
+  } else {
+    heading = topic ? $('topic').selectedOptions[0].text : query ? 'Search results' : 'All ' + all.length + ' terms';
+    blurb = query ? 'Matches include terms, field tests and related concepts.'
+      : 'Browse by topic or search for a problem like “plastic”, “shimmer” or “sliding”.';
+    let last = '';
+    for (const node of searchResults(query, topic)) {
+      if (!filtered && last !== node.dataset.c) {
+        last = node.dataset.c;
+        const index = Number(last) + 1;
+        group('Topic ' + String(index).padStart(2, '0'), topics[index].text);
+      }
+      add(number(node));
+    }
+  }
+  if (!count) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = filtered ? 'No matching terms. Try a shorter search or choose All topics.'
+      : 'Tap + on any term to add it here.';
+    dest.append(empty);
+  }
+  $('heading').textContent = heading;
+  $('blurb').textContent = blurb;
+  $('counter').textContent = count + (count === 1 ? ' term' : ' terms');
+  $('list').replaceChildren(dest);
+  $('acts').hidden = filtered || mode !== 'saved' || !count;
+  $('end').replaceChildren();
+  if (filtered || mode !== 'all') {
+    const button = document.createElement('button');
+    button.className = 'fill';
+    button.textContent = filtered ? 'Clear filters' : 'Browse all ' + all.length + ' terms';
+    button.onclick = () => choose('all');
+    $('end').append(button);
+  }
+}
+
+$('list').addEventListener('click', event => {
+  const button = event.target.closest('.save');
+  if (!button) return;
+  const node = button.closest('article');
+  const i = number(node);
+  if (bookmarks.has(i)) bookmarks.delete(i);
+  else bookmarks.add(i);
+  updateButton(node);
+  updateCount();
+  try { localStorage.setItem(storeKey, JSON.stringify([...bookmarks])); } catch {}
+  if (mode === 'saved') draw();
+});
+$('pick').onclick = () => choose('saved');
+for (const tab of document.querySelectorAll('[data-page]')) tab.onclick = () => choose(tab.dataset.page);
+function search() {
+  mode = 'all';
+  draw();
+  goTop();
+}
+$('q').oninput = search;
+$('topic').onchange = search;
+
+$('compose').onclick = () => {
+  const picks = [...bookmarks].map(i => {
+    const node = all[i - 1];
+    return '- ' + getTitle(node) + ' — ' + node.querySelector('.tip').textContent;
+  });
+  $('text').value = [
+    'Run a focused game polish pass on [scene or action]. Preserve the medium, art direction, controls and save data. Check engine capabilities, my target hardware and the frame budget. Start with a repeatable gameplay capture and baseline measurements.',
+    picks.join('\n'),
+    'Choose the smallest useful combination for this scene. Compare one change at a time on the same route. Remeasure frame times and draw calls on the target device. Show matched frames, check motion, and report anything you could not test.'
+  ].join('\n\n');
+  $('feedback').textContent = '';
+  $('modal').showModal();
+};
+$('close').onclick = () => $('modal').close();
+$('copy').onclick = async () => {
+  const field = $('text');
+  field.focus();
+  field.select();
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(field.value);
+    copied = true;
+  } catch {
+    try { copied = document.execCommand('copy'); } catch {}
+  }
+  $('feedback').textContent = copied ? 'Copied.' : 'Text selected. Choose Copy.';
+};
+$('export').onclick = () => {
+  const lines = [['ID', 'Topic', 'Term', 'Meaning', 'Test', 'Reference']];
+  for (const i of bookmarks) {
+    const node = all[i - 1];
+    lines.push([i, topics[Number(node.dataset.c)+1].text, getTitle(node),
+      node.querySelector('p').textContent, node.querySelector('.tip').textContent,
+      node.querySelector('a').href]);
+  }
+  const quote = value => '"' + String(value).replaceAll('"','""') + '"';
+  const csv = lines.map(line => line.map(quote).join(',')).join('\r\n');
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8'}));
+  link.download = 'Game-Graphics-Shortlist.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+};
+
+all.forEach(updateButton);
+updateCount();
+draw();
+document.documentElement.classList.add('active');
+</script>
+</body>
+</html>

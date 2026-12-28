@@ -1,8 +1,11 @@
 """Rebuild the Claude upload from an explicit, text-only allowlist. No game project inputs."""
 import argparse
+import html
 import io
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
@@ -12,11 +15,48 @@ out = root / 'jalaaapeno.zip'
 entries = {'SKILL.md'}
 for directory, names in {
     'assets': 'index.html stack.html films.js game.js kit.js play.js world.js sprite-stack.js pbr.js',
-    'references': 'kit.md design.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md shorts.md sprite-stacking.md NOTICE.txt',
-    'scripts': 'check.mjs visuals.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
+    'references': 'kit.md design.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md shorts.md sprite-stacking.md graphics.md graphics-catalog.md graphics.html NOTICE.txt',
+    'scripts': 'check.mjs visuals.mjs graphics.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
     'engines': 'godot/jal_jump.gd roblox/JalJump.lua unity/JalJump.cs unreal/JalJump.h unreal/import_glb.py',
 }.items():
     entries.update(f'{directory}/{n}' for n in names.split())
+
+
+def render_guide():
+    """Keep numeric IDs stable for bookmarks and field-guide collections."""
+    catalog = (skill/'references/graphics-catalog.md').read_text(encoding='utf-8')
+    template = (root/'tools/guide.template.html').read_text(encoding='utf-8')
+    topics, articles, terms, links = [], [], set(), set()
+    for line in catalog.splitlines():
+        if line.startswith('## '):
+            topics.append(html.escape(line[3:]))
+        if not re.match(r'^\| \d', line):
+            continue
+        index, term, meaning, test, link = (v.strip() for v in line[1:-1].split('|'))
+        number = len(articles) + 1
+        if index != f'{number:03}' or not term or term.casefold() in terms or not meaning or not test:
+            raise ValueError('Missing, duplicate or out-of-order entry at '+index)
+        terms.add(term.casefold())
+        match = re.fullmatch(r'\[([^\]]+)\]\((https://[^\s]+)\)', link)
+        if not match or match[1] != (urlsplit(match[2]).hostname or '').removeprefix('www.'):
+            raise ValueError('Invalid source for '+term)
+        links.add(match[2])
+        term, meaning, test, host, url = map(html.escape, (term, meaning, test, *match.groups()))
+        articles.append(
+            f'<article id="t{number}" data-idx="{number}" data-c="{len(topics)-1}">'
+            f'<div class="head"><small>{index} &nbsp; / &nbsp; {topics[-1]}</small>'
+            f'<h3>{term}</h3><a href="{url}" target="_blank" rel="noopener noreferrer">'
+            f'{host} ↗</a></div><div class="desc"><p>{meaning}</p><p class="tip">{test}</p></div>'
+            f'<button class="save js" type="button" aria-label="Save {term}" aria-pressed="false" '
+            'title="Save to shortlist">+</button></article>')
+    if len(terms) != 512 or len(set(topics)) != len(topics) or len(topics) != 22:
+        raise ValueError('Expected 512 terms and 22 distinct topics')
+    options = ''.join(f'<option value="{i}">{t}</option>' for i, t in enumerate(topics))
+    for key, value in [('@OPTIONS@',options), ('@SOURCES@',str(len(links))), ('@ARTICLES@','\n'.join(articles))]:
+        if template.count(key) != 1:
+            raise ValueError('Expected one template slot for '+key)
+        template = template.replace(key, value)
+    return template.encode('utf-8')
 
 
 def build():
@@ -50,6 +90,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--check',action='store_true')
     args = parser.parse_args()
+    guide = skill/'references/graphics.html'
+    if guide.resolve() != guide.absolute():
+        raise ValueError('Unexpected link at '+str(guide))
+    rendered = render_guide()
+    if args.check:
+        if not guide.exists() or guide.read_bytes().replace(b'\r\n', b'\n') != rendered:
+            raise SystemExit('Rebuild the offline guide with python3 tools/package.py')
+    else:
+        guide.write_bytes(rendered)
     data = build()
     if not args.check:
         out.write_bytes(data)

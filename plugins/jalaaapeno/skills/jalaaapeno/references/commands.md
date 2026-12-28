@@ -14,6 +14,7 @@ Treat these as ordinary requests, including case changes, misspellings and synon
 
 | Word | Evidence to collect |
 |---|---|
+| GRAPHICS | Search the [field guide](graphics-catalog.md) by name, ID or symptom. For recommendations, [choose techniques](graphics.md) that fit the project's style, hardware and frame budget. Give a cheaper option and a check in motion. A lookup or review leaves the game unchanged. |
 | LORE | Trace cast, motivation and ending against world state and every dialogue branch. |
 | GUTS | Win, lose, retry, then save and reload after consuming a unique item. Verify doors, collision and progression. |
 | DRIP | Compare silhouettes at the smallest in-game size, including a worn variant. |

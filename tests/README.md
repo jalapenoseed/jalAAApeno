@@ -7,6 +7,7 @@ npm install --no-save --no-package-lock three@0.170.0 playwright-core @napi-rs/c
 python3 -m pip install numpy pillow playwright
 S=plugins/jalaaapeno/skills/jalaaapeno
 python3 tools/package.py --check
+node tests/graphics.mjs
 node tests/feel.mjs
 node "$S/scripts/visuals.mjs"
 node tests/stack.mjs
@@ -16,6 +17,12 @@ python3 tests/native.py
 ```
 
 For the material render test, set `CHROME` explicitly on machines where Chromium lives outside /usr/bin. The native trace uses available C++17, Godot 4, Lua and Mono runtimes. Check the printed skips. Language tests alone cannot verify a build inside an editor.
+
+## Field guide
+
+Edit the definitions, tests and source URLs in `$S/references/graphics-catalog.md`. The numeric IDs also drive plan choices, saved picks and browser collections. Preserve them when updating entries. Edit the selection table in `$S/references/graphics.md` and the browser layout in `tools/guide.template.html`. Rebuild with `python3 tools/package.py` before checking the package. The offline lookup tests require only Node.js.
+
+Open `jalaaapeno/references/graphics.html` from an extracted ZIP while offline. Check the six starting terms, all 512 entries, the Alpine, Fantasy and Mobile collections, and the two results for VSM. Add both results to a shortlist, build a prompt and check the downloaded CSV. Repeat at phone width. With JavaScript off, use browser Find to locate an entry.
 
 ## Rendering checks
 

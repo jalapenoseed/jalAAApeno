@@ -1,5 +1,7 @@
 # The look
 
+For a specific symptom, [choose techniques](graphics.md) using the active renderer, art direction and target device. Use the [field guide](graphics-catalog.md) for definitions and tests. The browser kit supports a subset of the techniques in the catalog.
+
 ## Styles
 
 | Name | What changes | Also do by hand |
