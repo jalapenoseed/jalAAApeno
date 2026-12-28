@@ -1,0 +1,12 @@
+{
+  "name": "jalapenoseed-jalaaapeno",
+  "description": "One-shot game skill from Jalapeño Seed Productions",
+  "owner": { "name": "Jalapeño Seed Productions" },
+  "plugins": [
+    {
+      "name": "jalaaapeno",
+      "source": "./plugins/jalaaapeno",
+      "description": "One idea in, a finished small 3D game out, with a working renderer, combat, quests, menus, checks and two 9:16 films."
+    }
+  ]
+}

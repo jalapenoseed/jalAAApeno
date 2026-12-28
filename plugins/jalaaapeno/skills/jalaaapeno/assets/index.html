@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low Water</title>
+<meta name="claude:search" content="Low Water, a short third-person 3D adventure game that runs in the browser on a phone or computer. A drowned valley has resurfaced: talk to the ferryman, fight salvagers, find the key, open the boathouse and ring the bell. Has a character creator, interiors, loot, weapons, cutscenes and graphics styles from 16-bit to bodycam.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import { Game } from './game.js';
+import world from './world.js';
+new Game(world).start();
+</script>
+</body>
+</html>
