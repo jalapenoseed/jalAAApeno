@@ -1,0 +1,39 @@
+# Swarm: many hands on one game
+
+Use it only when the user asks for a swarm, a team or agents, and the session can start them. It costs a lot more, so say so in a line. For a small game, one pair of hands is faster and holds together better.
+
+## The order that works
+
+1. **The lead builds the floor first, alone.** Pick the kit, write the GDD, get one rough page playing with placeholder art, sound and screens behind the *final* method names. Prove it with the bot. Commit. Nobody starts before this.
+2. **Write `CONTRACT.md`.** Who owns which files, how to run and look, the method names everyone calls, the budget, the taste. Copy the rules of `screen.md` into it: **one camera, three buttons, a quiet screen**. Without that line every agent adds its own camera moves, its own counters and its own sparkle, and the sum is a mess.
+3. **Start them all at once**, each with its own files and nobody else's:
+
+| Who | Owns |
+|---|---|
+| Cast | hero, foes, props, townsfolk |
+| Sound | effects and tunes |
+| Screens | HUD, comic, menus, style |
+| Story | title scene, opening, ending, the two films |
+| One for each place | its level file, its route, its own proof |
+
+4. **While they work**, the lead reviews pictures, fixes the floor, and does not touch their files.
+5. **Put it together alone.** One pair of eyes over the whole thing: same loudness, same sentence case, same button places. Then take away a third of what is on screen.
+6. **Prove it twice:** each place with the bot, then the whole game from title to ending in one run.
+
+## What every brief needs
+
+- What to read first, and the only files it may write.
+- The place in one picture, what the player does there minute by minute, and what is taught without words.
+- "Playable first with plain shapes and the bot passing. Then art. Then polish."
+- "Look, list the three worst things, fix, look again. At least twice, at 390x844 and 844x390."
+- "No camera moves, no counters, no extra buttons. The path stays empty."
+- A budget in triangles and draw calls.
+- "Do not run git. Report in under 150 words: what exists, what is weak."
+
+## What goes wrong
+
+- **A shared browser.** Two agents taking pictures at once is the limit on a small machine. `tools/shot.mjs` has a lock. Keep it.
+- **Shared files.** Allow only tiny exact fixes in the lead's files, each with a line in `NOTES.md`.
+- **Fresh bots.** Start a new bot for each page. One that remembers the last page gets stuck.
+- **A quiet disagreement:** a bubble in capitals here and not there, two sounds for one thing. Only the lead sees these.
+- **Everybody's best idea at once.** Ten good effects make one bad screen. Cutting is the lead's real job.
