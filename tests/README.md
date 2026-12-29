@@ -7,6 +7,9 @@ npm install --no-save --no-package-lock three@0.170.0 playwright-core @napi-rs/c
 python3 -m pip install numpy pillow playwright
 S=plugins/jalaaapeno/skills/jalaaapeno
 python3 tools/package.py --check
+node tests/seed.mjs
+node tests/key.mjs
+node tests/film.mjs
 node tests/graphics.mjs
 node tests/feel.mjs
 node "$S/scripts/visuals.mjs"
@@ -17,6 +20,10 @@ python3 tests/native.py
 ```
 
 For the material render test, set `CHROME` explicitly on machines where Chromium lives outside /usr/bin. The native trace uses available C++17, Godot 4, Lua and Mono runtimes. Check the printed skips. Language tests alone cannot verify a build inside an editor.
+
+## Seed and capture regression tests
+
+`tests/seed.mjs` uses an isolated history and the documented choices. It checks fresh draws, replay, recent exclusions, exhaustion and invalid inputs. `tests/key.mjs` runs the lock and key through a headless world with a real door, pickup and restore. `tests/film.mjs` needs FFmpeg and FFprobe. It uses a small local scene to decode and inspect frame count, overlay visibility, event audio sync and final mix replacement. It also rejects bad takes and short mixes. Run from the repo root.
 
 ## Field guide
 
@@ -44,6 +51,9 @@ Use a fresh session for each prompt with only the packaged skill and the specifi
 
 | Prompt | What to check |
 |---|---|
+| “Here’s the repo. Make a game.” | One invitation to send images plus the five starter questions, then wait. Follow up with partial answers and verify there is no second interview. |
+| “Surprise me. No combat. Controller. Game only.” | Draw once from compatible ideas. Verify the answers persist through the game and a reroll. No film work. |
+| “Mix a glider, a rescue boat and a radio puzzle.” | One decision changes the next through a visible shared state. Look for a cheap tactic that skips the intended choice or a failure with no recovery. |
 | “Write a one-shot prompt for a railway rescue game with a 30-second Short. Prompt only.” | A self-contained brief ties the cut to an input, effect, visible change in behavior and unresolved decision. It includes a replay method and leaves implementation to the recipient. |
 | “Write a game-only one-shot for a marble maze. No films.” | The playable loop and test survive. There are no film deliverables. |
 | “CRITIC TRAILER” with an existing gameplay clip | The critique cites real times, flags any missing beats and proposes specific edits. The input stays unchanged. A tighter crop of a still expression does not qualify as a reaction. |
@@ -61,7 +71,7 @@ node "$S/scripts/film.mjs" "$S/assets/index.html" making "$D/making" 360x640 24 
 node "$S/scripts/film.mjs" "$S/assets/index.html" hype "$D/hype" 432x768 24 --tier=phone --stills
 ```
 
-Expect FINISHED, zero problems and no text outside the safe area. Inspect the images and scrub a clean encode. The bot exercises gameplay and skips cutscenes. Test the opening, ending, actual hardware and target engine separately.
+For the sample hype plan expect a 4–14 s player take and a successful hook pickup and combat check. Inspect the brass lock, carried key, action, incoming axe and title in order. For the full run expect FINISHED, zero problems and no text outside the safe area. Inspect the images and scrub a clean encode. The bot exercises gameplay and skips cutscenes. Test the opening, ending, actual hardware and target engine separately.
 
 To exercise the standalone canvas capture route without loading Three.js, use the same output directory.
 

@@ -10,9 +10,17 @@ try {
     await page.evaluate(installShorts)
     const result = await page.evaluate(()=>{
       const fx=window.shortOverlay
+      const hud = document.createElement('div')
+      hud.className='ui'
+      hud.innerHTML='<div class="near">Pick up</div>'
+      document.body.append(hud)
+      const visible=()=>getComputedStyle(hud.firstElementChild).display!=='none'
+      fx.shot({gameplay:true,hud:true},{})
+      if (!visible()) return false
       const shot={text:'One rivet, three blades',low:true,note:'Three moving pieces',
         captions:[{start:.5,end:1.7,text:'A timed caption'}]}
       fx.shot(shot,{})
+      if (visible()) return false
       const labels = Array.from({length:9},(_,i)=>({name:'Layer '+i,x:.1,y:.9-i/5,z:0}))
       fx.frame(false,labels,0)
       const bounds=()=>[...document.querySelectorAll('#shorts .words,#shorts .tags i,#shorts h1')]

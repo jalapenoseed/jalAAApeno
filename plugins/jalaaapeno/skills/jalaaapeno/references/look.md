@@ -13,7 +13,7 @@ For a specific symptom, [choose techniques](graphics.md) using the active render
 | `ps5` | everything on | more variety, close detail where the player stops |
 | `bodycam` | first person, bent lens, slow exposure, noise, walking sway, time stamp | plain daylight, ordinary places, no music, hard echoing sound |
 
-These are looks. They are not a claim about any console.
+Treat these as renderer presets. They establish neither console performance nor asset quality. [Check the playable scene against its art target](art-direction.md) before tuning the grade.
 
 ## The base, in order
 
@@ -75,8 +75,8 @@ Others: rim light on cloth is `sheen`, light patterns under water and wet shores
 | You see | Cause | Do |
 |---|---|---|
 | Plastic | even roughness | `rough: [high, low]`, `dirt` |
-| Toys | wrong size, one tint | real metres, three tints |
-| Floating | no contact | sink it 5 cm, `dirt`, grass or stones round the base |
+| Toys | uniform bevels, weak anatomy, wrong scale | check proportions and working joints against references, vary edge widths and surface response |
+| Floating | lost contact | match support height, pivot, collision, foot plants and shadows on the actual route |
 | Wallpaper | one tile repeated | `over`, larger `size`, break it with props |
 | Grey soup | haze too high, sun behind a cloud | `haze` under 3, move `turn` |
 | Everybody a twin | same build | `tall`, `wide`, `age`, coat or hat |

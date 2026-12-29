@@ -1,7 +1,7 @@
 {
   "name": "jalaaapeno",
-  "version": "0.5.0",
-  "description": "Build and polish games with one-shot briefs, Game Feel, six rendering checks, a 512-term graphics guide, PBR tools, sprite stacks, Blender, native movement adapters and cinematic gameplay trailers with effects, character reactions and suspense.",
+  "version": "0.6.0",
+  "description": "Start with optional images and five questions. Draw a fresh game seed around one playable decision. Compare hero models and animation in motion, improve game feel and capture a cinematic trailer that shows what the player did. Includes the 512-term graphics guide, PBR tools, sprite stacks, Blender and native movement adapters.",
   "author": {
     "name": "Jalapeño Seed Productions",
     "url": "https://github.com/jalapenoseed"

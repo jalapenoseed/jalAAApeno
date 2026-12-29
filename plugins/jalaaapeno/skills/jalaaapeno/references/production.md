@@ -1,5 +1,7 @@
 # From a design sheet to a playable asset
 
+Choose the [visual target and asset source](art-direction.md) first. Compare the imported candidate against that target on the same playable route before expanding the kit.
+
 Use a new folder for every candidate. Keep research, private work files and credentials outside the game root. Only the approved runtime files belong there. Set a budget per asset, including maximum instances, triangle count, map size, clips and screen coverage. Keep a source scene in metres, a visible-only export collection, meaningful object names and one versioned export per variant.
 
 ## Asset Forge
@@ -8,7 +10,7 @@ If the open-source [Asset Forge core](https://github.com/jalapenoseed/asset-forg
 
 1. Create a job with the asset brief, dimensions in Blender axes, triangle and image budgets and scale landmarks. Supply only the authorized project references from the material pass. Generate the materials for this job. Keep any unrelated collections disconnected.
 2. Inspect the plan for parts, sockets, pivots and repeating interfaces. Build one test pair before expanding a kit. Keep the job ID with the asset version in the project notes.
-3. Run technical validation on the actual GLB. Inspect the model at eight angles, from the player's normal camera and one close-up against the references. Exercise the full motion range with and without attachments. Recheck the exported bytes after any repair. Leave appearance and reuse approval to the owner.
+3. Run technical validation on the actual GLB. Inspect the model at eight angles, from the player's normal camera and one close-up against the references. Exercise the full motion range with and without attachments. Recheck the exported bytes after any repair. Record the visual decision and honor the owner's reuse permissions.
 4. Export only the chosen version. If Forge is absent, carry the same checklist through Blender directly. Do not copy a Forge data directory, historic jobs, private generators or library files into a game or this skill.
 
 ## Blender

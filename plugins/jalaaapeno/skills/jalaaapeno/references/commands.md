@@ -1,16 +1,17 @@
 # JalapeñoScript for games
 
-Treat these as ordinary requests, including case changes, misspellings and synonyms. Preserve explicit scope. A request to critique produces a report. “86” or “NO” excludes what follows. A bare idea starts a game. For an existing game, preserve its style, data formats and player progress. Commands never authorize a purchase, disclosure or publication on their own.
+Treat these as ordinary requests, including case changes, misspellings and synonyms. Preserve explicit scope. A request to critique produces a report. “86” or “NO” excludes what follows. A bare idea starts the [image invitation and five questions](start.md). For an existing game, preserve its style, data formats and player progress. Commands never authorize a purchase, disclosure or publication on their own.
 
 ## Plan, run and check
 
-- **ONE SHOT / ONESHOT** — follow the [one-shot brief](one-shot.md). For a handoff, write the filled prompt and stop. For a full build, design trailer moments with the game and rehearse them at first playable unless films are excluded.
-- **TRAILER** — use [trailer direction](trailer.md) and the [capture guide](shorts.md). Prove the core action, feature the effect and reaction, then leave one new question open. For **CRITIC TRAILER**, give timecoded findings and specific recuts or missing takes without editing.
+- **START / NEW GAME** — use [Start a game](start.md) once. Keep the answers and reference traits fixed. **SURPRISE ME** skips questions. **REROLL** changes open choices with a fresh seed. **REPLAY SEED** restores the saved options and seed. Keep game progress separate.
+- **ONE SHOT / ONESHOT** — follow the [one-shot brief](one-shot.md). For a handoff, write the filled prompt and stop. Connect references through one playable decision. Compare tactics and finish the [focal assets](art-direction.md) in the same encounter before expanding. Rehearse the trailer there unless films are excluded.
+- **TRAILER** — use [trailer direction](trailer.md) and the [capture guide](shorts.md). Cut one complete action first. Verify the goal and outcome without added copy or audio. Build spectacle, a reaction and a new question from that action. For **CRITIC TRAILER**, give timecoded findings and specific recuts or missing takes without editing.
 - **PREP** — identify the main action and write a test the player can see. For multiple changes, give each a short ticket in the project's existing tracker or `TICKETS.md`. Include owner, files, dependencies and evidence of success. **TICKETS** shows status. **LEFTOVERS** resumes against the current files and unresolved tests.
-- **ZERG n / SWARM n** — split into independent tasks and run the ready ones in parallel where possible. Assign one writer per file. Agree on interfaces first. Combine the work and replay it together. Without parallel workers, do the same tasks in dependency order.
+- **ZERG n / SWARM n** — split into independent tasks and run the ready ones in parallel where possible. Assign one writer per file. Agree on the same player goal, state change, visual target, exclusions and interfaces first. Combine the work and replay it together. Without parallel workers, do the same tasks in dependency order.
 - **BOSS “condition” / LOOP n** — reproduce the failure first, make a change, run the same test again. Default to three attempts when asked to loop. Stop on success. Identify any remaining failure and its evidence when the limit is reached.
 - **REITERATE / CRITIC** — replay and address the three weakest moments, then seek an independent check of those moments, a restart and one unexpected action. **SLOWCOOK** combines PREP, LOOP, REITERATE and CRITIC.
-- **COOK / MEGACOOK** — finish a playable build. Increase depth of the requested feature before adding scope. **BLITZ / SIMMER / DRIVETHRU** favor the smallest playable result. **SPICE 0–10** sets how far to push creative choices. **FULLCOURSE** plans, parallelizes, checks all applicable rows and performs independent review. **PARTY** always includes **BOUNCER**.
+- **COOK / MEGACOOK** — finish a playable build. Compare a routine attempt with a skilled one on the same route. Fix a dominant mindless tactic or unreadable consequence before adding scope. **BLITZ / SIMMER / DRIVETHRU** favor the smallest playable result. **SPICE 0–10** sets how far to push creative choices. **FULLCOURSE** plans, parallelizes, checks all applicable rows and performs independent review. **PARTY** always includes **BOUNCER**.
 
 ## Choose checks
 

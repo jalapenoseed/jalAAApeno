@@ -1,12 +1,18 @@
 # Direct a gameplay trailer
 
-Give the viewer a move they want to try and a question they want answered. Show one complete payoff. Leave a different outcome open.
+Give the viewer a move they want to try and an image they will remember. Resolve a small problem on screen. Leave the outcome of a harder one open.
 
 ## Choose the scene before shooting
 
-Write one sentence in the player's voice. “I can tow a boat through the breakers, but can I hold two lines when the storm hits?” Pick a shot that explains the first half without words. Save the second half for the moment the stakes change.
+Write one sentence in the player's voice. “I can tow a boat through the breakers, but can I hold two lines when the storm hits?” Pick one run that explains the first half without words. Save the second half for the moment the stakes change.
 
 For a new game, use the [one-shot brief](one-shot.md) while designing the first playable loop. For an existing game, verify the project, build, platform and available footage. Play the route first when possible. Mark each take as normal play, in-engine cinematic or production footage. Use gameplay to substantiate every playable claim. Keep free cameras, altered states, concept art, slow motion and debug views out of the uninterrupted gameplay take. Keep production breakdowns in the making-of.
+
+## Cut the action first
+
+1. **Start with the best continuous take.** Include the instant before the choice and the recovery. Watch at phone size without music, narration or added text. Can you point to the player, target, obstacle and result? If play seems automatic, show a costly miss and a successful change of tactic from the same setup.
+2. **Work outward from that take.** Follow the same person, object or destination from the hook into play. At each cut ask what the viewer learned and why the next shot follows. Remove unrelated features even if the footage looks good.
+3. **Earn the surprise.** Let the audience predict the outcome before bending the rule. If a new character, meter or ability needs explaining at the climax, introduce it in use earlier or cut it.
 
 ## Direct five moments
 
@@ -18,7 +24,7 @@ For a new game, use the [one-shot brief](one-shot.md) while designing the first 
 | Performance | Show a baseline, a stimulus and a changed expression or decision. Follow the captain's glance to the taut cable. Hold as a grin fades, fingers tighten and the throttle eases. | After the change registers at viewing size. A closer crop of an idle face adds no performance. |
 | Mystery | Reuse a rule or sound the viewer now knows. A second distress flare rises while the first line is still taut. Let the captain look back. | Before the decision or consequence. Keep the real stakes visible. Save the solution, ending and final reveal. |
 
-Combine moments in a single take where possible. If a character has an expressive rig, plan a dedicated close-up. Show the eyes finding the danger, a breath catching or a smile fading before the body moves. Check the gaze against the next shot. In a two-person scene, show how one character changes the other's decision.
+Combine moments in a single take where possible. If a character has an expressive rig, plan a close-up. Show the eyes finding the danger, a breath catching or a smile fading before the body moves. Check the gaze against the next shot. If the face loses detail, the eyes drift or a hand passes through a prop, repair the model, light or pose before filming. A clear grip, flinch or change of course can carry the scene.
 
 For creatures use posture, ears, wing rhythm or a partner's response. For games without actors, let the player's hesitation, a machine under strain or a changing environment carry the reaction. Keep it true to the genre. Curiosity can come from a clever puzzle, a joke or an invitation to explore.
 
@@ -36,13 +42,21 @@ Use these timings as starting points. Give the action room to finish. For a game
 | Legible title and verified next step if available | 27–30 | 56–60 |
 
 - Make every return to the same angle change the choice, risk, relationship or result. Trade repeated hits for a near miss, a recovery and a skilled variation. In a longer demo show a second route, progression or an unexpected use of the mechanic.
-- Use a wide shot for geography, a close shot for emotion or contact and the player view for control. Maintain screen direction and sight lines. Cut on motion or bridge scenes with sound. Give the strongest image time to register. An optional brief sting after the title can deepen the question.
-- Build around a recognizable game sound. Let it lead a cut, drop the music for a breath or a decision, then bring the mix back on the actual event. Keep impact, movement, ambience and any dialogue distinct. Use narration only when it adds character or stakes. Use original or cleared audio.
+- Give the biggest image a familiar scale cue. Hold the tiny tug against the rising wall of water, then let the wave swallow the horizon. Move the camera to follow or reveal something. Match screen direction and the viewer's point of focus across fast cuts. Reestablish geography in a wide shot after a reversal.
+- Build around a recognizable game sound. Let the cable creak lead into the close-up, pull the score and weather down for the decision, then land the hull impact on contact. Check that the cue still reads on a small speaker or mono downmix. Use original or cleared audio. Replace temporary music and restore synchronized game sounds before calling the mix final.
 - Compose 9:16 and 16:9 separately when both are requested. In portrait, protect faces, hands, hazards, landing points and text from platform controls. Apply [framing and capture checks](shorts.md) to the final crop.
+
+## Make every word earn its place
+
+Try the cut with the title alone. Add a line only if it clarifies a goal, risk, rule or relationship at the instant it matters. Name what the viewer sees. Keep dialogue intelligible, subtitles accurate and each portrait caption to six words or fewer. Read it aloud at playback speed. If the copy could sell ten unrelated games, delete it.
+
+**Example edit.** “The sea remembers” over a storm, a face and a flare leaves the mission unclear. Open on a flare above a skiff drifting toward rocks. Show the tug hook the skiff, ease off as the line strains, then pull it clear in one player-view take. Let a second flare light the wheelhouse while the first line is still taut. If a radio call helps, use “Another boat on the rocks.” Only promise a second rescue if the game supports it.
 
 ## Review the actual export
 
-Watch once at normal speed, muted at the intended display size. Then play with sound and scrub contacts, transitions and the title. Check clipping, sliding, camera pops, obscured targets, repeated footage, audio sync and whether dialogue masks the action. Inspect the encoded movie, including the last frame. A contact sheet alone cannot show timing or acting.
+**Cold viewing.** When available, give a fresh reviewer only the encoded cut. After one muted play at viewing size, ask “Who or what does the player control? What's the goal? Which move changed the outcome? Which image stayed with you? What are you wondering now?” Record their answers before sharing the premise. A mood or genre alone fails. If nothing sticks, stage a stronger reveal. Without a fresh reviewer, run a self-check and mark independent review pending.
+
+Watch once muted at normal speed, then with sound. Scrub contacts, transitions and the title through the last frame. Check clipping, sliding, camera pops, obscured targets, repeated footage, audio sync and whether dialogue masks the action. A contact sheet alone cannot show timing or acting.
 
 Record short time ranges and observations in the existing review notes. Keep proposed edit times separate from observed timecodes. For footage-only reviews, flag any camera, controls, build or audio details you cannot verify. Give a specific recut or missing take for each weak moment and leave the files unchanged.
 

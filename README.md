@@ -1,15 +1,29 @@
 # jalAAApeno
 
-A game production skill for Claude by Jalapeño Seed Productions. Start with a playable adventure, build rotating pixel art, or bring an existing game in for a focused polish pass.
+Build a game around one move worth mastering. Give this repo to your coding agent or [install the Claude skill](#install). Start with **“Use jalAAApeno to make me a game.”**
 
-[![BRAD and Low Water, two games made with jalAAApeno](previews/jalaaapeno-trailer.gif)](previews/jalaaapeno-trailer.mp4)
+## Start with five questions
 
-**[Watch the 32-second trailer with sound](previews/jalaaapeno-trailer.mp4).** It shows two games: **BRAD: Best of Three**, which started as an idea about rock paper scissors, and **Low Water**, which started with no game idea at all. Low Water is included here to play.
+Drop in a picture of a character, a place, an action or a mood if you have one. Say what you want to keep or avoid. You can answer in fragments, skip questions or say **“surprise me”** to get a fresh idea immediately.
 
-## Version 0.5.0
+1. Who do you want to be, and where are you?
+2. What should feel great to do over and over?
+3. What are you trying to pull off, and what makes it hard?
+4. What should it look, sound and feel like?
+5. Where will you play and what should I deliver?
 
-- **One-shot games and handoffs.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) ties trailer moments to playable events before animation and effects work begins. Use it to build a game or write a self-contained prompt for another builder.
-- **Cinematic gameplay trailers.** [Direct the cut](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) around one uninterrupted gameplay payoff, a signature effect, a change in expression or behavior and a new question left open at the title. Review the encoded result at phone size with sound and muted.
+**For agents opening this repo**, read [Start a game](plugins/jalaaapeno/skills/jalaaapeno/references/start.md) first. Ask only what's missing in one message. Use the answers and images to constrain the draw. For existing games or repo maintenance, follow the task directly.
+
+**“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
+
+## Version 0.6.0
+
+- **One coherent game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) tests a passive attempt, a mistake and a skilled variation on the same encounter. Every mode changes the next decision. Prompts carry these tests to the next builder.
+- **Models that hold up in motion.** [Finish a playable scene](plugins/jalaaapeno/skills/jalaaapeno/references/art-direction.md) before expanding. Compare the best available assets, scale, expression, contact, lighting and material response against the target from the play camera and the closest shot.
+- **Readable gameplay trailers.** [Direct a complete action](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) before editing the spectacle. The Low Water example now matches a modeled lock and key, then follows ten uninterrupted seconds of player input. [Capture](plugins/jalaaapeno/skills/jalaaapeno/references/shorts.md) supports clean previews, synchronized kit effects, gameplay state checks and a supplied final mix.
+
+## Included tools
+
 - **Game Graphics Field Guide.** Search [512 terms in 22 topics](plugins/jalaaapeno/skills/jalaaapeno/references/graphics-catalog.md). Each entry includes a practical test and a reference. Use [GRAPHICS](plugins/jalaaapeno/skills/jalaaapeno/references/graphics.md) for recommendations that fit the art direction, hardware and frame budget.
 - **Six rendering checks.** Run [VISUALS](plugins/jalaaapeno/skills/jalaaapeno/references/look.md#six-rendering-checks) on a playable route for 12-model instancing, PBR materials, sun shadows, dust particles, volumetric light and color grading. The bundled [browser test](plugins/jalaaapeno/skills/jalaaapeno/scripts/visuals.mjs) generates 12 unique shapes, places four copies of each and compares the same scene with each layer switched individually.
 - **Game feel is included.** Play the core action, score nine checks, address the weakest three and replay. The [complete pass](plugins/jalaaapeno/skills/jalaaapeno/references/game-feel.md) includes 12 genres, TypeScript helpers, accessibility, realism and the blind photo comparison. No second skill install is required.
@@ -29,6 +43,19 @@ claude plugin install jalaaapeno@jalapenoseed-jalaaapeno
 ```
 
 For the Claude app, download [jalaaapeno.zip](jalaaapeno.zip) and upload it where you manage skills. The archive uses the same [SKILL.md](plugins/jalaaapeno/skills/jalaaapeno/SKILL.md), scripts and references as the plugin.
+
+## Try a seed
+
+Run from the repo root with Node.js. The third command uses your own [ordered alternatives](plugins/jalaaapeno/skills/jalaaapeno/references/start.md#roll-within-those-choices).
+
+```sh
+S=plugins/jalaaapeno/skills/jalaaapeno
+node "$S/scripts/seed.mjs"
+node "$S/scripts/seed.mjs" --seed=42
+node "$S/scripts/seed.mjs" choices.json --history=./local-draws.json
+```
+
+Default history lives in `~/.jalaaapeno/recent.json`. Use `--no-history` for a stateless draw. Keep local notes and images out of published game files. Explicit seed replay leaves history alone.
 
 ## Find a technique
 
@@ -62,6 +89,10 @@ The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. Wi
 See the [game commands](plugins/jalaaapeno/skills/jalaaapeno/references/commands.md) for PREP, SWARM, BOSS, LOOP, CRITIC and the individual art, gameplay and performance checks.
 
 ## Play Low Water
+
+[![BRAD and Low Water, two games made with jalAAApeno](previews/jalaaapeno-trailer.gif)](previews/jalaaapeno-trailer.mp4)
+
+[Watch the earlier 32-second showcase with sound](previews/jalaaapeno-trailer.mp4). It shows BRAD and a previous build of Low Water. Run the current [capture example](tests/README.md#game-and-capture) to see the revised route.
 
 The included browser game features a flooded valley, two interiors, modular characters, combat, loot, dialogue, a quest and saves.
 

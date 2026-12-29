@@ -8,19 +8,25 @@ Frame the main action just below the main caption, away from right-side controls
 
 ## Shoot
 
-The included `assets/films.js` demonstrates staging, custom cameras and timing. Some shots reposition actors or change combat values. For the uninterrupted gameplay take, record normal play or replay normal inputs with the original rules, camera and timing. Keep the demo staging separate.
+In `assets/films.js` the Low Water trailer matches a lock to its key, plays through an actual pickup and fight, then returns to the carrier. Only the making-of stages actors for breakdowns. Replace the example with the new game's route. Record normal inputs with original rules, camera and timing. Keep goals, danger and the visible result in frame.
 
-**Sound matters.** The bundled `film.mjs` mutes the browser and adds a generated score. Treat its audio as a timing reference. Record game audio separately or rebuild it from the game's own cues on the same timeline. Replace the temporary track with the final mix in the editor. Check the hit, reaction, quiet beat and title against the encoded picture.
+**Player takes.** Mark each ordinary shot `gameplay: true`. On the unbroken payoff shot, check the starting condition in `start(G)` and return true from a synchronous `verify(G)` only if the live result occurred. It runs before `end(G)`, including on the last shot. Keep scripted poses, custom cameras, retiming and state edits outside gameplay. When a HUD cue helps explain the action set `hud: true` to retain native kit UI for that shot and inspect it for overlaps. Standalone adapters control their own UI and cameras.
+
+**Cut for clarity.** Render a `--clean` review to remove added captions, tags and titles. Play it muted first. If the viewer cannot see the difference the player made, reframe, reshoot or improve the gameplay. Check that the final words add useful information and never cover the action.
+
+**Sound.** Preview captures run on a frame clock. Kit `hype` previews rebuild synchronous `G.ears.play()` effects in stereo at the frame that triggered them. Delayed timers, streams, ambience, voice tracks and custom audio need a separate recording or cue sheet. A preview with no captured events is silent. The making-of preview and optional `--temp-score` use a temporary timing track. For delivery supply the complete synchronized mix, including game effects, from time zero. `--mix` replaces preview audio. Listen for the hit, reaction, quiet beat and title in the encoded picture.
 
 Keep one idea per shot, at most six words at once and usually two short lines. Leave room for the viewer to see the hit before explaining it. Use real gameplay to show the reason for every claim. For a making-of, reveal the technique actually used, such as stacking slices, swapping parts or checking lighting. Start with an interesting motion and end on a clean title.
 
 In `assets/films.js`, time is in beats. Within a shot, optional captions use seconds on the final film clock, including slow motion. They replace the shot text while active. Omit the default text for silent gaps. Legacy `low` settings are ignored. Pass plain text, with a newline if desired. Use a compact SVG with a tight viewBox for the final logo.
 
 ```js
-{ time: 8, text: 'Cross the ridge',
-  captions: [{start: .3, end: 1.8, text: 'Watch the left edge'},
-             {start: 2, end: 3.8, text: 'Now jump'}],
-  frame(G,t,u) { /* drive the in-game camera */ } } // 4 seconds at 120 BPM
+// Supply replayInputs and the real game's state fields. Eight beats at 120 BPM give four seconds.
+{ time: 8, gameplay: true,
+  start(G) { if (G.skiff.docked) throw Error('Load the approach first') },
+  frame(G,t) { replayInputs(G,t) },
+  verify(G) { return G.skiff.docked && G.cable.intact },
+  captions: [{start: .3, end: 1.8, text: 'Ease off before it snaps'}] }
 ```
 
 Run previews from the game directory. Use different output names for reviews and release.
@@ -28,8 +34,11 @@ Run previews from the game directory. Use different output names for reviews and
 ```sh
 node <skill>/scripts/film.mjs index.html making guides 540x960 30 --stills --guides
 node <skill>/scripts/film.mjs index.html hype preview 540x960 30 --stills
-node <skill>/scripts/film.mjs index.html hype trailer.mp4 1080x1920 30
+node <skill>/scripts/film.mjs index.html hype clean.mp4 540x960 30 --clean
+node <skill>/scripts/film.mjs index.html hype trailer.mp4 1080x1920 30 --release --mix=final.wav
 ```
+
+**Release checks.** `--release` requires a separate mix long enough for the picture, checked with FFprobe. For `hype` it requires a marked player take with a payoff check and limits each caption to six words. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. These checks cannot judge the truth of custom callbacks, gameplay quality, sound balance or story clarity. Watch the result.
 
 The review guide marks exclusion areas in red. Green marks the usable region. The capture script checks the text bounds each frame. Split overflowing copy. Use `--only=1,4` with stills for selected zero-based shots. A still shows one moment per shot. Scrub the final encoded output at each caption change, on the fastest motion and on the title. Review once at phone size with controls visible. Guide masks cannot be burned into export through `--guides`.
 
@@ -41,5 +50,5 @@ For an independent browser game, see `assets/stack.html`. When the URL includes 
 
 ```sh
 node <skill>/scripts/film.mjs stack.html making stack-review 360x640 24 --stills --guides
-node <skill>/scripts/film.mjs stack.html making stack.mp4 1080x1920 30
+node <skill>/scripts/film.mjs stack.html making stack.mp4 1080x1920 30 --release --mix=stack-mix.wav
 ```

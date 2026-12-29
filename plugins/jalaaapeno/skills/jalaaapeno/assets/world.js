@@ -3,6 +3,90 @@ import { K, V, prop } from './game.js'; import { house } from './play.js';
 const { THREE, fbm, ridge, smooth, surface, block, grass, tree, scatter, boulder, rng, Cloth } = K;
 const WATER = -0.6, bump = (x, z, a, b, r, h) => h * Math.exp(-((x - a) ** 2 + (z - b) ** 2) / (r * r)), flat = (h, x, z, a, b, r, y) => h + (y - h) * smooth(r * 1.7, r, Math.hypot(x - a, z - b));
 const PLACES = { keeper: [-9, -6], boat: [17, 1], bell: [2, -30], camp: [13, -19] };
+
+// Shared metalwork. Batch each finish into one draw per prop.
+const brass = new THREE.MeshStandardMaterial({ color: '#ffbd42', metalness: 0.72, roughness: 0.29, emissive: '#482605' });
+const iron = new THREE.MeshStandardMaterial({ color: '#343a42', metalness: 0.77, roughness: 0.49 });
+function fitted(group, material, parts) {
+  const geometry = K.mergeGeometries(parts.map(p => {
+    const g = p.index ? p.toNonIndexed() : p;
+    g.deleteAttribute('uv');
+    return g;
+  }));
+  const m = new THREE.Mesh(geometry, material);
+  m.castShadow = m.receiveShadow = true;
+  group.add(m);
+  return m;
+}
+
+function brassKey() {
+  const g = new THREE.Group();
+  g.name = 'Boathouse key';
+  const band = (y, r) => new THREE.CylinderGeometry(r, r, 0.012, 16).translate(0, y, 0);
+  fitted(g, brass, [
+    new THREE.TorusGeometry(0.052, 0.013, 10, 32),
+    new THREE.CylinderGeometry(0.015, 0.013, 0.216, 16).translate(0, -0.16, 0),
+    band(-0.07, 0.024), band(-0.086, 0.02), band(-0.174, 0.019),
+    block(0.069, 0.022, 0.024, 0.004).translate(0.028, -0.198, 0),
+    block(0.043, 0.023, 0.024, 0.004).translate(0.016, -0.221, 0),
+    block(0.064, 0.021, 0.024, 0.004).translate(0.026, -0.248, 0)
+  ]);
+  return g;
+}
+
+function droppedKey() {
+  const g = new THREE.Group(), key = brassKey();
+  key.rotation.x = -Math.PI / 2;
+  key.position.set(0, -0.055, -0.1);
+  g.add(key);
+  return g;
+}
+
+function fitBoathouseLock(G, house) {
+  const lock = new THREE.Group();
+  lock.name = 'Boathouse padlock';
+  lock.position.set(0.525, 1.25, 2.59);
+  house.group.add(lock);
+  const shackle = new THREE.MeshStandardMaterial({ color: '#b6c3ca', metalness: 0.88, roughness: 0.23 });
+  fitted(lock, shackle, [
+    new THREE.TorusGeometry(0.061, 0.016, 12, 28, Math.PI).translate(0, 0.153, 0),
+    ...[-1, 1].map(s => new THREE.CylinderGeometry(0.016, 0.016, 0.08, 12).translate(s * 0.061, 0.114, 0))
+  ]);
+  fitted(lock, brass, [
+    block(0.223, 0.167, 0.078, 0.021, 4),
+    block(0.202, 0.132, 0.012, 0.006).translate(0, 0, 0.039),
+    new THREE.TorusGeometry(0.049, 0.003, 8, 32).translate(0, 0, 0.045)
+  ]);
+  // The hasp bridges the recessed door and the jamb. Set a dark keyway into the brass.
+  fitted(lock, iron, [
+    block(0.43, 0.078, 0.027, 0.009).translate(0, 0.147, -0.074),
+    block(0.11, 0.098, 0.09, 0.009).translate(-0.145, 0.147, -0.128),
+    block(0.045, 0.03, 0.126, 0.009).translate(0, 0.15, -0.016),
+    ...[-1, 1].map(s => new THREE.SphereGeometry(0.014, 12, 8).translate(s * 0.17, 0.147, -0.062)),
+    new THREE.CircleGeometry(0.02, 24).translate(0, 0.012, 0.046),
+    new THREE.CylinderGeometry(0.008, 0.014, 0.037, 12).translate(0, -0.014, 0.042)
+  ]);
+  const carrier = new THREE.Group(), key = brassKey();
+  fitted(carrier, iron, [block(0.032, 0.091, 0.045, 0.008).translate(0, 0, -0.017)]);
+  key.position.y = -0.084;
+  carrier.add(key);
+  carrier.position.set(0.057, -0.025, 0.187);
+  // Foes spawn after the buildings. Read the same live state after unlock, defeat and load.
+  let boss;
+  G.tick.push(() => {
+    lock.visible = house.door.locked === 'key';
+    if (!boss) {
+      boss = G.foes.find(f => f.kind.boss);
+      if (!boss) return;
+      boss.rig.bones.spine.add(carrier);
+    }
+    carrier.visible = !boss.down && lock.visible && !G.has('key');
+    const speed = boss.v.length();
+    key.rotation.x = -0.05 - Math.min(0.65, speed * 0.23);
+    key.rotation.z = 0.09 + Math.sin(G.time * 6) * (0.03 + Math.min(0.18, speed * 0.07));
+  });
+}
+
 export default {
   id: 'low-water', name: 'Low Water', studio: 'Jalapeño Seed Productions', seed: 11, look: 'ps5', dust: '#a89a80',
   logo: `<svg viewBox="0 0 640 210" style="width:min(560px,84vw);display:block;margin-bottom:18px" role="img" aria-label="Low Water"><g fill="#f4efe6" font-family="Georgia,serif" font-size="118" letter-spacing="-5"><text x="0" y="98">Low</text><text x="120" y="186">Water</text></g><path d="M0 122q28-13 56 0t52-3" fill="none" stroke="#ffb15c" stroke-width="3"/><path d="M238 88v-46a21 21 0 0 1 42 0v46l9 9h-60z" fill="none" stroke="#ffb15c" stroke-width="3"/><circle cx="259" cy="106" r="5" fill="#ffb15c"/></svg>`,
@@ -20,6 +104,7 @@ export default {
     const boatTurn = Math.atan2(PLACES.bell[0] - PLACES.boat[0], PLACES.bell[1] - PLACES.boat[1]);
     const k = (G.keeper = house(G, { id: 'keeper', x: PLACES.keeper[0], z: PLACES.keeper[1], turn: 0.7, wall: 'brick', tint: '#c8b8a8', door: 0.7 })), b = house(G, { id: 'boat', x: PLACES.boat[0], z: PLACES.boat[1], turn: boatTurn, w: 6, d: 5, wall: 'wood', tint: '#8a8a84', windows: false, locked: 'key', lockedLine: 'Padlocked. New padlock, old door.', lamp: '#9ac4ff', gable: 1.1 }); prop(G, 'table', k.to(-1.6, 0, -1), k.turn); prop(G, 'chair', k.to(-1.6, 0, 0), k.turn + 3.1); prop(G, 'bed', k.to(2.6, 0, -1.6), k.turn); prop(G, 'shelf', k.to(-0.4, 0, -2.62), k.turn); prop(G, 'stove', k.to(2.9, 0, 1.6), k.turn - 1.57, {}); G.item('letter', k.to(-1.5, 0.8, -1), { turn: 1, model: (() => { const g = new THREE.Group(), m = new THREE.Mesh(block(0.21, 0.004, 0.29, 0.001), surface('cloth', { tint: '#efe6d0' })); m.castShadow = true; g.add(m); return g; })() });
     G.boathouse = b;
+    fitBoathouseLock(G, b);
     G.chest(k.to(0.6, 0, -2.3), 'keeper', k.turn, 'keeperChest'); G.boatChest = G.chest(b.to(0, 0, -1.6), 'boat', b.turn, 'boatChest'); prop(G, 'crate', b.to(-2, 0, 0.6), 0.4); prop(G, 'crate', b.to(-2.1, 0.7, 0.5), 0.9); G.item('hook', at(-1.4, 7.6, 0.12), { turn: 1.9 });
     for (const [x, z] of [[11, -15.5], [16, -17], [15.4, -21.6], [10.2, -22]]) { const c = prop(G, 'crate', at(x, z), x), s = solids.list.at(-1); G.touchable({ id: `crate${x}`, once: true, at: at(x, z, 0.4), breaks: () => { c.removeFromParent(); s.off = true; for (const [q, n] of G.loot('crate')) G.item(q, V(x, 0, z), { n, tid: `cr${x}${q}` }); }, already: () => { c.removeFromParent(); s.off = true; } }); }
     // the bell frame, and what is left of the church
@@ -29,7 +114,7 @@ export default {
     const c = at(...PLACES.camp), fire = new THREE.PointLight('#ff8a3a', 14, 13, 1.7); fire.position.copy(c).add(V(0, 0.7, 0)); stage.scene.add(fire); for (let i = 0; i < 6; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.8, 9), surface('bark', { tint: '#4a4038' })); l.position.copy(c).add(V(Math.cos(i) * 0.12, 0.12, Math.sin(i) * 0.12)); l.rotation.set(1.15, i * 1.05, 0); l.castShadow = true; stage.scene.add(l); } G.tick.push((dt) => { fire.intensity = 13 + 4 * Math.sin(G.time * 11) * Math.sin(G.time * 7.3); if (Math.random() < dt * 26) G.puffs.emit(c.clone().add(V((Math.random() - 0.5) * 0.2, 0.2, (Math.random() - 0.5) * 0.2)), { n: 1, speed: 0.15, up: 2, dir: V(0, 4, 0), size: 0.3, grow: -0.5, life: 0.6, color: '#ff8a34', glow: 4, drag: 0.6 }); if (Math.random() < dt * 5) G.puffs.emit(c.clone().add(V(0, 1, 0)), { n: 1, speed: 0.2, dir: V(0, 3, 0), size: 0.45, grow: 3, life: 3, color: '#6a6660', alpha: 0.2, drag: 0.4 }); }); const P = [at(9.6, -21.4), at(9.6, -18.8)].map((q) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 2.3, 10), wood); m.position.copy(q).add(V(0, 1.1, 0)); m.castShadow = true; stage.scene.add(m); return q.clone().add(V(0, 2.2, 0)); }), tarp = new Cloth(2.6, 1.9, { nx: 14, ny: 10, pin: (i, j) => (j === 0 && i % 7 === 0 ? P[0].clone().lerp(P[1], i / 14).add(V(0, i === 7 ? -0.12 : 0, 0)) : null), material: surface('cloth', { tint: '#4a6a72', thin: true, thru: '#6a9aa8' }) }); stage.scene.add(tarp.mesh); G.tick.push((dt) => { if (G.hero?.p.distanceTo(P[0]) < 40) tarp.update(dt); });
     for (const q of G.trunks) solids.round(q.x, q.z, 0.26 * q.size, q.y - 1, q.y + 4); },
   hero: { name: 'Maren', look: { female: true, style: 'bun', hair: '#3a2418', skin: '#d9a889', eyes: '#4a6a5a', shirt: '#c8b89a', coat: '#3a4a3c', trousers: '#2f2d2c', boots: '#3a281c' }, bag: { plaster: 1 } },
-  items: { hook: { name: 'Boathook', weapon: 'club', note: 'Slow, long, heavy', stats: { tint: '#8a8a86' } }, sabre: { name: 'Harbour sabre', weapon: 'blade', note: 'Quick' }, flare: { name: 'Flare pistol', weapon: 'pistol', note: 'Five in the drum', stats: { ammo: 5, power: 30 } }, plaster: { name: 'Field dressing', heal: 45, note: 'Press Q', look: 'cloth', tint: '#e8e0d0' }, key: { name: 'New brass key', look: 'metal', tint: '#d8a848', size: [0.05, 0.02, 0.14] }, clapper: { name: 'Bell clapper', look: 'metal', size: [0.1, 0.1, 0.3], note: 'Eleven kilos of iron' }, coin: { name: 'Drowned coin', look: 'metal', tint: '#c89a48', size: [0.05, 0.01, 0.05], note: 'From under the reservoir' }, letter: { name: "Keeper's letter", note: 'Read', read: 'Maren,\n\nThey told us eleven days. It was six. I took the clapper down so she would not ring under the water and frighten the boats.\n\nIf the lake ever gives us back, hang it and ring once. Whoever is left will know to come home.\n\nThe salvage men have been asking about bronze. Do not sell them the bell.' } },
+  items: { hook: { name: 'Boathook', weapon: 'club', note: 'Slow, long, heavy', stats: { tint: '#8a8a86' } }, sabre: { name: 'Harbour sabre', weapon: 'blade', note: 'Quick' }, flare: { name: 'Flare pistol', weapon: 'pistol', note: 'Five in the drum', stats: { ammo: 5, power: 30 } }, plaster: { name: 'Field dressing', heal: 45, note: 'Press Q', look: 'cloth', tint: '#e8e0d0' }, key: { name: 'New brass key', model: droppedKey }, clapper: { name: 'Bell clapper', look: 'metal', size: [0.1, 0.1, 0.3], note: 'Eleven kilos of iron' }, coin: { name: 'Drowned coin', look: 'metal', tint: '#c89a48', size: [0.05, 0.01, 0.05], note: 'From under the reservoir' }, letter: { name: "Keeper's letter", note: 'Read', read: 'Maren,\n\nThey told us eleven days. It was six. I took the clapper down so she would not ring under the water and frighten the boats.\n\nIf the lake ever gives us back, hang it and ring once. Whoever is left will know to come home.\n\nThe salvage men have been asking about bronze. Do not sell them the bell.' } },
   loot: { keeper: { always: ['sabre', 'plaster'], some: [['coin', 0.5, 3]] }, boat: { always: ['clapper', 'flare'], some: [['coin', 0.8, 5]] }, crate: { some: [['plaster', 0.4], ['coin', 0.6, 2]] }, foe: { some: [['coin', 0.55, 2], ['plaster', 0.3]] }, boss: { always: ['key'], some: [['coin', 1, 6]] } },
   kinds: { hand: { look: { shirt: '#5a5f4a', trousers: '#3a3630', hat: '#2a2622', beard: '#3a2418', skin: '#b98566', wide: 1.08 }, hp: 54, weapon: 'club', warn: 0.55 }, cutter: { look: { shirt: '#7a3a2a', coat: '#2a2826', trousers: '#3a3f4a', style: 'short', hair: '#6a3a1c', skin: '#9a6a4a' }, hp: 48, weapon: 'blade', speed: 3.6, warn: 0.42 }, boss: { look: { coat: '#4a2a20', shirt: '#c8b89a', trousers: '#1f2226', beard: '#8a8784', hair: '#8a8784', style: 'bald', skin: '#c89a7a', wide: 1.26, tall: 1.94, brow: 1.4, jaw: 1.15, age: 0.8 }, hp: 150, weapon: 'axe', speed: 2.6, warn: 0.62, loot: 'boss', boss: true, sees: 11 } },
   foes: [{ kind: 'hand', at: [10.5, -17], turn: 2 }, { kind: 'cutter', at: [15.5, -19.5], turn: -1.5 }, { kind: 'boss', at: [13, -22], turn: 0.2 }, { kind: 'cutter', at: [-2, -26], group: 'late', wait: true }, { kind: 'hand', at: [6, -27], group: 'late', wait: true }],

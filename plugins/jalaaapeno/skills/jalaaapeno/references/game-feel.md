@@ -25,7 +25,7 @@ For a visual-only request, leave physics and audio alone. For a physical-only re
 5. **Play it again** and compare. Test on a phone-sized screen with touch if the game supports it.
 6. **Report briefly:** what felt wrong, what changed, which numbers to tweak, what was skipped and why.
 
-For a new game, build the checks that fit into the first playable version instead of adding them later.
+For a new game, test the decision before amplifying it. Replay the same setup with passive input, the most obvious repeated tactic and a deliberate change in timing or strategy. Record what the player saw and how each result changes the next move. If all three feel interchangeable, tune the rule, risk or reward before adding effects. In a creative toy test whether different intentions produce distinct, controllable results. Use the [one-shot encounter](one-shot.md#build-one-encounter-before-expanding) for the full comparison.
 
 If the user only asks for a review, give the scores and the top fixes and change nothing.
 

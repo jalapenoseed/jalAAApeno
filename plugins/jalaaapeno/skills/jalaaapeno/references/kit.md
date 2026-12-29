@@ -20,7 +20,7 @@ Units are metres, seconds and radians. Y is up. People face +Z when `turn` is 0.
 | `grow(G, K)` | plants and stones. `G.solids` exists here |
 | `build(G, K)` | houses, props, chests, items, moving things |
 | `hero` | `{ name, look, bag: { id: n } }` |
-| `items` | `id: { name, note, weapon, stats, heal, read, look, tint, size }` |
+| `items` | `id: { name, note, weapon, stats, heal, read, look, tint, size, model }` |
 | `loot` | `table: { always: [id or [id, n]], some: [[id, chance, n]] }` |
 | `kinds` `foes` | what a foe is; `{ kind, at: [x, z], turn, group, wait }`. `G.summon(group)` brings the waiting ones |
 | `folk` `talk` `quest` `rules` | see below |
@@ -29,10 +29,15 @@ Units are metres, seconds and radians. Y is up. People face +Z when `turn` is 0.
 
 `G` is the game: `G.stage`, `G.land.at(x, z)`, `G.solids`, `G.hero`, `G.foes`, `G.folk`, `G.flags`, `G.time`, `G.tick.push((dt) => …)`.
 
+## Seeded runs
+
+Keep the [design draw](start.md) in project notes. For a new game with variable encounters, set `world.seed` to the selected `streams.encounters` value. The kit initializes `G.R` from that number. Use separate `K.rng(streams.layout)` and `K.rng(streams.detail)` generators for level placement and decoration. Initialize each once per run. Keep nontraversable decoration out of the collision layout. Restore simulation state or replay from the same starting checkpoint and inputs. The sample's literal seeds keep its example route stable.
+
 ## Places
 
 - `house(G, { id, x, z, turn, w, d, h, wall, tint, roof, floor, inside, door 0-1, windows, lamp, locked: 'itemId', lockedLine })` returns `{ to(x, y, z), door, turn, light }`. `to` turns a point in the room into a point in the world. The front with the door faces +Z before `turn`. Use a persistent unique ID per building to restore its door, lock and collision after a save. Set objectives to the actual door, then the interior object when the route opens.
 - `prop(G, 'table' | 'chair' | 'shelf' | 'bed' | 'crate' | 'stove', at, turn, { tint })`. Add kinds to `PROPS`: rows of `[w, h, d, x, y, z, material]`.
+- Use `items[id].model()` to construct a fresh group for every drop. Match details on the carried item, dropped object and destination. See the boathouse key in `world.js`.
 - `G.chest(at, table, turn, id)`, `G.item(id, at)`, `G.touchable({ id, at, label, reach, once, use, already, breaks })`. `already` puts a used thing right after loading a save.
 - `surface(name, { tint, scale, world, over, dirt, dirtAt, thru, thin, flake, sway, vertexColors })`. `world: true` for whatever never moves. Names: rock soil turf sand snow bark wood brick concrete cloth leather hair skin metal rust paint. Add your own to `SURFACES`: one `height(u, v)` that tiles is a whole material.
 - `block(w, h, d, r)`, `boulder(seed)`, `tree(seed, { kind: 'broad' | 'pine' | 'dead', tall, leaf })`, `scatter(geometry, material, spots)`, `grass(land, …)`, `water(stage, …)`, `new Cloth(w, h, { pin })`.

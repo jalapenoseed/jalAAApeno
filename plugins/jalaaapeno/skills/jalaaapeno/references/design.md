@@ -2,22 +2,29 @@
 
 ## GDD.md
 
+Keep only sections that serve this game. For a one-shot, decide what carries forward between actions before writing story or naming features.
+
 ```
 # <Name>
 One sentence a stranger would repeat.
+Fixed answers, image traits and exclusions · defaults chosen by the builder
+Design seed, selected rule and version · private record of ordered options and runtime streams
 Verb: what the hands do most.        Look:        Length:
-The loop: what a minute is, what ten minutes are.
+The loop: show the cue, input, tradeoff, changed state and next decision.
+Influences: what to take from each and what to leave out.
+First encounter: same setup, different tactics, visible outcomes, retry.
+Art target: normal camera and closest view, asset choices, difficult pose, defects to fix.
 
 ## Story
 What happened here before. What the player wants. What it costs. The last picture.
 ## Lore
-Ten true things about this place. Show seven, say two, hide one.
+Use only what explains a choice, place or relationship. Let the environment show it.
 ## Cast
 Name · what they want · what they will not say · how they stand · their clothes, slot by slot
 ## Places
 Name · its shape from far away · what is in it · its light · its sound
 ## Things
-Weapons (how each one feels different) · healing · keys · letters · the useless thing people will keep
+Tools and objects · how each changes the main decision
 ## Steps
 1. id · what to do · where · how it is taught without words · what changes in the world
 ## Pictures
@@ -32,7 +39,7 @@ First playable check · final build and take · time in the reviewed export
 ## Not in this version
 ```
 
-Before you write it: list the five ideas anybody would have, and use none of them for the hook, the name or the ending.
+Choose a familiar action with a distinctive consequence a player can predict. Test it without explanatory lore.
 
 For [one-shot games and handoffs](one-shot.md), fill these choices before assigning work. Give the reaction an animation slot. Verify the transition in motion from the intended camera. Keep the gameplay payoff visible and reserve a separate outcome for the [trailer](trailer.md).
 
@@ -53,9 +60,9 @@ Check hands, seams, straps that go nowhere, and that front and back agree. Use t
 
 **From sheet to game**
 
-- **No 3D tool:** read the sheet into `person()` slots and hex colours, props into `PROPS`, materials into `SURFACES`.
-- **Tripo or similar:** send body and garments **separately**. Body in A-pose, quads if offered, 15,000 to 40,000 triangles, 2K textures. Then Blender: real scale, feet at zero, +Z forward in GLB, clean up holes, hide the skin under clothes, weights copied from body to garment, export GLB. Rig with Mixamo names, or the tool's own rig.
-- **Clips:** idle, walk, run, attack, hit, death at least, in place, 30 a second.
+- **Blockout.** Use `person()`, `PROPS` and `SURFACES` for scale and timing. Follow [art direction](art-direction.md) to source or author finished assets and check them in play.
+- **Authorized 3D generator.** With rights and approval for the upload and any cost, send the body and garments **separately** when modular. Body in A-pose, quads if offered, 15,000 to 40,000 triangles, 2K textures. Then Blender: real scale, feet at zero, +Z forward in GLB, clean up holes, hide the skin under clothes, weights copied from body to garment, export GLB. Rig with Mixamo names, or the tool's own rig.
+- **Clips.** Cover actual locomotion, the signature action and its interrupted and successful recoveries. Include reactions and hand or facial work for the closest shot.
 - **In the game:**
 
 ```js

@@ -21,7 +21,7 @@ export function installShorts({guides = false} = {}) {
       height:1px;background:currentColor;margin-right:1.2vw}
     #shorts .review{outline:2px solid #8fffb2;box-shadow:0 0 0 200vmax #aa173655}
     #shorts [hidden]{display:none!important}
-    .goal,.bar,.near,.say,.got,.sheet,.rec{display:none!important}
+    body:not(.jal-show-hud) .ui :is(.goal,.bar,.near,.say,.got,.sheet,.rec){display:none!important}
     </style><div class="safe"><div class="words"><span></span><small></small></div><div class="name" hidden></div><div class="tags"></div></div>`
   document.body.append(box)
   const find = sel => box.querySelector(sel)
@@ -58,6 +58,7 @@ export function installShorts({guides = false} = {}) {
     shot(s, world) {
       // Legacy low flags are deliberately ignored. Captions are plain text.
       shot = s
+      document.body.classList.toggle('jal-show-hud',s.hud === true)
       previous = null
       let last = 0
       for (const cue of s.captions ?? []) {
