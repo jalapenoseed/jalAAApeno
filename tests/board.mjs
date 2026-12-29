@@ -108,7 +108,7 @@ rejected(audio, 'Custom audio coverage does not waive unrelated areas')
 
 // A checked-in example should remain usable as the schema evolves.
 const guide = readFileSync(new URL('../plugins/jalaaapeno/skills/jalaaapeno/references/production-board.md',import.meta.url),'utf8')
-const example = JSON.parse(guide.match(/```json\n([\s\S]*?)\n```/)[1])
+const example = JSON.parse(guide.replaceAll('\r\n','\n').match(/```json\n([\s\S]*?)\n```/)[1])
 assert.deepEqual(checkBoard(example),[])
 rejected(example, 'An example plan is not a verified game', true)
 const game = template(['mystery','adventure'], ['vehicles'], true)

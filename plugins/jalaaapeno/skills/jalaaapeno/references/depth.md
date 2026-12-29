@@ -10,7 +10,7 @@ Use this with [module selection](modules.md) before coding, at first playable an
 4. **Try to break the connection.** Interrupt, reverse, miss or exhaust the action. Repeat at a boundary and in a busy scene. Verify the right consequence happens once, recovery works and the next attempt starts in the intended state.
 5. **Review from the player's seat.** Without debug overlays, can someone tell what happened, why and what they might do differently? Test with the relevant accessibility settings. If the difference exists only in a log, repair the cue. If the choice still plays identically, repair the rule or content. Rerun both attempts.
 
-Record the comparison with the relevant module or custom requirement. Keep failed essentials in `unresolved`. Save matched takes for the [technical explainer](launch-films.md). Label controlled test variants honestly. A test that injects the final object or state can isolate a rule. Also exercise the real input that creates it. Dropping a live grenade at an enemy's feet tests damage. It tells you nothing about whether a player can throw it there.
+Record the comparison with the relevant module or custom requirement. Keep failed essentials in `unresolved`. Save matched takes for the verification beat in the [making-of](launch-films.md). Follow the same action from the earlier blockout and motion studies. Label controlled test variants honestly. A test that injects the final object or state can isolate a rule. Also exercise the real input that creates it. Dropping a live grenade at an enemy's feet tests damage. It tells you nothing about whether a player can throw it there.
 
 ## Record matched trials
 

@@ -1,6 +1,6 @@
 # Portrait trailers
 
-Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short Low Water and stack examples demonstrate the encoder. Replace them with game-specific captures for both films.
+Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short Low Water and stack examples demonstrate the encoder. Replace them with game-specific captures for both films. Start [saving production takes](checkpoints.md) while building. A making-of should let someone see how a rough version became playable, including the layers, controls or rules underneath the final image.
 
 Keep the lower **35%** clear of every added word, including subtitles, feature labels, calls to action and end cards. Leave the top **15%**, left **8%** and right **20%** free too. These are conservative project margins for phone overlays. Check the actual upload preview when available. Platform controls, caption settings and crops vary.
 

@@ -1,7 +1,7 @@
 {
   "name": "jalaaapeno",
-  "version": "0.10.0",
-  "description": "Build complete games across genres from five starter questions and a seed. Plan every one-shot with a production board and standalone asset prompts. Combine gameplay systems, test the full experience, refine art, motion and sound, then produce a narrated game commercial and a technical explainer. Includes a still camera, a second engine for drawn looks, a delivery checker, the 512-term graphics guide, PBR, sprite stacks, Blender and native adapters.",
+  "version": "0.11.0",
+  "description": "Build complete games across genres from five starter questions and a seed. Plan every one-shot with a production board and standalone asset prompts. Combine gameplay systems, test the full experience, refine art, motion and sound, then direct a player commercial and a narrated jalAAApeno making-of using captures from blockout to verified gameplay. Includes a still camera, a second engine for drawn looks, a delivery checker, the 512-term graphics guide, PBR, sprite stacks, Blender and native adapters.",
   "author": {
     "name": "Jalapeño Seed Productions",
     "url": "https://github.com/jalapenoseed"

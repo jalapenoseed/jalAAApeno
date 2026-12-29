@@ -16,7 +16,17 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.10.0
+## Version 0.11.0
+
+**Watch one action go from a rough idea to a playable game.** A full one-shot now starts recording during development. Pick an action you can repeat, such as a pass across a court. Save it with simple shapes. Bring the art back one layer at a time, show how the rig follows the ball, then play out the possession and test the rule that decided it.
+
+- **For builders**, the 60–90 second making-of shows how jalAAApeno guided a coding agent from one brief through planning, production, testing and delivery. In a puzzle game, show a tile's state changing. In a character game, open up the actual rig. Close with a way to try jalAAApeno.
+- **For players**, the 45–60 second commercial follows a choice through a consequence. Spend at least half the cut in the real player camera at normal speed. Give the result room to land.
+- **For the editor**, [save five production stages](plugins/jalaaapeno/skills/jalaaapeno/references/checkpoints.md) and connect the takes to the [two scripts](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md). Use a labeled reconstruction when an earlier stage is gone and the project can support it.
+
+For an existing paired delivery, initialize a record at a new path. Transfer the production board and verified game and test results, fill the new film cues and player-view ranges, and link the checkpoint archive. Game-only builds keep their existing checks.
+
+### From 0.10.0
 
 **Every one-shot starts with a [production board](plugins/jalaaapeno/skills/jalaaapeno/references/production-board.md).** Before building, the agent shows the key player decision at normal size, in detail and on the smallest intended output. It inventories the content and writes a standalone prompt for each distinct asset or cue. A racing game can specify a wheel, suspension travel and a braking marker. A card game can show legal moves and concealed information. An audio game can map the timing and direction of a warning. Pick only the areas the game uses and explain the rest.
 
@@ -49,7 +59,7 @@ A one-shot includes the whole playable experience, a narrated game commercial an
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
 - **Mix genres or invent one.** Start with [31 recipes and 48 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
-- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a 45-60 second game commercial and a 60-90 second technical explainer. Both default to narrated 9:16 video over gameplay. The explainer demonstrates a design or engineering choice, how jalAAApeno contributed and where to get it.
+- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a 45-60 second game commercial and a 60-90 second technical explainer. Both default to narrated 9:16 video with separate scripts and shots.
 
 ### Plan and check a one-shot
 
@@ -60,7 +70,10 @@ node "$S/scripts/one-shot.mjs" list
 node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
 # Fill board in proof.json from the design. Export before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
-# Build, compare, repair and retest. Record observations and review the films.
+# Once you have recorded the rough crossing, save it before adding the art.
+node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
+# Also save assets, motion, gameplay and verification. Fill proof.json from the final edits.
+node "$S/scripts/checkpoint.mjs" check evidence
 node "$S/scripts/one-shot.mjs" check proof.json
 ```
 

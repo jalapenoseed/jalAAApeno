@@ -2,6 +2,8 @@
 
 Use it only when the user asks for a swarm, a team or agents, and the session can start them. It costs a lot more, so say so in a line. For a small game, one pair of hands is faster and holds together better.
 
+For a [making-of](launch-films.md), agree on one replay, camera and test before dividing work. The lead saves the first blockout. Each contributor returns a clean take and a view that reveals how their work operates. Hand the lead the technique, observable change and capture source. Have one editor [archive the takes](checkpoints.md) and match them to the final footage.
+
 ## The order that works
 
 1. **The lead builds the floor first, alone.** Pick the kit and write the GDD. For every one-shot, prepare one shared [production board](production-board.md) before implementation. For nonvisual games share the cue, flow and timing board. Get one rough page playing with placeholder art, sound and screens behind the *final* method names. Prove it with the bot. Commit. Nobody starts before this.

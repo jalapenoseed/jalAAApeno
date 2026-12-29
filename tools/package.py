@@ -15,9 +15,9 @@ out = root / 'jalaaapeno.zip'
 entries = {'SKILL.md'}
 for directory, names in {
     'assets': 'index.html stack.html films.js game.js kit.js play.js world.js sprite-stack.js pbr.js',
-    'references': 'kit.md design.md production-board.md art-direction.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md start.md one-shot.md full-game.md modules.md depth.md launch-films.md trailer.md shorts.md sprite-stacking.md graphics.md graphics-catalog.md graphics.html NOTICE.txt screen.md drawn.md swarm.md',
+    'references': 'kit.md design.md production-board.md art-direction.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md start.md one-shot.md full-game.md modules.md depth.md launch-films.md checkpoints.md trailer.md shorts.md sprite-stacking.md graphics.md graphics-catalog.md graphics.html NOTICE.txt screen.md drawn.md swarm.md',
     'drawn': 'index.html style.css src/art.js src/audio.js src/audio-score.js src/audio-synth.js src/bot.js src/core.js src/foes.js src/hero.js src/input.js src/kit.js src/main.js src/play.js src/render.js src/ui.js src/pages/index.js src/pages/1.js tools/bot.mjs tools/shot.mjs tools/sheet.sh',
-    'scripts': 'check.mjs seed.mjs board.mjs one-shot.mjs modules.mjs depth.mjs movie.mjs visuals.mjs graphics.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
+    'scripts': 'check.mjs seed.mjs board.mjs one-shot.mjs launch.mjs checkpoint.mjs modules.mjs depth.mjs movie.mjs visuals.mjs graphics.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
     'engines': 'godot/jal_jump.gd roblox/JalJump.lua unity/JalJump.cs unreal/JalJump.h unreal/import_glb.py',
 }.items():
     entries.update(f'{directory}/{n}' for n in names.split())

@@ -36,7 +36,16 @@ function fill(data) {
     for (const key in cut.review) cut.review[key] = 'Review result for '+key
   }
   if (data.films) {
-    data.films.explainer.cues.pitch.voice = 'Build your next game with jalAAApeno.'
+    data.films.commercial.playerView = [[1,10],[11,32]]
+    const c = data.films.explainer.cues
+    Object.values(c).forEach((cue,i) => { cue.at = [0,4,9,15,22,29,36,44,51,56][i] })
+    c.pitch.voice = 'Here is how jalapeño guided the build.'
+    c.pitch.screen = 'jalAAApeno and a working tile board'
+    c.plan.voice = 'The jalAAApeno plan pairs a rotation puzzle with a sound cue.'
+    c.invitation.voice = 'Try jalAAApeno on your own idea.'
+    for (const [i,key] of ['blockout','assets','motion','gameplay','verification'].entries())
+      c[key].take = '00'+(i+1)+'-'+key+'.png'
+    c.blockout.screen = 'Reconstruction of the first tile grid'
     data.films.explainer.cues.invitation.screen = 'github.com/jalapenoseed/jalAAApeno'
   }
   return data
@@ -173,9 +182,54 @@ try {
 
   const pair = fill(template())
   const {commercial,explainer} = pair.films
+  const archive = join(dir,'evidence')
+  const keeper = join(resolve(cli,'..'),'checkpoint.mjs')
+  function capture(stage, index, source) {
+    const input = join(dir,'tile-'+index+'.png')
+    execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=c=0x3311'+index+'1:s=16x16','-frames:v','1',input])
+    execFileSync(process.execPath,[keeper,'add',archive,stage,input,'--source='+source,
+      '--technique=Rotate tile '+index,'--result=The new path now reaches '+index])
+  }
+  for (const [i,stage] of ['blockout','assets','motion','gameplay','verification'].entries())
+    capture(stage,i,['reconstruction','live','debug','live','debug'][i])
   movie(commercial.file,45)
   movie(explainer.file,60)
   assert.deepEqual(await check(pair,dir),[])
+  // A single isolated rule with a closing URL passed the 0.9.0 template.
+  const old = structuredClone(pair)
+  old.films.explainer.cues = {goal:{at:0,screen:'Heat meter',voice:'Get the bonus.'},
+    comparison:{at:30,screen:'Two dunks',voice:'More heat increases reach.'},
+    pitch:{at:49,screen:'jalAAApeno',voice:'Try jalAAApeno.'},invitation:explainer.cues.invitation}
+  await expectErrors(old,/opening five/,/explainer.brief/,/explainer.blockout/,/explainer.motion/,/explainer.gameplay/)
+  const bad = structuredClone(pair)
+  const cut = bad.films.explainer
+  cut.cues.blockout.screen = 'Original historical footage'
+  cut.cues.assets.take = cut.cues.blockout.take
+  cut.cues.motion.take = 'missing.png'
+  cut.cues.gameplay.at = 30
+  cut.cues.invitation.at = 59
+  cut.cues.plan.voice = 'Make a board.'
+  cut.cues.invitation.voice = 'Play the game.'
+  delete cut.review.workflow
+  bad.films.commercial.playerView = [[0,5],[4,25]]
+  await expectErrors(bad,/reconstruction label/,/verified assets/,/verified motion/,/40%/,/three seconds/,
+    /plan or verification/,/spoken close/,/review.workflow/,/nonoverlapping/)
+  capture('gameplay',5,'debug')
+  capture('motion',1,'debug')
+  cut.cues.assets.take = explainer.cues.assets.take
+  cut.cues.motion.take = '007-motion.png'
+  cut.cues.gameplay.take = '006-gameplay.png'
+  bad.films.commercial.playerView = [[0,8]]
+  await expectErrors(bad,/live player take/,/repeats a capture/,/half the commercial/)
+  const notes = join(dir,'plan.txt')
+  writeFileSync(notes,'The plan is not a playable capture.')
+  execFileSync(process.execPath,[keeper,'add',archive,'gameplay',notes,'--source=live',
+    '--technique=Draft a plan','--result=Plan written'])
+  const logOnly = structuredClone(pair)
+  logOnly.films.explainer.cues.gameplay.take = '008-gameplay.txt'
+  await expectErrors(logOnly,/gameplay.take needs decodable/)
+  cut.archive = 'lost'
+  await expectErrors(bad,/Missing or linked manifest/)
   copyFileSync(join(dir,explainer.file),join(dir,commercial.file))
   assert.deepEqual(await check(pair,dir),['Both cuts contain the same file'])
   movie('teaser.mp4',14)

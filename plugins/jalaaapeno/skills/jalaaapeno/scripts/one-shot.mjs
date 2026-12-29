@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {createReadStream, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
+import {cuts,filmTemplate,playerViewErrors,builderErrors} from './launch.mjs'
 import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
@@ -11,10 +12,6 @@ import {parseArgs} from 'node:util'
 
 const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
-const cuts = {
-  commercial: {min:45, max:60, beats:['hook','rule','choice','escalation','payoff','invitation']},
-  explainer: {min:60, max:90, beats:['goal','problem','why','how','comparison','result','pitch','invitation']}
-}
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
 const filled = v => typeof v === 'string' && v.trim() && !/^(?:todo|tbd|pending|n\/a|none|yes|ok|pass(?:ed)?|fail(?:ed)?|blocked|incomplete|unknown|untested|unverified|[-.]+|\[.*\]|<.*>)$/i.test(v.trim())
@@ -41,11 +38,7 @@ export function template(ids = [], add = [], gameOnly = false) {
     if (internet) row.connection = ''
     return row
   })
-  if (!gameOnly) data.films = entries(Object.keys(cuts), name => ({
-    file:name+'.mp4',
-    cues:entries(cuts[name].beats, () => ({at:null, voice:'', screen:''})),
-    review:{gameplay:'',listen:'',mutedPhone:''}
-  }))
+  if (!gameOnly) data.films = entries(Object.keys(cuts),filmTemplate)
   data.trials = makeTrials(Object.keys(data.modules),ids)
   if (ids.includes('arena-fps')) data.modules.roles.kits = Array.from({length:4},
     () => ({name:'',primary:'',pistol:'',knife:'',job:'',cost:'',observed:''}))
@@ -140,13 +133,8 @@ export async function check(data, directory = '.') {
       need(cue?.voice,label+'.voice')
       need(cue?.screen,label+'.screen')
     }
-    if (name === 'explainer') {
-      const pitch = cut.cues?.pitch, cta = cut.cues?.invitation
-      if (!/jalaaapeno/i.test([pitch?.voice,pitch?.screen].join(' ')))
-        errors.push('Identify jalAAApeno in the pitch')
-      if (!/github\.com\/jalapenoseed\/jalaaapeno\b/i.test(cta?.screen))
-        errors.push('Show github.com/jalapenoseed/jalAAApeno in the explainer invitation')
-    }
+    if (name === 'explainer') errors.push(...await builderErrors(cut,duration,directory,filled))
+    else errors.push(...playerViewErrors(cut,duration))
     for (const key of ['gameplay','listen','mutedPhone']) need(cut.review?.[key], name+'.review.'+key)
   }
   return errors
@@ -168,7 +156,9 @@ async function run([op,...args]) {
   if (op === 'init' && v.prompts === undefined) {
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-    return console.log('Created '+file+'. Plan the production board first. See references/production-board.md and references/one-shot.md.')
+    console.log('Created '+file+'. Plan the production board first. See references/production-board.md and references/one-shot.md.')
+    if (data.films) console.log('Before replacing each stage, use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification. See references/launch-films.md.')
+    return
   }
   const board = op === 'board'
   if ((!board && op !== 'check') || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
