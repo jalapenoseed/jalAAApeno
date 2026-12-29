@@ -93,6 +93,8 @@ try {
   `, release, null, 'making'), false)
   capture('making-copy', "intro.note = 'three four five six seven'", release, /six words/, 'making')
   capture('making-verify', 'delete action.verify', release, /normal player take/, 'making')
+  capture('making-all-staged', 'delete action.gameplay', release, /normal player take/, 'making')
+  capture('insert-hype', '', [...release,'--insert'], /standalone making/)
   capture('making-camera', 'action.frame = G => G.lock(true)', release, /left normal play/, 'making')
 
   // A standalone technical insert can still be encoded without a gameplay take.
@@ -100,7 +102,7 @@ try {
   ffmpeg('-i', mix, '-af', 'apad', '-t', '4', stackMix)
   const stack = execFileSync(process.execPath, [join(skill, 'scripts/film.mjs'),
     join(skill, 'assets/stack.html'), 'making', join(dir, 'stack.mp4'), '180x320', '2',
-    '--release', '--mix=' + stackMix], {encoding:'utf8', timeout:60000})
+    '--release', '--insert', '--mix=' + stackMix], {encoding:'utf8', timeout:60000})
   assert.match(stack, /Declared gameplay: 0 of 8 frames/)
   capture('short', '', ['--release', '--mix=' + short], /audio stream covering/)
   capture('extra-frame', 'intro.time = 10; action.time = 20.125', release, /Commercial exceeds 30s/)

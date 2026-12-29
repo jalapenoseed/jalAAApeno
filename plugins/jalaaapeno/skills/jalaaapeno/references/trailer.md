@@ -2,7 +2,7 @@
 
 Give the viewer something they want to try and a moment they will remember. Let one interaction unfold, then suggest another possibility. A quiet discovery, an unexpected reply or a finished creation can carry the whole cut.
 
-For a complete game, plan the [two narrated launch films](launch-films.md) from the start. Use this guide for the player commercial and the gameplay sequences in the technical explainer. Follow a specific request for a single film, different length or silent delivery.
+For a complete game, plan the [two narrated launch films](launch-films.md) from the start. Use this guide for the player commercial. For a creator film or a repo demo, follow [visual explainer direction](explainer.md). Follow a specific request for a single film, different length or silent delivery.
 
 ## Choose the scene before shooting
 

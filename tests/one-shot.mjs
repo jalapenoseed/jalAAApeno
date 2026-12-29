@@ -36,19 +36,25 @@ async function fill(data) {
   }
   if (data.films) {
     data.films.commercial.playerView = [[0,3],[4,8],[10,13],[15,18],[19,21]]
-    const c = data.films.explainer.cues
-    Object.values(c).forEach((cue,i) => { cue.at = [0,4,9,15,22,29,36,44,51,56][i] })
-    c.pitch.voice = 'Hey, I one-shot this game with HALL AHHHHHH PAIN YO.'
+    const cut = data.films.explainer, c = cut.cues
+    cut.question = 'Why did that corner go quiet?'
+    cut.anchor = 'The corner tile with a blue line.'
+    cut.match = 'Same tile, view and input beat on an empty turn.'
+    Object.values(c).forEach((cue,i) => { cue.at = [0,3,18,22][i] })
+    c.hook.voice = cut.question
     c.prompt.excerpt = 'Rotate the tiles to play a tune.'
-    c.prompt.voice = 'I asked for a puzzle you could solve by ear.'
-    c.prompt.screen = 'My prompt: ROTATE THE TILES\nto play a tune.'
-    c.pitch.screen = 'jalAAApeno and a working tile board'
-    c.plan.voice = 'The jalAAApeno plan pairs a rotation puzzle with a sound cue.'
-    c.invitation.voice = 'Try HALL TRIPLE-A PAIN YO on your own idea today.'
-    for (const [i,key] of ['blockout','assets','motion','gameplay','verification'].entries())
-      c[key].take = '00'+(i+1)+'-'+key+'.png'
-    c.blockout.screen = 'Reconstruction of the first tile grid'
-    data.films.explainer.cues.invitation.screen = 'github.com/jalapenoseed/jalAAApeno'
+    c.prompt.voice = 'I used HALL TRIPLE-A PAIN YO to give each turn a sound.'
+    c.prompt.screen = 'jalAAApeno and ROTATE THE TILES\nto play a tune.'
+    c.payoff.offset = 0
+    c.invitation.screen = 'github.com/jalapenoseed/jalAAApeno'
+    c.invitation.voice = 'Try it with your own prompt.'
+    for (const [i,key] of Object.keys(cut.takes).entries())
+      cut.takes[key] = '00'+(i+1)+'-'+key+(key==='gameplay'?'.mp4':'.png')
+    Object.assign(cut.steps[0],{at:6,revealAt:9,replayAt:13,
+      before:'Reconstruction of a tile pointing into a wall.',change:'Rotate the tile once.',
+      reveal:'Trace its open edge in blue.',after:'The pulse jumps the gap.',
+      why:'A connected edge carries the note.',voice:'The pulse can only cross an open edge.',
+      a:{file:cut.takes.blockout,offset:0},b:{file:cut.takes.verification,offset:0}})
   }
   await playGame(data,dir)
   return data
@@ -188,8 +194,9 @@ try {
   const archive = join(dir,'evidence')
   const keeper = join(resolve(cli,'..'),'checkpoint.mjs')
   function capture(stage, index, source) {
-    const input = join(dir,'tile-'+index+'.png')
-    execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=c=0x3311'+index+'1:s=16x16','-frames:v','1',input])
+    const input = join(dir,'tile-'+index+(index===3?'.mp4':'.png'))
+    if (index===3) movie('tile-3.mp4',6,false)
+    else execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=c=0x3311'+index+'1:s=16x16','-frames:v','1',input])
     execFileSync(process.execPath,[keeper,'add',archive,stage,input,'--source='+source,
       '--technique=Rotate tile '+index,'--result=The new path now reaches '+index])
   }
@@ -200,7 +207,42 @@ try {
   assert.equal(commercial.cues.payoff.sound, '')
   assert.equal(commercial.cues.hook.sound, undefined)
   movie(commercial.file,30)
-  movie(explainer.file,60)
+  movie(explainer.file,26)
+  assert.equal(explainer.format,'mechanism')
+  assert.equal(run('init','series.json','--explainer=fixes').status,0)
+  assert.equal(JSON.parse(readFileSync(join(dir,'series.json'))).films.explainer.steps.length,2)
+  assert.notEqual(run('init','typo.json','--explainer=no').status,0)
+  assert.notEqual(run('init','conflict.json','--explainer=fixes','--game-only').status,0)
+  const plan = structuredClone(pair)
+  delete plan.films.explainer.takes
+  delete plan.films.explainer.archive
+  writeFileSync(join(dir,'plan.json'),JSON.stringify(plan))
+  const timeline=run('storyboard','plan.json')
+  assert.equal(timeline.status,0,timeline.stderr)
+  assert.match(timeline.stdout,/9.00s  Reveal.*open edge/)
+  assert.match(timeline.stdout,/13.00s  B1.*pulse jumps/)
+  assert.notEqual(run('storyboard','series.json').status,0)
+  // A short explanation may use a single comparison. A series must demonstrate a new change each time.
+  const series=structuredClone(pair), s=series.films.explainer
+  s.format='fixes'
+  await expectErrors(series,/at least two matched changes/)
+  const step=structuredClone(s.steps[0])
+  Object.assign(step,{at:14.5,revealAt:15,replayAt:16})
+  s.steps.push(step)
+  await expectErrors(series,/repeats a change/)
+  Object.assign(step,{change:'Move the pickup to the open edge.',before:'Pickup behind a wall.',after:'Pickup reachable.',
+    a:{file:s.takes.assets,offset:0},b:{file:s.takes.motion,offset:0}})
+  assert.deepEqual(await check(series,dir),[])
+  s.file='long.mp4'
+  movie(s.file,128)
+  Object.assign(step,{at:48,revealAt:55,replayAt:91})
+  s.cues.payoff.at=119
+  s.cues.invitation.at=123
+  assert.deepEqual(await check(series,dir),[])
+  step.replayAt=118.8
+  s.cues.payoff.offset=3
+  step.b=step.a
+  await expectErrors(series,/at least a second/,/past its source/,/same source frame/)
   assert.deepEqual(await check(pair,dir),[])
   // Shorter spots can intercut many player-view ranges with the rest of the montage.
   movie('teaser.mp4',14)
@@ -217,31 +259,30 @@ try {
   ad.file = 'tail.mp4'
   ad.playerView = commercial.playerView
   await expectErrors(short,/commercial runs 30\.0\d+s, expected at most 30s/)
-  // A single isolated rule with a closing URL passed the 0.9.0 template.
   const old = structuredClone(pair)
-  old.films.explainer.cues = {goal:{at:0,screen:'Heat meter',voice:'Get the bonus.'},
-    comparison:{at:30,screen:'Two dunks',voice:'More heat increases reach.'},
-    pitch:{at:49,screen:'jalAAApeno',voice:'Try jalAAApeno.'},invitation:explainer.cues.invitation}
-  await expectErrors(old,/opening five/,/explainer.prompt/,/explainer.blockout/,/explainer.motion/,/explainer.gameplay/)
+  old.films.explainer.cues = {pitch:{at:0,screen:'jalAAApeno',voice:'Introduction'},
+    plan:{at:8,screen:'A mood board',voice:'The plan.'},invitation:explainer.cues.invitation}
+  await expectErrors(old,/visual hook/,/explainer.prompt/,/explainer.payoff/)
   const bad = structuredClone(pair)
   const cut = bad.films.explainer
   cut.cues.prompt.screen = 'A logo with no prompt.'
-  cut.cues.blockout.screen = 'Original historical footage'
-  cut.cues.assets.take = cut.cues.blockout.take
-  cut.cues.motion.take = 'missing.png'
-  cut.cues.gameplay.at = 30
-  cut.cues.invitation.at = 59
-  cut.cues.plan.voice = 'Make a board.'
-  cut.cues.invitation.voice = 'Play the game.'
+  cut.steps[0].before='Original historical footage'
+  cut.takes.assets = cut.takes.blockout
+  cut.takes.motion = 'missing.png'
+  cut.steps[0].change=''
+  cut.steps[0].revealAt = 14
+  cut.cues.invitation.at = 25
+  cut.cues.prompt.voice = 'Make a board.'
   delete cut.review.workflow
+  delete cut.review.prediction
   bad.films.commercial.playerView = [[0,5],[4,25]]
-  await expectErrors(bad,/actual prompt excerpt/,/reconstruction label/,/verified assets/,/verified motion/,/40%/,/three seconds/,
-    /plan or verification/,/spoken close/,/review.workflow/,/nonoverlapping/)
+  await expectErrors(bad,/actual prompt excerpt/,/Reconstruction label/,/verified assets/,/verified motion/,
+    /ordered baseline/,/three seconds/,/Identify jalAAApeno/,/review.workflow/,/review.prediction/,/nonoverlapping/,/steps.0.change/)
   capture('gameplay',5,'debug')
   capture('motion',1,'debug')
-  cut.cues.assets.take = explainer.cues.assets.take
-  cut.cues.motion.take = '007-motion.png'
-  cut.cues.gameplay.take = '006-gameplay.png'
+  cut.takes.assets = explainer.takes.assets
+  cut.takes.motion = '007-motion.png'
+  cut.takes.gameplay = '006-gameplay.png'
   bad.films.commercial.playerView = [[0,8]]
   await expectErrors(bad,/live player take/,/repeats a capture/,/half the commercial/)
   const notes = join(dir,'plan.txt')
@@ -249,12 +290,13 @@ try {
   execFileSync(process.execPath,[keeper,'add',archive,'gameplay',notes,'--source=live',
     '--technique=Draft a plan','--result=Plan written'])
   const logOnly = structuredClone(pair)
-  logOnly.films.explainer.cues.gameplay.take = '008-gameplay.txt'
-  await expectErrors(logOnly,/gameplay.take needs decodable/)
+  logOnly.films.explainer.takes.gameplay = '008-gameplay.txt'
+  await expectErrors(logOnly,/takes.gameplay needs decodable/)
   cut.archive = 'lost'
   await expectErrors(bad,/Missing or linked manifest/)
-  copyFileSync(join(dir,explainer.file),join(dir,commercial.file))
-  await expectErrors(pair,/Both cuts contain the same file/,/commercial runs 60s, expected at most 30s/)
+  copyFileSync(join(dir,series.films.explainer.file),join(dir,commercial.file))
+  explainer.file=series.films.explainer.file
+  await expectErrors(pair,/Both cuts contain the same file/,/commercial runs 128s, expected at most 30s/)
   movie('mute.mp4',60,false)
   commercial.file = 'teaser.mp4'
   explainer.file = 'mute.mp4'
@@ -270,17 +312,17 @@ try {
   commercial.cues.hook.sound = 'A loud kick.'
   commercial.cues.hook.at = -1
   commercial.cues.payoff.at = commercial.cues.montage.at
-  commercial.cues.invitation.at = 60
+  commercial.cues.invitation.at = 129
   delete explainer.review.listen
   delete explainer.review.mutedPhone
-  explainer.cues.pitch.voice = 'Try our tools.'
+  explainer.cues.prompt.voice = 'Try our tools.'
   explainer.cues.invitation.screen = 'Visit our page.'
   await expectErrors(pair,/commercial.montage.voice or commercial.montage.sound/,
     /commercial.payoff.voice or commercial.payoff.sound/,/commercial.hook.voice/,
     /commercial.payoff.screen/,/commercial.hook needs an ordered/,
     /commercial.payoff needs an ordered/,/commercial.invitation needs an ordered/,/explainer.review.listen/,
-    /explainer.review.mutedPhone/,/Identify jalAAApeno/,/Show github.com/,/explainer needs a 9:16/,
-    /explainer runs 91s, expected 60[-–]90s/)
+    /explainer.review.mutedPhone/,/Identify jalAAApeno/,/Show github.com/,
+    /explainer needs a 9:16 frame/)
   console.log('One-shot passed: recipes, hybrid, custom, game-only, FPS evidence, both films and failed deliveries')
 } finally {
   rmSync(dir,{recursive:true,force:true})

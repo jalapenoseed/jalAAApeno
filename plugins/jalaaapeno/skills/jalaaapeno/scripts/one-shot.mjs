@@ -4,6 +4,7 @@ import {createReadStream, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {cuts,filmTemplate,playerViewErrors,builderErrors} from './launch.mjs'
+import {storyboard} from './explainer.mjs'
 import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
@@ -12,7 +13,7 @@ import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from
 import {lookup} from './techniques.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=mechanism|fixes]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
@@ -30,7 +31,7 @@ function select(ids,add) {
   return [...new Set(selected)]
 }
 
-export function template(ids = [], add = [], gameOnly = false) {
+export function template(ids = [], add = [], gameOnly = false, format = 'mechanism') {
   const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
     gameplay:makeGameplay(), board:makeBoard(), build:'', unresolved:[],
     requirements:{'[name the mechanic]':{input:'',state:'',next:'',test:'',observed:''}}, play:entries(games)}
@@ -41,7 +42,7 @@ export function template(ids = [], add = [], gameOnly = false) {
     if (internet) row.connection = ''
     return row
   })
-  if (!gameOnly) data.films = entries(Object.keys(cuts),filmTemplate)
+  if (!gameOnly) data.films = entries(Object.keys(cuts),name=>filmTemplate(name,format))
   data.trials = makeTrials(Object.keys(data.modules),ids)
   if (ids.includes('arena-fps')) data.modules.roles.kits = Array.from({length:4},
     () => ({name:'',primary:'',pistol:'',knife:'',job:'',cost:'',observed:''}))
@@ -112,7 +113,7 @@ export async function check(data, directory = '.') {
   }
   if (data.delivery !== 'both') return errors
   const seen = new Set()
-  for (const [name,{min,max,beats}] of Object.entries(cuts)) {
+  for (const [name,{max,beats}] of Object.entries(cuts)) {
     const cut = data.films?.[name]
     if (!record(cut)) { errors.push('Missing '+name); continue }
     let duration
@@ -123,27 +124,27 @@ export async function check(data, directory = '.') {
       duration = seconds
       if (Math.abs(width / height - 9/16) > .005) errors.push(name+' needs a 9:16 frame')
       // The commercial's cap includes every frame and any tail on the final mix.
-      if (name === 'commercial') {
-        if (runtime > max) errors.push(name+' runs '+runtime+'s, expected at most '+max+'s')
-      } else if (seconds < min-.05 || seconds > max+.05)
-        errors.push(name+' runs '+seconds+'s, expected '+min+'-'+max+'s')
+      if (max!=null && runtime > max) errors.push(name+' runs '+runtime+'s, expected at most '+max+'s')
       const id = await digest(file)
       if (seen.has(id)) errors.push('Both cuts contain the same file')
       seen.add(id)
     } catch (e) { errors.push(name+': '+e.message) }
-    let prev = -1
-    for (const key of beats) {
-      const cue = cut.cues?.[key], label = name+'.'+key
-      if (!Number.isFinite(cue?.at) || cue.at < 0 || cue.at <= prev || (duration != null && cue.at >= duration))
-        errors.push(label+' needs an ordered start in seconds within the picture')
-      else prev = cue.at
-      const soundBeat = name === 'commercial' && (key === 'montage' || key === 'payoff')
-      if (!soundBeat || !filled(cue?.sound))
-        need(cue?.voice, label+'.voice'+(soundBeat ? ' or '+label+'.sound' : ''))
-      need(cue?.screen,label+'.screen')
+    if (name === 'explainer') {
+      errors.push(...await builderErrors(cut,duration,directory,filled))
+    } else {
+      let prev = -1
+      for (const key of beats) {
+        const cue = cut.cues?.[key], label = name+'.'+key
+        if (!Number.isFinite(cue?.at) || cue.at < 0 || cue.at <= prev || (duration != null && cue.at >= duration))
+          errors.push(label+' needs an ordered start in seconds within the picture')
+        else prev = cue.at
+        const soundBeat = key === 'montage' || key === 'payoff'
+        if (!soundBeat || !filled(cue?.sound))
+          need(cue?.voice, label+'.voice'+(soundBeat ? ' or '+label+'.sound' : ''))
+        need(cue?.screen,label+'.screen')
+      }
+      errors.push(...playerViewErrors(cut,duration))
     }
-    if (name === 'explainer') errors.push(...await builderErrors(cut,duration,directory,filled))
-    else errors.push(...playerViewErrors(cut,duration))
     for (const key of ['gameplay','listen','mutedPhone']) need(cut.review?.[key], name+'.review.'+key)
   }
   return errors
@@ -158,12 +159,13 @@ async function run([op,...args]) {
     return
   }
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
-    recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},prompts:{type:'string'}
+    explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},prompts:{type:'string'}
   }})
   if (positionals.length !== (op==='session' ? 3 : 1)) throw Error(usage)
   const [file] = positionals
   if (op === 'init' && v.prompts === undefined) {
-    const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
+    if(v['game-only'] && v.explainer!==undefined) throw Error('Choose game-only or an explainer')
+    const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'],v.explainer)
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
     console.log('Created '+file+'. Before the board, fill gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
     if (data.recipes.length||data.add.length) {
@@ -174,14 +176,16 @@ async function run([op,...args]) {
     console.log('Use scripts/techniques.mjs to inspect candidates or define a custom technique. Link gameplay.study to a requirement. Compare the cue in both sessions.')
     if (data.films) {
       console.log('Plan a 20-30s cinematic commercial with real gameplay. The entire export must fit in 30s.')
-      console.log('For the 60-90s creator story, save the prompt and intercut gameplay with the build. Use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification before replacing each stage. See references/launch-films.md.')
+      console.log('Creator visual explainer ('+data.films.explainer.format+'). Open with a visible puzzle. Lock one replay, expose one cause at a time and match the result. Run storyboard before recording. See references/explainer.md.')
+      console.log('Save blockout, assets, motion, gameplay and verification with checkpoint.mjs. Edit only what teaches the answer.')
     }
     return
   }
   const board = op === 'board'
-  if ((!board && !['check','playable','session'].includes(op)) || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
+  if ((!board && !['check','playable','session','storyboard'].includes(op)) || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
   const data = JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
   const dir=dirname(resolve(file))
+  if (op==='storyboard') return console.log(storyboard(data.films?.explainer,filled))
   if (board) {
     const plan=[...planErrors(data),...checkBoard(data?.board)]
     if (plan.length) throw Error('Incomplete plan\n- '+plan.join('\n- '))

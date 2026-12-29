@@ -10,6 +10,7 @@ python3 tools/package.py --check
 node tests/seed.mjs
 node tests/key.mjs
 node tests/film.mjs
+node tests/compare.mjs
 node tests/movie.mjs
 node tests/techniques.mjs
 node tests/techniques-browser.mjs
@@ -71,7 +72,9 @@ node tests/rig.mjs "$D/test.glb"
 
 `tests/board.mjs` exercises the required production board, modular coverage, prompt export and nonvisual play. Check a real project too. Compare the master target and each asset's acceptance test against the same action in the packaged build. Mark gaps explicitly. Synthetic fixtures establish checker behavior only.
 
-`tests/checkpoint.mjs` covers the local archive and verification of saved takes. `tests/one-shot.mjs` checks the 30-second commercial cap, the on-screen prompt excerpt and the creator’s opening and closing lines. It rejects missing build stages, non-media takes, mislabeled or duplicate sources, missing workflow cues and insufficient player-view ranges. It also checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
+`tests/checkpoint.mjs` checks archive integrity. `tests/one-shot.mjs` exercises a single mechanism, a longer fixes series, paper edits, invalid comparison timing, repeated frames, unavailable sources, impossible payoff lengths, prompt evidence, scoped exclusions and the 30-second commercial ceiling. It also covers all recipes and mixed, custom and arena requirements. `tests/film.mjs` verifies a full making release needs live play while an explicit standalone insert can ship separately. `tests/movie.mjs` checks decoding and audio coverage. Fixture tones exercise only the media path.
+
+`tests/compare.mjs` checks synchronized local clips in Chromium, including wipe pixels, different start points, seeking and unequal aspect ratios. For visual review, render the five door-study frames below. Confirm that the same actor is blocked with the wood hidden, that the collision box appears and that using the key opens the same path. The example is staged. A complete creator film also needs its own clean gameplay proof and actual narration.
 
 Use a fresh session for each prompt with only the packaged skill and the specified input. Inspect the result alongside the automated caption tests.
 

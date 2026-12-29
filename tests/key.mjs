@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {Game,V,K} from '../plugins/jalaaapeno/skills/jalaaapeno/assets/game.js'
 import {Solids} from '../plugins/jalaaapeno/skills/jalaaapeno/assets/play.js'
+import films from '../plugins/jalaaapeno/skills/jalaaapeno/assets/films.js'
 import world from '../plugins/jalaaapeno/skills/jalaaapeno/assets/world.js'
 
 const boss = {rig:{bones:{spine:new K.THREE.Bone()}},kind:{boss:true},down:0,v:V()}
@@ -12,6 +13,26 @@ const g = Object.assign(Object.create(Game.prototype), {
 })
 world.build(g,K)
 function tick() { for(const cb of g.tick) cb(1/60) }
+tick()
+// Replaying the insert must exercise real collisions, consume the key and restore the scene.
+g.hero.look = {}
+const listeners = g.tick.length
+for (const fps of [2,12,24]) {
+  for (const shot of films.making.shots) {
+    const frames = Math.round(shot.time * 60 / films.making.bpm * fps)
+    shot.start?.(g)
+    for (let j = 0; j < frames; j++) {
+      shot.frame(g,j/fps,j/frames)
+      for (const cb of g.tick) cb(1/fps)
+    }
+    if (shot.verify) assert.equal(shot.verify(g),true)
+    shot.end?.(g)
+  }
+  assert.equal(g.boathouse.door.locked,'key')
+  assert.equal(g.boathouse.door.open,false)
+  assert.equal(g.tick.length,listeners)
+  assert.ok(!g.has('key'))
+}
 tick()
 const house = g.boathouse, door = house.door
 const lock = house.group.getObjectByName('Boathouse padlock')

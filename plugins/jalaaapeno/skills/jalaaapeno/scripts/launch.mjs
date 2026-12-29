@@ -4,24 +4,20 @@ import {resolve} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {check as checkArchive} from './checkpoint.mjs'
 
+import {beats,stages,explainerTemplate,planProblems,sourceProblems} from './explainer.mjs'
+
 export const cuts = {
   commercial: {min:0, max:30, beats:['hook','montage','payoff','invitation']},
-  explainer: {min:60, max:90, beats:['pitch','prompt','plan','blockout','assets','motion','gameplay','verification','delivery','invitation']}
+  explainer: {beats}
 }
-const stages = ['blockout','assets','motion','gameplay','verification']
-export function filmTemplate(name) {
-  const builder = name === 'explainer'
+export function filmTemplate(name,format) {
+  if(name==='explainer') return explainerTemplate(format)
   const cues = Object.fromEntries(cuts[name].beats.map(key => {
     const cue = {at:null, voice:'', screen:''}
-    if (!builder && (key === 'montage' || key === 'payoff')) cue.sound = ''
-    if (key === 'prompt') cue.excerpt = ''
-    if (builder && stages.includes(key)) cue.take = ''
+    if (key === 'montage' || key === 'payoff') cue.sound = ''
     return [key,cue]
   }))
-  const review = {gameplay:'',listen:'',mutedPhone:''}
-  if (!builder) return {file:'commercial.mp4',cues,playerView:[[null,null]],review}
-  return {file:'explainer.mp4',archive:'evidence',cues,
-    review:{...review,workflow:'',provenance:''}}
+  return {file:'commercial.mp4',cues,playerView:[[null,null]],review:{gameplay:'',listen:'',mutedPhone:''}}
 }
 
 export function playerViewErrors({playerView}, duration) {
@@ -38,38 +34,28 @@ export function playerViewErrors({playerView}, duration) {
   return total + .05 < duration / 2 ? ['Show the actual player view at normal speed for at least half the commercial'] : []
 }
 
-// VO scripts can spell out the read. The title and repository always keep the written name.
-const brand = /\b(?:jalAAApeno|hall[\s-]+(?:a+h+|triple[\s-]+a)[\s-]+pain[\s-]+yo)\b/i
-const normalize = text => text.trim().toLowerCase().replace(/\s+/g,' ')
-const repo = /(^|[\s(<])(?:https?:\/\/)?github\.com\/jalapenoseed\/jalaaapeno\/?(?=$|[\s).,>])/i
-// Notes and test logs may live in the archive. Only media can stand in for a take.
-// Inspect the first packets so a long recording need not be decoded in full.
-function hasMedia(file) {
+// Probe once per selected file. The archive check authenticates the bytes first.
+function mediaInfo(file) {
   const probe = spawnSync('ffprobe', ['-v','error','-protocol_whitelist','file',
-    '-read_intervals','%+#32','-show_frames','-show_entries','frame=media_type',
-    '-of','default=nokey=1:noprint_wrappers=1','-i',file],
-    {encoding:'utf8',windowsHide:true,timeout:15000})
-  return probe.status === 0 && /^(audio|video)\r?$/m.test(probe.stdout)
+    '-read_intervals','%+#32','-show_frames','-show_entries','frame=media_type:stream=codec_type,duration:format=duration',
+    '-of','json','-i',file],{encoding:'utf8',windowsHide:true,timeout:15000})
+  if(probe.status!==0) return null
+  let data
+  try { data=JSON.parse(probe.stdout) } catch { return null }
+  const frames=data.frames?.filter(f=>['audio','video'].includes(f.media_type))
+  if (!frames?.length) return null
+  const video=data.streams?.find(s=>s.codec_type==='video')
+  const duration=Number(video?.duration ?? data.format?.duration)
+  const kind=video?'video':'audio'
+  return {duration:Number.isFinite(duration) ? duration : null,
+    moving:frames.filter(frame=>frame.media_type===kind).length>1}
 }
 
 export async function builderErrors(cut,duration,directory,filled) {
-  const errors = [], c = cut.cues ?? {}
-  if (!brand.test(c.pitch?.voice) || !/\bjalAAApeno\b/i.test(c.pitch?.screen) || c.pitch?.at > 5)
-    errors.push('Identify jalAAApeno by voice and on screen in the opening five seconds. Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO.')
-  if (!filled(c.prompt?.excerpt) || !filled(c.prompt?.screen) ||
-      !normalize(c.prompt.screen).includes(normalize(c.prompt.excerpt)))
-    errors.push('Show the actual prompt excerpt from explainer.prompt.excerpt in explainer.prompt.screen')
-  if (!brand.test(c.plan?.voice) && !brand.test(c.verification?.voice))
-    errors.push('Name jalAAApeno while explaining the plan or verification')
-  if (!repo.test(c.invitation?.screen))
-    errors.push('Show github.com/jalapenoseed/jalAAApeno in the explainer invitation')
-  if (!brand.test(c.invitation?.voice))
-    errors.push('Invite builders to use jalAAApeno in the spoken close')
-  if (duration - c.invitation?.at < 3 - .05)
+  const errors = planProblems(cut,filled)
+  if (duration - cut.cues?.invitation?.at < 3 - .05)
     errors.push('Give the repository address at least three seconds')
-  if (c.gameplay?.at - c.plan?.at < .4 * duration - .05)
-    errors.push('Show production from plan to gameplay for at least 40% of the explainer')
-  for (const field of ['workflow','provenance']) {
+  for (const field of ['workflow','provenance','prediction']) {
     if (!filled(cut.review?.[field])) errors.push('explainer.review.'+field+' needs evidence')
   }
   if (!filled(cut.archive)) return [...errors,'Set explainer.archive to a checkpoint directory']
@@ -77,24 +63,25 @@ export async function builderErrors(cut,duration,directory,filled) {
   try { data = await checkArchive(resolve(directory,cut.archive)) }
   catch (e) { return [...errors,'explainer.archive: '+e.message] }
   const captures = new Map(data.checkpoints.map(t => [t.file,t]))
+  function lookup(name){
+    const take=captures.get(name)
+    if(take && !('media' in take)) take.media=mediaInfo(resolve(directory,cut.archive,take.file))
+    return take
+  }
   const used = new Set()
   for (const stage of stages) {
-    const cue = c[stage], take = captures.get(cue?.take)
-    const label = 'explainer.'+stage
+    const take = lookup(cut.takes?.[stage]), label='explainer.takes.'+stage
     if (!take || take.stage !== stage) {
-      errors.push(label+'.take must name a verified '+stage+' checkpoint')
+      errors.push(label+' must name a verified '+stage+' checkpoint')
       continue
     }
     if (!filled(take.technique) || !filled(take.result))
       errors.push(label+' needs the technique and its visible or audible result')
-    if (!hasMedia(resolve(directory,cut.archive,take.file)))
-      errors.push(label+'.take needs decodable image, video or audio evidence')
+    if (!take.media) errors.push(label+' needs decodable image, video or audio evidence')
     if (used.has(take.sha256)) errors.push(label+' repeats a capture from another stage')
     used.add(take.sha256)
     if (stage === 'gameplay' && take.source !== 'live')
       errors.push('Use a live player take for explainer.gameplay')
-    if (take.source === 'reconstruction' && !/\breconstruct(?:ion|ed)\b/i.test(cue.screen))
-      errors.push(label+' needs a visible reconstruction label in screen')
   }
-  return errors
+  return [...errors,...sourceProblems(cut,lookup)]
 }

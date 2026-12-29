@@ -1,4 +1,4 @@
-// Capture inside the game. See references/shorts.md. node film.mjs <index.html> <making|hype> [out.mp4] [720x1280] [fps] [--stills] [--gpu] [--tier=phone] [--only=2,5] [--guides] [--clean] [--mix=path.wav] [--release]
+// Capture inside the game. See references/shorts.md. node film.mjs <index.html> <making|hype> [out.mp4] [720x1280] [fps] [--stills] [--gpu] [--tier=phone] [--only=2,5] [--guides] [--clean] [--mix=path.wav] [--release] [--insert]
 // Same clock, same seed: a frame takes as long as it takes. --stills: one picture from the middle of every shot, to look before shooting. --gpu on a machine that has one.
 import { once } from 'node:events'
 import { installShorts } from './shorts.mjs';
@@ -16,6 +16,8 @@ const [file = 'index.html', name = 'hype', out = `${name}.mp4`, size = '720x1280
 const fps = +rate, [W, H] = size.split('x').map(Number), root = resolve(dirname(file))
 const stills = F.includes('--stills'), only = F.find((f) => f.startsWith('--only='))?.slice(7).split(',').map(Number);
 const clean = F.includes('--clean'), release = F.includes('--release'), temp = F.includes('--temp-score')
+const insert = F.includes('--insert')
+if (insert && name!=='making') throw Error('Use --insert only for a standalone making demonstration')
 const commercial = release && name === 'hype'
 const limit = launchCuts.commercial.max
 const mix = F.find(x => x.startsWith('--mix='))?.slice(6)
@@ -76,13 +78,13 @@ try {
   await page.waitForFunction('window.__ready===true', null, { timeout: 180000 });
   await page.evaluate(installShorts, { guides: F.includes('--guides') })
   if (clean) await page.addStyleTag({content:'#shorts { visibility:hidden !important }'})
-  const plan = await page.evaluate(async ({n, release, capture, fps}) => {
+  const plan = await page.evaluate(async ({n, release, insert, capture, fps}) => {
     const custom = window.__shorts
     const G = custom ?? window.__game.game
     const f = custom ? custom.plans[n] : (await import('./films.js')).default[n]
     if (!f?.shots?.length || !Number.isFinite(f.bpm) || f.bpm<=0) throw new Error('Missing film plan '+n)
     const takes = f.shots.filter(s => s.gameplay === true)
-    if (release && (n === 'hype' || takes.length) && !takes.some(s => typeof s.verify === 'function'))
+    if (release && (!insert || takes.length) && !takes.some(s => typeof s.verify === 'function'))
       throw new Error('Show a normal player take with gameplay: true and verify(G) for the payoff')
     for (const s of f.shots) {
       if (s.gameplay && (s.title || (s.slow ?? 1) !== 1))
@@ -167,7 +169,7 @@ try {
       }
     }
     return { bpm: f.bpm, shots: f.shots.map(s => ({time:s.time,title:!!s.title,gameplay:s.gameplay === true,verified:typeof s.verify === 'function'})) }
-  }, { n:name, release, fps, capture:!stills && !mix && !temp && name==='hype' })
+  }, { n:name, release, insert, fps, capture:!stills && !mix && !temp && name==='hype' })
   const beat = 60 / plan.bpm
   await mkdir(dirname(out), { recursive: true })
   if (!stills) tempDir = await mkdtemp(`${out}.frames-`)

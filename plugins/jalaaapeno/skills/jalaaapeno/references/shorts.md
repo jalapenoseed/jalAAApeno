@@ -8,7 +8,7 @@ Frame the main action just below the main caption, away from right-side controls
 
 **Player spot.** Aim for 20-30 seconds or shorter. Allow for a title and the mix tail inside the 30-second limit. Keep real play legible between the cinematic shots.
 
-**Creator story.** Open on the finished move with the creator's voice and the spelling jalAAApeno. Show the real prompt in short readable phrases. Return to that move during the build. Close with `github.com/jalapenoseed/jalAAApeno` held steady for three seconds or more in the safe area. A single line of address text works in the `note` field under a short invitation. Recheck the smallest export.
+**Creator visual explainer.** [Plan the visual question](explainer.md). Start with the surprising action, overlay the prompt excerpt and explain the decision that follows. Compare two matched views of one subject before introducing another change. Keep the explanatory label anchored to the correct part. Let the viewer predict the clean replay. Show and say jalAAApeno once in context. Hold `github.com/jalapenoseed/jalAAApeno` for at least three seconds in the safe area. Recheck the smallest export.
 
 ## Shoot
 
@@ -42,7 +42,7 @@ node <skill>/scripts/film.mjs index.html hype clean.mp4 540x960 30 --clean
 node <skill>/scripts/film.mjs index.html hype trailer.mp4 1080x1920 30 --release --mix=final.wav
 ```
 
-**Encoding checks.** A `hype` release requires at least half of its frames in normal player view. The encoder checks the 30-second cap before encoding and after muxing. Watch the last frame and listen through the audio tail. If rounding at a fractional frame rate adds time, shorten the edit by one frame and recheck. `--release` requires a separate mix long enough for the picture, checked with FFprobe. Keep each caption to six words. Both `hype` and a `making` plan with gameplay need a marked player take with a payoff check. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. The encoder also supports short standalone demos. Run the separate [one-shot delivery check](one-shot.md#verify-a-build) for the two full films and review each by eye and ear. A successful encode alone says nothing about narration or storytelling.
+**Encoding checks.** A `hype` release requires at least half of its frames in normal player view. The encoder checks the 30-second cap before encoding and after muxing. Watch the last frame and listen through the audio tail. If rounding at a fractional frame rate adds time, shorten the edit by one frame and recheck. `--release` requires a separate mix long enough for the picture, checked with FFprobe. Keep each caption to six words. Full `hype` and `making` releases both need a marked player take with a payoff check. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. For a standalone technical insert with no live payoff use `making --release --insert --mix=insert.wav`. The bundled door demonstration is such an insert. It stages a collision test and verifies both sides. It cannot stand in for a full film. Run the separate [one-shot delivery check](one-shot.md#verify-a-build) for the two full films and review each by eye and ear. A successful encode alone says nothing about narration or storytelling.
 
 The review guide marks exclusion areas in red. Green marks the usable region. The capture script checks the text bounds each frame. Split overflowing copy. Use `--only=1,4` with stills for selected zero-based shots. A still shows one moment per shot. Scrub the final encoded output at each caption change, on the fastest motion and on the title. Review once at phone size with controls visible. Guide masks cannot be burned into export through `--guides`.
 
@@ -54,5 +54,5 @@ For an independent browser game, see `assets/stack.html`. When the URL includes 
 
 ```sh
 node <skill>/scripts/film.mjs stack.html making stack-review 360x640 24 --stills --guides
-node <skill>/scripts/film.mjs stack.html making stack.mp4 1080x1920 30 --release --mix=stack-mix.wav
+node <skill>/scripts/film.mjs stack.html making stack.mp4 1080x1920 30 --release --insert --mix=stack-mix.wav
 ```

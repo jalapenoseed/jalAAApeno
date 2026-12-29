@@ -16,7 +16,28 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.14.0
+## Version 0.15.0
+
+**Why can an invisible door still stop you?** Watch the character walk into the same doorway twice. Hiding the wood leaves a collision box in place. Using the key switches that box off.
+
+[![Silent diagnostic preview. The red box blocks a character even when the door is hidden. Unlocking clears the path.](previews/collision.webp)](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md)
+
+That ten-second insert uses the sample game’s movement solver and a staged actor. It demonstrates how to [make a visual explainer](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md). The default repo demo now starts with something you can see and gives you a chance to predict the replay.
+
+- **Explain one trick.** Ask “How does this work?” Isolate one element, reveal its working parts and return to the opening frame to test the explanation.
+- **Show a series of fixes.** Ask “Which prompts improved this?” Keep the same route and camera. Show each flaw, the precise change, then its effect on the same action. Use real prompt excerpts or clearly marked summaries.
+- **Try it locally.** [Download the skill](jalaaapeno.zip), extract it and open `jalaaapeno/references/compare.html`. Line up two local clips, scrub the same moment and move the wipe. The [comparison viewer](plugins/jalaaapeno/skills/jalaaapeno/references/compare.html) works offline.
+
+~~~sh
+S=plugins/jalaaapeno/skills/jalaaapeno
+node "$plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs" init proof.json --explainer=mechanism
+# Fill the explainer's question, replay setup, cues and comparison before recording
+node "$plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs" storyboard proof.json
+~~~
+
+For a series, use `--explainer=fixes` at initialization. The [planning guide](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md#plan-and-check-the-edit) explains how to transfer an existing film record. Game-only builds keep their existing checks. The separate [player commercial](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) still ends by 30 seconds.
+
+### From 0.14.0
 
 **What should a player notice just before making a different move?** A taut line bends around a post. A ball leaves the fingertips. A loaded wheel throws spray until it lifts. Turn that observation into a game rule, a cue and a comparison the player can repeat.
 
@@ -61,15 +82,13 @@ Use the new `fishing` and `golf` recipes or choose from [50 recipes and 64 syste
 
 **The player spot ends by 30 seconds.** Start on the moment someone would rewind. Cut from a wide shot to the smaller detail that decides the play. Let the real game take over for the payoff, then get the title and invitation on screen. The [edit guide](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) targets 20–30 seconds and welcomes shorter spots.
 
-**The 60–90 second build story starts with the creator and the game.** “Hey guys, I one-shot this game with jalAAApeno. Here’s my prompt.” Show the actual words over the first working version. Match the same move across the blockout, asset work and finished play. Explain what jalAAApeno directed and show the test that changed a decision. Close with an invitation to try it at [github.com/jalapenoseed/jalAAApeno](https://github.com/jalapenoseed/jalAAApeno).
-
-For voiceover, say **HALL AHHHHHH PAIN YO** or **HALL TRIPLE-A PAIN YO**. Keep the spelling **jalAAApeno** on screen. The [film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) includes the shot plans. For records created before 0.12.0, initialize a fresh record, transfer the existing evidence, and update the cues and times to match the new edits.
+**The creator film teaches a repeatable trick.** Keep the same subject in view. Explain the prompt and the part jalAAApeno played while the mechanism changes. The [film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) covers the voice, proof and invitation.
 
 ### From 0.11.0
 
 **Watch one action go from a rough idea to a playable game.** A full one-shot now starts recording during development. Pick an action you can repeat, such as a pass across a court. Save it with simple shapes. Bring the art back one layer at a time, show how the rig follows the ball, then play out the possession and test the rule that decided it.
 
-- **For builders**, the 60–90 second making-of shows how jalAAApeno guided a coding agent from one brief through planning, production, testing and delivery. In a puzzle game, show a tile's state changing. In a character game, open up the actual rig. Close with a way to try jalAAApeno.
+- **For builders**, preserve one repeatable action from the first rough version through delivery. Explain the cause of a visible change in that action.
 - **For players**, the commercial shows a choice and its consequence. The current limit is 30 seconds, including the end card.
 - **For the editor**, [save five production stages](plugins/jalaaapeno/skills/jalaaapeno/references/checkpoints.md) and connect the takes to the [two scripts](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md). Use a labeled reconstruction when an earlier stage is gone and the project can support it.
 
@@ -108,7 +127,7 @@ A one-shot includes the whole playable experience, a narrated game commercial an
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
 - **Mix genres or invent one.** Start with [50 recipes and 64 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
-- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a game commercial of up to 30 seconds and a 60–90 second creator walkthrough. Both default to narrated 9:16 video with separate scripts and shots.
+- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a player commercial and a creator explainer. Both default to narrated 9:16 video with separate scripts and shots.
 
 ### Plan and check a one-shot
 
@@ -120,6 +139,8 @@ node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicl
 node "$S/scripts/techniques.mjs" --recipe=mystery --modules=vehicles
 # Fill gameplay including study, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
+# Fill the visual question, framing cues and comparisons. Check the paper edit before mixing.
+node "$S/scripts/one-shot.mjs" storyboard proof.json
 # Once you have recorded the rough crossing, save it before adding the art.
 node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
 # Save the playable project as rough.zip and test through its normal controls.
@@ -204,7 +225,7 @@ The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. Wi
 - “Run VISUALS from the hangar to the runway. Show the six comparisons, count models and instances separately, and report draw calls and frame times.”
 - “Build a little courier van from pixel slices. Let me swap the roof rack and rotate it.”
 - “HYPERREALISM on the wet harbor wall. Make a modular corner and an end piece. Show what changes when it dries.”
-- “Make a 9:16 gameplay short and a making-of. Keep the subtitles above the username.”
+- “Make a repo demo. Show why this trick works, change one thing and replay the same move.”
 
 See the [game commands](plugins/jalaaapeno/skills/jalaaapeno/references/commands.md) for PREP, SWARM, BOSS, LOOP, CRITIC and the individual art, gameplay and performance checks.
 

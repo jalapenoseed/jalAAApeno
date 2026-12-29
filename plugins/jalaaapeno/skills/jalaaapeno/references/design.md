@@ -57,11 +57,12 @@ Hook · cinematic montage · unbroken player payoff · title and invitation
 For each moment, record the trigger · change on screen · camera · sound · replay setup
 Signature effect and aftermath · expression or behavior before and after the trigger
 First playable check · final build and take · normal-speed player-view ranges covering at least half the film
-9:16 making-of, 60-90 s. Tell the story in first person over the actual game.
-Name jalAAApeno over the finished action. Show the real prompt and match each step to gameplay.
-Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Keep jalAAApeno on screen.
-Demonstrate gameplay, a matched test and the result. Link each claim to the take and time.
-Invite builders to use jalAAApeno. Show github.com/jalapenoseed/jalAAApeno for at least three seconds.
+9:16 visual explainer. Pick one mechanism or a series of matched fixes.
+Visible question · anchor · exact replay setup · prompt fragment · reason the skill chose this test
+Per comparison · baseline · one change · reveal · same-view replay · what it lets a player do
+Clean live payoff · prediction · timed narration · archive sources and offsets
+Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Show jalAAApeno.
+Invite a new prompt over github.com/jalapenoseed/jalAAApeno for at least three seconds.
 Check both exports muted and with voice, game sounds and music where used.
 ## Not in this version
 ```
