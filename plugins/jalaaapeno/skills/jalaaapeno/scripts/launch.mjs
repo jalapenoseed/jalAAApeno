@@ -5,14 +5,16 @@ import {spawnSync} from 'node:child_process'
 import {check as checkArchive} from './checkpoint.mjs'
 
 export const cuts = {
-  commercial: {min:45, max:60, beats:['hook','rule','choice','escalation','payoff','invitation']},
-  explainer: {min:60, max:90, beats:['pitch','brief','plan','blockout','assets','motion','gameplay','verification','delivery','invitation']}
+  commercial: {min:0, max:30, beats:['hook','montage','payoff','invitation']},
+  explainer: {min:60, max:90, beats:['pitch','prompt','plan','blockout','assets','motion','gameplay','verification','delivery','invitation']}
 }
 const stages = ['blockout','assets','motion','gameplay','verification']
 export function filmTemplate(name) {
   const builder = name === 'explainer'
   const cues = Object.fromEntries(cuts[name].beats.map(key => {
     const cue = {at:null, voice:'', screen:''}
+    if (!builder && (key === 'montage' || key === 'payoff')) cue.sound = ''
+    if (key === 'prompt') cue.excerpt = ''
     if (builder && stages.includes(key)) cue.take = ''
     return [key,cue]
   }))
@@ -36,7 +38,9 @@ export function playerViewErrors({playerView}, duration) {
   return total + .05 < duration / 2 ? ['Show the actual player view at normal speed for at least half the commercial'] : []
 }
 
-const brand = /\bjal(?:aaa|a)pe[ñn]o\b/i
+// VO scripts can spell out the read. The title and repository always keep the written name.
+const brand = /\b(?:jalAAApeno|hall[\s-]+(?:a+h+|triple[\s-]+a)[\s-]+pain[\s-]+yo)\b/i
+const normalize = text => text.trim().toLowerCase().replace(/\s+/g,' ')
 const repo = /(^|[\s(<])(?:https?:\/\/)?github\.com\/jalapenoseed\/jalaaapeno\/?(?=$|[\s).,>])/i
 // Notes and test logs may live in the archive. Only media can stand in for a take.
 // Inspect the first packets so a long recording need not be decoded in full.
@@ -51,7 +55,10 @@ function hasMedia(file) {
 export async function builderErrors(cut,duration,directory,filled) {
   const errors = [], c = cut.cues ?? {}
   if (!brand.test(c.pitch?.voice) || !/\bjalAAApeno\b/i.test(c.pitch?.screen) || c.pitch?.at > 5)
-    errors.push('Identify jalAAApeno by voice and on screen in the opening five seconds')
+    errors.push('Identify jalAAApeno by voice and on screen in the opening five seconds. Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO.')
+  if (!filled(c.prompt?.excerpt) || !filled(c.prompt?.screen) ||
+      !normalize(c.prompt.screen).includes(normalize(c.prompt.excerpt)))
+    errors.push('Show the actual prompt excerpt from explainer.prompt.excerpt in explainer.prompt.screen')
   if (!brand.test(c.plan?.voice) && !brand.test(c.verification?.voice))
     errors.push('Name jalAAApeno while explaining the plan or verification')
   if (!repo.test(c.invitation?.screen))

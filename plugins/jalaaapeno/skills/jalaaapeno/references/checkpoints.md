@@ -4,12 +4,14 @@ Pick one action that tells the story of the game. Record it as soon as it works 
 
 | Stage | What a builder can see or hear |
 | --- | --- |
-| Brief | The actual player request, edited for privacy, and the chosen jalAAApeno plan. Point to one decision it changed. |
+| Brief | A short shareable quote from the actual prompt and the jalAAApeno plan it produced. Keep the original private. Point to one decision the prompt changed. |
 | Blockout | A working route, board or interaction with temporary shapes. Show how the scale or timing affects the input. |
 | Assets and motion | Follow an object through the steps used. Show bones driving a mesh, a sprite sequence playing, or a puzzle piece responding to a constraint. |
 | Feel | Compare the same contact with and without the relevant sound, anticipation, lighting or feedback. |
 | Integration | Keep the controls visible long enough to follow a decision and its consequence in play. |
 | QA and final | Match the test to a change the audience can check. Return to the same action in the delivered build. |
+
+Save a matching gameplay shot for each build step. Keep the subject moving in the same direction, then cut from the rough action to the finished one as the creator explains the change.
 
 Adapt the stages to the medium. Use an engine recorder, screen capture, audio export or other project tool to make each file. Include a test log or plan when it explains the choice. Keep notes and logs as extra files. For the five required film takes, use an image, video or audio file that FFprobe can decode. The delivery checker samples the first 32 packets. Trim an excerpt or save a representative frame if a container takes longer to start.
 

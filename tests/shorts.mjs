@@ -37,12 +37,18 @@ try {
       fx.shot({title:true},{name:'After the rain'})
       fx.frame(true,[])
       const title=bounds()[0]
+      const url = 'github.com/jalapenoseed/jalAAApeno'
+      fx.shot({text:'Try jalAAApeno', note:url},{})
+      fx.frame(false,[],3)
+      const close=bounds()[0]
+      const invitation=document.querySelector('#shorts small').textContent===url &&
+        close.top>=innerHeight*.15-1 && close.bottom<=innerHeight*.335+1
       let count=0
       for(const bad of [{text:'too much text '.repeat(50)},{captions:[{text:'Bad',start:3,end:2}]}]){
         try {fx.shot(bad,{})} catch {count++}
       }
       return valid && top<=.336 && rects.length>2 && active && restored && title.bottom<innerHeight*.65
-        && count===2
+        && invitation && count===2
     })
     assert(result, 'bounds failed '+width)
     console.log('Shorts passed',width,height)

@@ -86,6 +86,10 @@ Reset as soon as they make progress. Watch for real stalling, not exploring, and
 
 Checks 8 and 9 work together: start subtle, and get obvious only for the people who need it.
 
+## Snow contact
+
+On snowy terrain use [Snow and ice](snow.md). Compare a fresh line with a packed one. Sample the same surface for the sole, ski or wheel and the visible track. Use the displaced snow to scale powder, sound and any appropriate handling change. Recheck when the weather turns.
+
 ## Visual pass
 
 Run these six checks for VISUALS and as part of 3D game feel, POLISH, GLOWUP, REALISM and HYPERREALISM. For VISUALS, implement and test each applicable step. For a broader pass, use the findings to prioritize fixes. For a review, report only. Keep focused requests narrow and preserve the game's style. If a step doesn't fit the scene or renderer, explain why and move on.

@@ -1,4 +1,5 @@
-// The two 9:16 films. scripts/film.mjs shoots them inside the game. A shot: { time, text, note, start(G), frame(G, t, u), end(G), gameplay, verify(G), slow }
+// Short 9:16 capture samples. Replace these plans for delivery. See references/launch-films.md.
+// scripts/film.mjs shoots them inside the game. A shot: { time, text, note, start(G), frame(G, t, u), end(G), gameplay, verify(G), slow }
 // Optional captions: [{start:0, end:1.2, text:"..."}] in shot seconds. See references/shorts.md.
 // time in beats (hype: 120 a minute, so a beat is half a second). u runs 0..1. G.shot is the camera: { at, look, fov, near }
 import { K, V, TUNE } from './game.js'; import { dissect } from './kit.js'; const { smooth } = K;
@@ -13,13 +14,15 @@ function key(G, code, down) {
     window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
 }
 export default {
-  /** how it is made: clay, wire, normals, the person taken apart, light, then every look, then the game */
+  // Technical inserts only. For a 60-90s creator story, introduce the actual prompt,
+  // cut between each working stage and play, then invite viewers to try jalAAApeno.
   making: { bpm: 96, shots: [look('wire', 'Mesh', 'Built around a skeleton', 0), look('clay', 'Form', 'Shape before surface', 1), look('normals', 'Surface', 'Light follows the normals', 2),
     { time: 8, text: 'Every piece comes off', start: (G) => { calm(G); stand(G, 0.4, 3.2, 0.5, 'hook'); for (const b of Object.values(G.folk)) b.rig.group.visible = false; G.lawn.visible = false; X = dissect(G.hero.rig, 'boathook'); G.stage.scene.add(X.group); G.hero.rig.group.visible = false; }, frame: (G, t, u) => { X.open(smooth(0.06, 0.36, u) * (1 - smooth(0.82, 0.97, u))); orbit(G, G.hero.p, 5.3, 0.75 - u * 0.5, 1.7, 1.42, 37); G.labels = u > 0.32 && u < 0.8 ? X.pieces.filter((p) => p.name !== 'shirt').map((p) => [p.name, p.at]) : []; }, end: (G) => { G.labels = []; X.group.removeFromParent(); G.hero.rig.group.visible = true; G.lawn.visible = true; for (const b of Object.values(G.folk)) b.rig.group.visible = true; } },
     look('depth', 'Depth', 'Fog, focus and motion blur', 3), look('light', 'Shade', 'Occlusion and sun shafts', 4),
     ...['snes', 'ps1', 'ps2', 'ps3', 'ps5', 'bodycam'].map((n, i) => ({ time: 2, text: { snes: '16-bit', ps1: 'PS1', ps2: 'PS2', ps3: 'PS3', ps5: 'PS5', bodycam: 'Bodycam' }[n], note: 'One game, any look', start: (G) => { G.stage.style(n); stand(G, 0.6, 9, Math.PI, 'hook'); }, frame: (G, t) => { const a = (i * 2 + t) * 0.035; G.shot = { at: G.hero.p.clone().add(V(0.9 - a, 1.7, 3.1 - a * 2)), look: G.hero.p.clone().add(V(0.15, 1.15, -4)), fov: 46, near: 4 }; }, end: (G) => G.stage.style('ps5') })),
     { time: 5, title: true, start: (G) => { wake(G); G.lock(true); G.stage.cut(); }, frame: (G, t, u) => { G.shot = { at: V(7 - u, 3.6, 13 - u * 2), look: V(0, 3.4, -14), fov: 40, near: 3 }; } }] },
-  // Low Water. Start from a fresh game. The middle ten seconds stay in the player's view.
+  // Low Water, an 18s example. Start fresh. 4-14s stay in the player's view.
+  // Aim for 20-30s on a new commercial, including the last title and sound.
   hype: { bpm: 120, shots: [
     { time: 4, text: 'The boathouse is locked.',
       frame(G, t, u) {

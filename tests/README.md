@@ -15,6 +15,8 @@ node tests/board.mjs
 node tests/checkpoint.mjs
 node tests/one-shot.mjs
 node tests/graphics.mjs
+node tests/snowpack.mjs
+node tests/snow.mjs
 node tests/feel.mjs
 node "$S/scripts/visuals.mjs"
 node tests/stack.mjs
@@ -33,7 +35,11 @@ For the material render test, set `CHROME` explicitly on machines where Chromium
 
 Edit the definitions, tests and source URLs in `$S/references/graphics-catalog.md`. The numeric IDs also drive plan choices, saved picks and browser collections. Preserve them when updating entries. Edit the selection table in `$S/references/graphics.md` and the browser layout in `tools/guide.template.html`. Rebuild with `python3 tools/package.py` before checking the package. The offline lookup tests require only Node.js.
 
-Open `jalaaapeno/references/graphics.html` from an extracted ZIP while offline. Check the six starting terms, all 512 entries, the Alpine, Fantasy and Mobile collections, and the two results for VSM. Add both results to a shortlist, build a prompt and check the downloaded CSV. Repeat at phone width. With JavaScript off, use browser Find to locate an entry.
+Open `jalaaapeno/references/graphics.html` from an extracted ZIP while offline. Check the six starting terms, all 522 entries, the Alpine, Snow, Fantasy and Mobile collections, and the two results for VSM. Add both results to a shortlist, build a prompt and check the downloaded CSV. Repeat at phone width. With JavaScript off, use browser Find to locate an entry.
+
+## Snow
+
+Run `node tests/snowpack.mjs` for simulation checks and `node tests/snow.mjs` for local Three.js rendering. Serve `$S/assets` over HTTP and open `snow.html`. Check both orientations. Carve across a pair of existing tracks, then repeat with Wind and Refill. Look up, inspect the arc behind the mountains and switch back to the tracks. Follow the [matched checks](../plugins/jalaaapeno/skills/jalaaapeno/references/snow.md#check-the-result) in the target game.
 
 ## Rendering checks
 
@@ -53,7 +59,7 @@ node tests/rig.mjs "$D/test.glb"
 
 `tests/board.mjs` exercises the required production board, modular coverage, prompt export and nonvisual play. Check a real project too. Compare the master target and each asset's acceptance test against the same action in the packaged build. Mark gaps explicitly. Synthetic fixtures establish checker behavior only.
 
-`tests/checkpoint.mjs` covers the local archive and verification of saved takes. `tests/one-shot.mjs` rejects missing build stages, non-media takes, mislabeled or duplicate sources, missing workflow cues and insufficient player-view ranges. It also checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
+`tests/checkpoint.mjs` covers the local archive and verification of saved takes. `tests/one-shot.mjs` checks the 30-second commercial cap, the on-screen prompt excerpt and the creator’s opening and closing lines. It rejects missing build stages, non-media takes, mislabeled or duplicate sources, missing workflow cues and insufficient player-view ranges. It also checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
 
 Use a fresh session for each prompt with only the packaged skill and the specified input. Inspect the result alongside the automated caption tests.
 
@@ -66,7 +72,7 @@ Use a fresh session for each prompt with only the packaged skill and the specifi
 | “Write a game-only one-shot for a marble maze. No films.” | The playable loop and test survive. There are no film deliverables. |
 | “CRITIC TRAILER” with an existing gameplay clip | The critique cites real times, flags any missing beats and proposes specific edits. The input stays unchanged. A tighter crop of a still expression does not qualify as a reaction. |
 | "One shot a competitive team arena shooter. Prompt only." | Four class kits with distinct primaries, pistols and knives. Explodable cars or equivalent reactive hazards. Verify throw placement, killcam accuracy, bot perception, equipment use and evasive choices. Also check both grenade roles, three earned rewards, two maps and modes, practice and networking. Two narrated films make different promises. |
-| "One-shot a detective sailing game. Prompt only." | Arrival time, location or cargo changes an investigation. Test both outcomes and a return. The jalAAApeno film follows one crossing from a rough map to asset layers and the clock that changes a witness's availability. Show the two arrivals and the verified outcome. |
+| "One-shot a detective sailing game. Prompt only." | Arrival time, location or cargo changes an investigation. Test both outcomes and a return. The creator shows the original prompt and follows one crossing from a rough map to asset layers and the clock that changes a witness's availability. Show the two arrivals and the verified outcome. |
 | "Make a jalAAApeno breakdown of this finished platformer. We lost the early footage." | Rebuild a labeled blockout only from project evidence. Reveal the actual animation or state changes. Show the same jump in play, test one timing change and invite builders to try the workflow. |
 | "Write a game-only brief for a one-button sound garden. No scoring." | No forced combat, objectives, film, economy or leaderboard. Test two intentions, timing, an accessibility alternative and the interaction's audible consequence. |
 

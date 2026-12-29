@@ -16,12 +16,28 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.11.0
+## Version 0.12.0
+
+**Carve the same line twice.** The [snow guide](plugins/jalaaapeno/skills/jalaaapeno/references/snow.md) ties snow depth to the ground you see and touch. Wind shapes drifts, skis compress the surface and fresh snow fills the grooves. A second pass over packed snow throws less powder. The browser example also shows cool skylight, scattered light at the edges, crystal glints and a sun halo.
+
+- **Try it.** From the repo root run `python -m http.server 8000 --bind 127.0.0.1 --directory plugins/jalaaapeno/skills/jalaaapeno/assets`, then open [the snow study](http://127.0.0.1:8000/snow.html). Drag to carve, switch on Wind to see spindrift, then use Refill for accelerated snowfall. Three.js loads from a CDN.
+- **Use it in a game.** Ask for **SNOW**, or describe a winter scene. The workflow selects the relevant effects for the medium. [snowpack.js](plugins/jalaaapeno/skills/jalaaapeno/assets/snowpack.js) runs independently of Three.js. [snow.js](plugins/jalaaapeno/skills/jalaaapeno/assets/snow.js) renders one bounded patch and provides contact and weather controls.
+- **Look up the techniques.** Open the Snow collection in the offline field guide. From the installed skill folder run `node scripts/graphics.mjs snow --limit 12` or `node scripts/graphics.mjs --plan snow --style realistic`.
+
+### Two different trailers
+
+**The player spot ends by 30 seconds.** Start on the moment someone would rewind. Cut from a wide shot to the smaller detail that decides the play. Let the real game take over for the payoff, then get the title and invitation on screen. The [edit guide](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) targets 20–30 seconds and welcomes shorter spots.
+
+**The 60–90 second build story starts with the creator and the game.** “Hey guys, I one-shot this game with jalAAApeno. Here’s my prompt.” Show the actual words over the first working version. Match the same move across the blockout, asset work and finished play. Explain what jalAAApeno directed and show the test that changed a decision. Close with an invitation to try it at [github.com/jalapenoseed/jalAAApeno](https://github.com/jalapenoseed/jalAAApeno).
+
+For voiceover, say **HALL AHHHHHH PAIN YO** or **HALL TRIPLE-A PAIN YO**. Keep the spelling **jalAAApeno** on screen. The [film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) includes the shot plans. For records created before 0.12.0, initialize a fresh record, transfer the existing evidence, and update the cues and times to match the new edits.
+
+### From 0.11.0
 
 **Watch one action go from a rough idea to a playable game.** A full one-shot now starts recording during development. Pick an action you can repeat, such as a pass across a court. Save it with simple shapes. Bring the art back one layer at a time, show how the rig follows the ball, then play out the possession and test the rule that decided it.
 
 - **For builders**, the 60–90 second making-of shows how jalAAApeno guided a coding agent from one brief through planning, production, testing and delivery. In a puzzle game, show a tile's state changing. In a character game, open up the actual rig. Close with a way to try jalAAApeno.
-- **For players**, the 45–60 second commercial follows a choice through a consequence. Spend at least half the cut in the real player camera at normal speed. Give the result room to land.
+- **For players**, the commercial shows a choice and its consequence. The current limit is 30 seconds, including the end card.
 - **For the editor**, [save five production stages](plugins/jalaaapeno/skills/jalaaapeno/references/checkpoints.md) and connect the takes to the [two scripts](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md). Use a labeled reconstruction when an earlier stage is gone and the project can support it.
 
 For an existing paired delivery, initialize a record at a new path. Transfer the production board and verified game and test results, fill the new film cues and player-view ranges, and link the checkpoint archive. Game-only builds keep their existing checks.
@@ -59,7 +75,7 @@ A one-shot includes the whole playable experience, a narrated game commercial an
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
 - **Mix genres or invent one.** Start with [31 recipes and 48 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
-- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a 45-60 second game commercial and a 60-90 second technical explainer. Both default to narrated 9:16 video with separate scripts and shots.
+- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a game commercial of up to 30 seconds and a 60–90 second creator walkthrough. Both default to narrated 9:16 video with separate scripts and shots.
 
 ### Plan and check a one-shot
 
@@ -87,7 +103,7 @@ The export writes `proof.board.md` beside the record. Omit `--prompts` to skip t
 
 ## Included tools
 
-- **Game Graphics Field Guide.** Search [512 terms in 22 topics](plugins/jalaaapeno/skills/jalaaapeno/references/graphics-catalog.md). Each entry includes a practical test and a reference. Use [GRAPHICS](plugins/jalaaapeno/skills/jalaaapeno/references/graphics.md) for recommendations that fit the art direction, hardware and frame budget.
+- **Game Graphics Field Guide.** Search [522 terms in 23 topics](plugins/jalaaapeno/skills/jalaaapeno/references/graphics-catalog.md). Each entry includes a practical test and a reference. Use [GRAPHICS](plugins/jalaaapeno/skills/jalaaapeno/references/graphics.md) for recommendations that fit the art direction, hardware and frame budget.
 - **Six rendering checks.** Run [VISUALS](plugins/jalaaapeno/skills/jalaaapeno/references/look.md#six-rendering-checks) on a playable route for 12-model instancing, PBR materials, sun shadows, dust particles, volumetric light and color grading. The bundled [browser test](plugins/jalaaapeno/skills/jalaaapeno/scripts/visuals.mjs) generates 12 unique shapes, places four copies of each and compares the same scene with each layer switched individually.
 - **Game feel is included.** Play the core action, score nine checks, address the weakest three and replay. The [complete pass](plugins/jalaaapeno/skills/jalaaapeno/references/game-feel.md) includes 12 genres, TypeScript helpers, accessibility, realism and the blind photo comparison. No second skill install is required.
 - **Original materials.** Work from orthographic views, fine detail, relief, wear and multi-view evidence. Use Gaussian splats as a spatial reference where available. Have the AI author new maps for the game. The [packer and loader](plugins/jalaaapeno/skills/jalaaapeno/references/materials.md) handle normal conventions, height, bump, occlusion, roughness and metalness. No personal texture library is included.
@@ -133,7 +149,7 @@ node "$S/scripts/graphics.mjs" --topic Materials roughness
 node "$S/scripts/graphics.mjs" --plan particles --style realistic --device mobile --fps 60 --p95 21
 ```
 
-The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. With only 16.67 ms available per frame, the guide starts with profiling and a lower-cost trial. Supply measurements from your own game or omit the timing flags. The selector offers starting points for 18 common problems. It leaves hardware detection and profiling to the project.
+The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. With only 16.67 ms available per frame, the guide starts with profiling and a lower-cost trial. Supply measurements from your own game or omit the timing flags. The selector offers starting points for 19 common problems. It leaves hardware detection and profiling to the project.
 
 ## Try it
 

@@ -21,6 +21,8 @@ node <skill>/scripts/graphics.mjs --topics
 node <skill>/scripts/graphics.mjs VSM
 node <skill>/scripts/graphics.mjs 088 --json
 node <skill>/scripts/graphics.mjs --topic Shadows bias --limit 4
+node <skill>/scripts/graphics.mjs snow --limit 12
+node <skill>/scripts/graphics.mjs --plan snow --style realistic
 node <skill>/scripts/graphics.mjs --plan particles --style realistic --device mobile --fps 60 --p95 21
 ```
 
@@ -44,6 +46,7 @@ Pick the closest goal and use its first column of IDs for a low-complexity check
 | terrain | 011 | 436 | 061 | 330 | 331 | Walk a material seam and replay it at the fastest travel speed. |
 | foliage | 009 | 434 | 341 | 339 | 342 | Compare stems, leaves and silhouettes through the same gust. |
 | water | 349 | 427 | 242 | 347 | 343 | Follow the direction of the current around a pier and into open water. |
+| snow | 250 | 436 | 513 | 515 | 517 | Cross a drift twice in sun and shade. Check track depth, contact and spray, then watch fresh snow soften the groove. |
 | camera | 369 | 432 | 371 | 368 | - | Reverse direction abruptly and keep the next threat visible. |
 | animation | 394 | 430 | 378 | 385 | 390 | Compare planted feet during speed changes and on a slope. |
 | contact | 395 | 412 | 409 | 411 | - | Repeat the fastest crossing of the thinnest obstacle at two render rates. |
@@ -57,6 +60,7 @@ On mobile or constrained hardware, prefer tight bounds, fewer overlapping transp
 
 ## Worked choices
 
+- **Snow looks like white plastic.** Use the **Snow** collection or [snow guide](snow.md). Lock exposure and separate skylight (250) from sunlight. Look for relief on a drift (513), light scattering through the lip (054) and a groove that persists in still air (515, 521). Check the grain and glints (516, 517) in motion. Compare powder from an impact (518), falling flakes (519) and wind lifting loose snow (520) separately. Test accumulation under cover (514). Reserve the ice halo (522) for a sky with airborne crystals.
 - **Snow trail with gaps.** At 60 FPS a frame has about 16.67 ms. A 21 ms p95 misses that target. Inspect overdraw (506) and try distance-based spawning (088) with a fixed particle cap. Check for gaps during acceleration. Consider a vector field (097) only if the rotor needs directional motion and the measured budget permits it.
 - **Pixel character jitters.** Check the camera dead zone (369), then pixel snapping (432) at the reference resolution (433). Pan past a one-pixel railing. Keep the collision path unchanged.
 - **Dungeon exit disappears in haze.** Reduce local fog density (126) around the doorway. Check separation in grayscale (151) and listen for a cue through the opening (422) only if audio is in scope.

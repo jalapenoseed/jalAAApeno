@@ -12,8 +12,8 @@ export function inspectMovie(path) {
     if (result.status !== 0) throw Error(`Cannot read ${file} with ${tool}: ${result.stderr.trim().slice(-500)}`)
     return result
   }
-  const {streams} = JSON.parse(run('ffprobe', ['-v','error','-of','json','-show_entries',
-    'stream=index,codec_type,width,height,start_time,duration,sample_rate,channels:stream_disposition=default,attached_pic:stream_side_data=rotation',
+  const {streams,format} = JSON.parse(run('ffprobe', ['-v','error','-of','json','-show_entries',
+    'format=duration:stream=index,codec_type,width,height,start_time,duration,sample_rate,channels:stream_disposition=default,attached_pic:stream_side_data=rotation',
     '-i',file]).stdout)
   function pick(type) {
     const choices = streams.filter(s => s.codec_type === type && !s.disposition?.attached_pic)
@@ -43,5 +43,10 @@ export function inspectMovie(path) {
   const offset = Number(audio.start_time ?? 0) - Number(video.start_time ?? 0)
   const overlap = Math.min(seconds, offset + length) - Math.max(0, offset)
   if (!(overlap >= seconds - Math.min(.5, seconds * .1))) throw Error('Audio does not cover picture: ' + file)
-  return {seconds,width,height}
+  // Keep cue timings tied to picture. A TV spot's hard cap also counts leading audio
+  // and tails. Prefer the encoded presentation duration to padded AAC decoder output.
+  const container = Number(format?.duration) || 0
+  const audioSpan = Number(audio.duration) || (container ? 0 : length)
+  const runtime = Math.max(container, seconds - Math.min(0,offset), audioSpan + Math.max(0,offset))
+  return {seconds,runtime,width,height}
 }

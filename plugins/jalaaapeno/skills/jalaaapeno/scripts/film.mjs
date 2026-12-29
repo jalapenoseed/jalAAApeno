@@ -2,9 +2,11 @@
 // Same clock, same seed: a frame takes as long as it takes. --stills: one picture from the middle of every shot, to look before shooting. --gpu on a machine that has one.
 import { once } from 'node:events'
 import { installShorts } from './shorts.mjs';
+import { cuts as launchCuts } from './launch.mjs'
+import { inspectMovie } from './movie.mjs'
 import { spawn, spawnSync } from 'node:child_process'
 import { createServer } from 'node:http'
-import { appendFile, readFile, mkdir, writeFile, rm, mkdtemp } from 'node:fs/promises'
+import { appendFile, readFile, mkdir, rename, writeFile, rm, mkdtemp } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { extname, join, dirname, basename, resolve } from 'node:path'
 import { createRequire } from 'node:module'
@@ -14,6 +16,8 @@ const [file = 'index.html', name = 'hype', out = `${name}.mp4`, size = '720x1280
 const fps = +rate, [W, H] = size.split('x').map(Number), root = resolve(dirname(file))
 const stills = F.includes('--stills'), only = F.find((f) => f.startsWith('--only='))?.slice(7).split(',').map(Number);
 const clean = F.includes('--clean'), release = F.includes('--release'), temp = F.includes('--temp-score')
+const commercial = release && name === 'hype'
+const limit = launchCuts.commercial.max
 const mix = F.find(x => x.startsWith('--mix='))?.slice(6)
 if (release && (clean || temp || stills || !mix)) throw new Error('Release needs --mix=final.wav and a full encode without --clean or --temp-score')
 if (temp && (mix || clean)) throw new Error('Choose one preview audio source')
@@ -181,6 +185,11 @@ try {
   }
   const all = Math.round(T * fps), seconds = all / fps
   console.log('Declared gameplay:', gameplayFrames, 'of', all, 'frames')
+  // Check the actual frame count. Rounding a 30s plan at fractional fps can add time.
+  if (commercial && seconds > limit)
+    throw new Error('Commercial exceeds '+limit+'s at '+fps+' fps. Shorten the cut before encoding.')
+  if (commercial && gameplayFrames * 2 < all)
+    throw new Error('Keep at least half the commercial in the normal player view')
   if (mix) {
     const probe = spawnSync('ffprobe', ['-v','error','-select_streams','a:0','-show_entries','stream=duration','-of','csv=p=0',resolve(mix)], {encoding:'utf8'})
     if (probe.status !== 0 || !(Number(probe.stdout) >= seconds-0.001 && Number(probe.stdout)>0))
@@ -277,8 +286,15 @@ try {
     }
     if (!sound.length) console.warn('Silent preview. Supply --mix=final.wav to include game audio.')
     const audioArgs = sound.length ? [...sound,'-map','0:v:0','-map','1:a:0','-c:a','aac','-b:a','192k','-af','apad','-t',String(seconds)] : ['-an']
-    const mux = spawnSync('ffmpeg',['-y','-loglevel','error','-i',video,...audioArgs,'-c:v','copy','-movflags','+faststart',out],{stdio:'inherit'})
+    // Stage release ads until the mux passes, including the actual mix and container end.
+    const destination = commercial ? join(dir,'commercial'+extname(out)) : out
+    const mux = spawnSync('ffmpeg',['-y','-loglevel','error','-i',video,...audioArgs,'-c:v','copy','-movflags','+faststart',destination],{stdio:'inherit'})
     if (mux.status !== 0) throw new Error('Could not mux movie')
+    if (commercial) {
+      const { runtime } = inspectMovie(destination)
+      if (runtime > limit) throw new Error('Encoded commercial exceeds '+limit+'s. Check the last frame and mix tail.')
+      await rename(destination, out)
+    }
     console.log(`${out}: ${seconds.toFixed(2)} s, ${W}x${H}, ${fps} fps. Inspect the actual encode.`)
   }
 } finally {

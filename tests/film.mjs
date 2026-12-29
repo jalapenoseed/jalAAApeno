@@ -12,7 +12,7 @@ const dir = mkdtempSync(join(tmpdir(), 'film-test-'))
 const index = join(dir, 'index.html'), mix = join(dir, 'test.wav')
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', ...args])
 
-function capture(name, change, flags, failure, plan = 'hype') {
+function capture(name, change, flags, failure, plan = 'hype', fps = '8') {
   const path = join(dir, name + '.mp4')
   writeFileSync(join(dir, 'films.js'), `
     const intro = {time: .25, text: 'Look up'}
@@ -21,7 +21,7 @@ function capture(name, change, flags, failure, plan = 'hype') {
     export default {${plan}: {bpm: 60, shots: [intro, action]}}
   `)
   const r = spawnSync(process.execPath, [join(skill, 'scripts/film.mjs'), index, plan,
-    path, '180x320', '8', ...flags], {encoding: 'utf8', timeout: 60000})
+    path, '180x320', fps, ...flags], {encoding: 'utf8', timeout: 60000})
   if (r.error) throw r.error
   if (failure) {
     assert.notEqual(r.status, 0, name)
@@ -103,6 +103,9 @@ try {
     '--release', '--mix=' + stackMix], {encoding:'utf8', timeout:60000})
   assert.match(stack, /Declared gameplay: 0 of 8 frames/)
   capture('short', '', ['--release', '--mix=' + short], /audio stream covering/)
+  capture('extra-frame', 'intro.time = 10; action.time = 20.125', release, /Commercial exceeds 30s/)
+  capture('rounded-over', 'intro.time = 10; action.time = 20', release, /Commercial exceeds 30s/, 'hype', '7.99')
+  capture('too-little-play', 'intro.time = .75; action.time = .25', release, /half the commercial/)
   capture('no-play', 'delete action.gameplay', release, /normal player take/)
   capture('no-check', 'delete action.verify', release, /normal player take/)
   capture('slow', 'action.slow = .5', release, /speed changes/)
@@ -112,7 +115,7 @@ try {
   capture('no-mix', '', ['--release'], /Release needs/)
   capture('first', 'intro.gameplay = true; intro.verify = () => false', release, /payoff missing in shot 0/)
   capture('last', 'action.verify = () => false', release, /payoff missing in shot 1/)
-  console.log('Film passed: clean preview, cue sync, release mix, gameplay in both cuts, standalone stack and 13 rejection cases')
+  console.log('Film passed: clean preview, cue sync, release mix, commercial cap, gameplay in both cuts and standalone stack')
 } finally {
   rmSync(dir, {recursive:true, force:true})
 }

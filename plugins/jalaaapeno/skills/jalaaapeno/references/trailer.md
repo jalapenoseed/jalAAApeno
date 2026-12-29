@@ -32,18 +32,18 @@ For creatures use posture, ears, wing rhythm or a partner's response. For games 
 
 ## Shape the cut
 
-Default to a 45–60 second narrated commercial. Use the shorter column for a requested cutdown. Give the action room to finish. Spend at least half the commercial in the player view and show a second meaningful choice. With limited source footage, identify missing takes.
+Cut a cinematic **20-30 second player commercial**. End sooner when the idea lands. The maximum is 30 seconds from the first frame or sound to the last, including the title. Shoot the payoff first and leave at least half the cut for real-time play from the player camera. Fit the montage around it.
 
-| Beat | 30 s cutdown | 60 s commercial |
-|---|---|---|
-| Cold open and premise | 0–2 | 0–5 |
-| Play one decision through its payoff | 2–9 | 5–15 |
-| Deepen the experience and show the signature effect | 9–16 | 15–30 |
-| Drop the sound back and hold a reaction | 16–20 | 30–36 |
-| Escalate into a memorable image and an open question | 20–27 | 36–56 |
-| Legible title and verified next step if available | 27–30 | 56–60 |
+| Cue | 15 s spot | 30 s spot | Cut on |
+|---|---|---|---|
+| Hook | 0-2 | 0-3 | A striking action or sound and a short spoken challenge |
+| Montage | 2-7 | 3-17 | Scale, detail, player input and the response. Match motion or carry one sound across cuts. |
+| Payoff | 7-13 | 17-26 | One clean take through the result, with room to hear the impact and see a reaction |
+| Invitation | 13-15 | 26-30 | A legible title, a spoken invitation and the last sound inside the limit |
 
-- Make every return to the same angle change the choice, risk, relationship or result. Trade repeated hits for a near miss, a recovery and a skilled variation. In a longer demo show a second route, progression or an unexpected use of the mechanic.
+In the short example use real play from 4-6 and 7-13. In the longer one try 4-9, 11-15 and 17-26. Let game audio carry a montage or payoff that needs no commentary. Shorten the shot list before speeding up an important decision.
+
+- Make every return to the same angle change the choice, risk, relationship or result. Trade repeated hits for a near miss, a recovery and a skilled variation. Fit a second route into the montage only when it sharpens the main idea.
 - Give the biggest image a familiar scale cue. Hold the tiny tug against the rising wall of water, then let the wave swallow the horizon. Move the camera to follow or reveal something. Match screen direction and the viewer's point of focus across fast cuts. Reestablish geography in a wide shot after a reversal.
 - Build around a recognizable game sound. Let the cable creak lead into the close-up, pull the score and weather down for the decision, then land the hull impact on contact. Check that the cue still reads on a small speaker or mono downmix. Use original or cleared audio. Replace temporary music and restore synchronized game sounds before calling the mix final.
 - Compose 9:16 and 16:9 separately when both are requested. In portrait, protect faces, hands, hazards, landing points and text from platform controls. Apply [framing and capture checks](shorts.md) to the final crop.

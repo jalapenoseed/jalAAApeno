@@ -16,9 +16,9 @@ function encode(name, sources) {
   return path
 }
 try {
-  const expected = {seconds:2, width:90, height:160}
+  const expected = {seconds:2, runtime:2, width:90, height:160}
   assert.deepEqual(inspectMovie(encode('valid', [picture, tone+'2'])), expected)
-  assert.deepEqual(inspectMovie(encode('long mix', [picture, tone+'3'])), expected)
+  assert.deepEqual(inspectMovie(encode('long mix', [picture, tone+'3'])), {...expected,runtime:3})
   assert.throws(() => inspectMovie(encode('short mix', [picture, tone+'0.5'])), /cover picture/)
   assert.throws(() => inspectMovie(encode('quiet', [picture, tone+'2,volume=-55dB'])), /near-silent/)
   assert.throws(() => inspectMovie(encode('silent', [picture, 'anullsrc=d=2'])), /near-silent/)
@@ -28,7 +28,7 @@ try {
   assert.throws(() => inspectMovie(invalid), /Missing local movie/)
   writeFileSync(invalid, 'invalid media')
   assert.throws(() => inspectMovie(invalid), /Cannot read/)
-  console.log('Movie passed: picture duration, long mix and seven rejected exports')
+  console.log('Movie passed: separate picture and full runtime, long mix and seven rejected exports')
 } finally {
   rmSync(dir, {recursive:true,force:true})
 }

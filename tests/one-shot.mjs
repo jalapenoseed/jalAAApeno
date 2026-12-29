@@ -36,13 +36,16 @@ function fill(data) {
     for (const key in cut.review) cut.review[key] = 'Review result for '+key
   }
   if (data.films) {
-    data.films.commercial.playerView = [[1,10],[11,32]]
+    data.films.commercial.playerView = [[0,3],[4,8],[10,13],[15,18],[19,21]]
     const c = data.films.explainer.cues
     Object.values(c).forEach((cue,i) => { cue.at = [0,4,9,15,22,29,36,44,51,56][i] })
-    c.pitch.voice = 'Here is how jalapeño guided the build.'
+    c.pitch.voice = 'Hey, I one-shot this game with HALL AHHHHHH PAIN YO.'
+    c.prompt.excerpt = 'Rotate the tiles to play a tune.'
+    c.prompt.voice = 'I asked for a puzzle you could solve by ear.'
+    c.prompt.screen = 'My prompt: ROTATE THE TILES\nto play a tune.'
     c.pitch.screen = 'jalAAApeno and a working tile board'
     c.plan.voice = 'The jalAAApeno plan pairs a rotation puzzle with a sound cue.'
-    c.invitation.voice = 'Try jalAAApeno on your own idea.'
+    c.invitation.voice = 'Try HALL TRIPLE-A PAIN YO on your own idea today.'
     for (const [i,key] of ['blockout','assets','motion','gameplay','verification'].entries())
       c[key].take = '00'+(i+1)+'-'+key+'.png'
     c.blockout.screen = 'Reconstruction of the first tile grid'
@@ -54,9 +57,9 @@ async function expectErrors(data,...reasons) {
   const errors = (await check(data, dir)).join('\n')
   for (const reason of reasons) assert.match(errors,reason)
 }
-function movie(name, seconds, audio = true, size = '90x160') {
+function movie(name, seconds, audio = true, size = '90x160', audioSeconds = seconds) {
   execFileSync('ffmpeg', ['-v','error','-f','lavfi','-i',`testsrc2=s=${size}:d=${seconds}:r=1`,
-    ...(audio ? ['-f','lavfi','-i',`sine=f=530:r=8000:d=${seconds}`,'-c:a','aac'] : []),
+    ...(audio ? ['-f','lavfi','-i',`sine=f=530:r=8000:d=${audioSeconds}`,'-c:a','aac'] : []),
     '-c:v','libx264','-preset','ultrafast',join(dir,name)])
 }
 
@@ -192,17 +195,37 @@ try {
   }
   for (const [i,stage] of ['blockout','assets','motion','gameplay','verification'].entries())
     capture(stage,i,['reconstruction','live','debug','live','debug'][i])
-  movie(commercial.file,45)
+  assert.deepEqual(Object.keys(commercial.cues), ['hook','montage','payoff','invitation'])
+  assert.equal(commercial.cues.montage.sound, '')
+  assert.equal(commercial.cues.payoff.sound, '')
+  assert.equal(commercial.cues.hook.sound, undefined)
+  movie(commercial.file,30)
   movie(explainer.file,60)
   assert.deepEqual(await check(pair,dir),[])
+  // Shorter spots can intercut many player-view ranges with the rest of the montage.
+  movie('teaser.mp4',14)
+  const short = structuredClone(pair)
+  const ad = short.films.commercial
+  ad.file = 'teaser.mp4'
+  Object.values(ad.cues).forEach((cue,i) => { cue.at = [0,1,8,12][i] })
+  ad.playerView = [[0,2],[4,5],[7,10],[11,12]]
+  Object.assign(ad.cues.montage, {voice:'',sound:'Crowd swells on the third turn.'})
+  Object.assign(ad.cues.payoff, {voice:'',sound:'The last tile snaps into place.'})
+  assert.deepEqual(await check(short,dir),[])
+  // Never round a long audio tail down to the 30-second limit.
+  movie('tail.mp4',30,true,'90x160',30.04)
+  ad.file = 'tail.mp4'
+  ad.playerView = commercial.playerView
+  await expectErrors(short,/commercial runs 30\.0\d+s, expected at most 30s/)
   // A single isolated rule with a closing URL passed the 0.9.0 template.
   const old = structuredClone(pair)
   old.films.explainer.cues = {goal:{at:0,screen:'Heat meter',voice:'Get the bonus.'},
     comparison:{at:30,screen:'Two dunks',voice:'More heat increases reach.'},
     pitch:{at:49,screen:'jalAAApeno',voice:'Try jalAAApeno.'},invitation:explainer.cues.invitation}
-  await expectErrors(old,/opening five/,/explainer.brief/,/explainer.blockout/,/explainer.motion/,/explainer.gameplay/)
+  await expectErrors(old,/opening five/,/explainer.prompt/,/explainer.blockout/,/explainer.motion/,/explainer.gameplay/)
   const bad = structuredClone(pair)
   const cut = bad.films.explainer
+  cut.cues.prompt.screen = 'A logo with no prompt.'
   cut.cues.blockout.screen = 'Original historical footage'
   cut.cues.assets.take = cut.cues.blockout.take
   cut.cues.motion.take = 'missing.png'
@@ -212,7 +235,7 @@ try {
   cut.cues.invitation.voice = 'Play the game.'
   delete cut.review.workflow
   bad.films.commercial.playerView = [[0,5],[4,25]]
-  await expectErrors(bad,/reconstruction label/,/verified assets/,/verified motion/,/40%/,/three seconds/,
+  await expectErrors(bad,/actual prompt excerpt/,/reconstruction label/,/verified assets/,/verified motion/,/40%/,/three seconds/,
     /plan or verification/,/spoken close/,/review.workflow/,/nonoverlapping/)
   capture('gameplay',5,'debug')
   capture('motion',1,'debug')
@@ -231,26 +254,31 @@ try {
   cut.archive = 'lost'
   await expectErrors(bad,/Missing or linked manifest/)
   copyFileSync(join(dir,explainer.file),join(dir,commercial.file))
-  assert.deepEqual(await check(pair,dir),['Both cuts contain the same file'])
-  movie('teaser.mp4',14)
+  await expectErrors(pair,/Both cuts contain the same file/,/commercial runs 60s, expected at most 30s/)
   movie('mute.mp4',60,false)
   commercial.file = 'teaser.mp4'
   explainer.file = 'mute.mp4'
-  await expectErrors(pair,/commercial runs 14s, expected 45[-–]60s/,/explainer: Missing audio/)
+  await expectErrors(pair,/explainer: Missing audio/)
   movie('wide.mp4',91,true,'160x90')
   commercial.file = 'commercial.mp4'
   explainer.file = 'wide.mp4'
-  commercial.cues.rule.voice = 'TODO'
-  commercial.cues.choice.screen = ''
+  commercial.cues.montage.voice = 'TODO'
+  commercial.cues.payoff.voice = ''
+  commercial.cues.payoff.sound = 'TBD'
+  commercial.cues.payoff.screen = ''
+  commercial.cues.hook.voice = ''
+  commercial.cues.hook.sound = 'A loud kick.'
   commercial.cues.hook.at = -1
-  commercial.cues.choice.at = commercial.cues.rule.at
+  commercial.cues.payoff.at = commercial.cues.montage.at
   commercial.cues.invitation.at = 60
   delete explainer.review.listen
   delete explainer.review.mutedPhone
   explainer.cues.pitch.voice = 'Try our tools.'
   explainer.cues.invitation.screen = 'Visit our page.'
-  await expectErrors(pair,/commercial.rule.voice/,/commercial.choice.screen/,/commercial.hook needs an ordered/,
-    /commercial.choice needs an ordered/,/commercial.invitation needs an ordered/,/explainer.review.listen/,
+  await expectErrors(pair,/commercial.montage.voice or commercial.montage.sound/,
+    /commercial.payoff.voice or commercial.payoff.sound/,/commercial.hook.voice/,
+    /commercial.payoff.screen/,/commercial.hook needs an ordered/,
+    /commercial.payoff needs an ordered/,/commercial.invitation needs an ordered/,/explainer.review.listen/,
     /explainer.review.mutedPhone/,/Identify jalAAApeno/,/Show github.com/,/explainer needs a 9:16/,
     /explainer runs 91s, expected 60[-–]90s/)
   console.log('One-shot passed: recipes, hybrid, custom, game-only, FPS evidence, both films and failed deliveries')

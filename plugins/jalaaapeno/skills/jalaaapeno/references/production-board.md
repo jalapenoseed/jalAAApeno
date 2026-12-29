@@ -6,6 +6,8 @@ Every [one-shot](one-shot.md), including game-only work, needs a board before as
 
 **Build.** Fill `board` in the project's `proof.json`, export it at planning time, then build, compare, repair and retest. Keep the board and evidence beside the project, outside the shipped game.
 
+For a winter setting, include the applicable [snow studies](snow.md) in the existing environment and contact prompts. Compare one route before contact, after a second pass and during changing weather. Keep camera, ground scale and exposure consistent.
+
 ## Choose the target
 
 Read the brief, existing work and authorized references. Preserve the user's priorities, resolve conflicting cues and identify open choices. Set the camera, scale unit, palette, lighting, surface treatment and recognition size. For nonvisual work, specify the listening or reading context, timing, contrast and minimum usable output.

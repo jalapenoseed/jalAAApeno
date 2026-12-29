@@ -48,13 +48,14 @@ Before replacing the blockout, plan one action to repeat through the build.
 Production board · stage · owner · question · build or seed · input · camera · technique · result · decision · take
 Archive blockout, asset assembly, motion or logic, normal gameplay and verification.
 Mark each source live, debug or reconstruction. Label reconstructions in the film.
-9:16 game commercial, 45–60 s. Narrate what the player wants and why it matters.
-Opening image · player decision and full payoff · later complication · question to leave open
+9:16 player spot, 20-30 s or shorter. Keep the entire commercial within 30 s.
+Hook · cinematic montage · unbroken player payoff · title and invitation
 For each moment, record the trigger · change on screen · camera · sound · replay setup
 Signature effect and aftermath · expression or behavior before and after the trigger
 First playable check · final build and take · normal-speed player-view ranges covering at least half the film
-9:16 making-of, 60–90 s. Show how jalAAApeno guided an agent from one brief to delivery.
-Open with the name and working parts. Show the brief, plan, blockout, assets and mechanism.
+9:16 making-of, 60-90 s. Tell the story in first person over the actual game.
+Name jalAAApeno over the finished action. Show the real prompt and match each step to gameplay.
+Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Keep jalAAApeno on screen.
 Demonstrate gameplay, a matched test and the result. Link each claim to the take and time.
 Invite builders to use jalAAApeno. Show github.com/jalapenoseed/jalAAApeno for at least three seconds.
 Check both exports muted and with voice, game sounds and music where used.

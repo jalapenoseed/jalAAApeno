@@ -87,7 +87,9 @@ function search(text,options) {
     if (/^\d+$/.test(q)) {
       if (Number(row.id) !== Number(q)) continue
       rank = 0
-    } else if (!q || name === q) rank = 0
+    } else if (!q || name === q || (q === 'skylight' && name === 'sky light')) rank = 0
+    // Include the two lighting entries in the Snow collection ahead of incidental examples.
+    else if (q === 'snow' && (row.topic === 'Snow and ice' || row.id === '250' || row.id === '054')) rank = 1
     else if (name.split(' ').includes(q)) rank = 1
     else if (name.includes(q)) rank = 2
     else if (words.every(w=>haystack.includes(w))) rank = 3

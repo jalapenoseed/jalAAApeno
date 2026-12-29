@@ -83,6 +83,8 @@ Good talk: short lines, one thing left unsaid, nobody explains the plot to someb
 
 `stage.setSky({...})` any time: it also relights everything. `stage.style('ps1')`. `stage.show('wire' | 'clay' | 'normals' | 'depth' | 'light' | 'final')`. `K.G.uSnow.value` 0-1 lays snow on everything that faces up, `K.G.uWet.value` 0-1 is rain on every surface. Keep moving lamps to four.
 
+For tracks and changing depth, use [the snow patch](snow.md#browser-integration) from `assets/snow.js` in place of that section of ground. Use `uSnow` only as a cosmetic dusting on suitable scenery. It has no memory, cover test or collision response.
+
 ## In a console
 
 `__game.game` is `G`. `F2` opens creator tools: passes, hour, clouds, free camera and every number in `TUNE`, with a button that copies them.

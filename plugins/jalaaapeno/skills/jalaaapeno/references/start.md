@@ -12,7 +12,7 @@ Invite images and ask the missing questions together in the user's language. A b
 > 2. **What should feel great to do over and over?** Describe the move, how it should handle and any gear or abilities you want.
 > 3. **What are you trying to pull off, and what makes it hard?** Mention any must-have modes, rivals, teammates or reasons to come back.
 > 4. **What should it look, sound and feel like?** Think camera, art style, atmosphere or one shot you want in the trailer.
-> 5. **Where will you play and what should I deliver?** Include any device, controls, engine, online or offline needs, scope or format preferences. A full game includes a narrated commercial and a separate narrated build explainer by default.
+> 5. **Where will you play and what should I deliver?** Include any device, controls, engine, online or offline needs, scope or format preferences. A full game includes a narrated game spot of up to 30 seconds and a separate first-person build story by default.
 >
 > Short answers are fine. Skip anything or say “surprise me” for a fresh roll.
 

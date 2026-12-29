@@ -13,7 +13,7 @@ These are the defaults for a full one-shot. Follow the user's scope for a single
 
 | Stage to save | What to capture | What the viewer should learn |
 |---|---|---|
-| Brief and plan | Recreate a legible, redacted summary from the actual answers, selected rule, references, seed or module selection | Which decision did jalAAApeno help the agent make? |
+| Brief and plan | Save a short, shareable verbatim excerpt from the actual prompt. Pair it with the resulting rule, board or chosen mechanic | Which decision did jalAAApeno help the agent make? |
 | `blockout` | Run the action on a bare course, rough panels or a temporary board. Keep collision, camera, time or state visible | What did the rough version let us test cheaply? |
 | `assets` | Show the real hero, level or instrument being assembled. Isolate a consequential layer, then restore it from the same view | How did shape, materials, sound or contrast change what players could read? |
 | `motion` | Reveal the device that makes the artifact respond. For a rig, show the underlying bones, mesh attachment, target or key poses, then the solved motion and contact | Which part drives which other part? |
@@ -23,41 +23,41 @@ These are the defaults for a full one-shot. Follow the user's scope for a single
 
 If a stage has disappeared, look for saved builds, source history or earlier captures. A debug view should expose the actual system. A reconstruction must use project evidence and say **Reconstruction** on screen while it is shown. Never invent a development session, broken version, test pass, time lapse or historical tool UI. For an existing build, explain what the reconstruction isolates. If an important stage cannot be substantiated, list the gap and scope the film honestly.
 
-## The player commercial · 45–60 seconds
+## The player commercial
 
-Give the audience a reason to care who wins, what opens or what might be lost. Keep the outcome uncertain until the payoff. Direct a performance through a choice, a mistake, a reaction and a recovery. Let the sound of the decisive action interrupt the announcer. See [trailer direction](trailer.md) for staging and camera checks.
+**Make a TV spot. Aim for 20–30 seconds and stop by 30 seconds, even with the logo and sound tail.** An excellent 14-second cut can end there. Start with the game's most distinctive sight or sound. Use the camera to reveal scale, then cut on movement into real play. Let one clear decision land. Save the prompt, tools and instructions for the other film.
 
-| Beat in `commercial.cues` | Example time | Direction |
-|---|---:|---|
-| `hook` | 0–4 | Start on a striking encounter. A defender swats a shot away. “They said nobody gets past Ice.” |
-| `rule` | 4–10 | Show the challenger, readable goal and actual play. Establish the score needed to win. |
-| `choice` | 10–18 | Show one way through and its price. A risky attack exposes the other end. |
-| `escalation` | 18–29 | Keep the turning point in the player camera. A tie becomes game point for the opposition. |
-| `payoff` | 29–43 | Hold through a steal, response and finish, then give the crowd room. A labeled replay can reveal what happened at contact. |
-| `invitation` | 43–48 | Show the game's title and an available action such as “Play Crew Circuit.” |
+Here is a 24-second streetball example. The same sequence could follow a creature choosing to trust you or one tile completing a chain. Swap the pace, subject and sound to suit the game.
 
-Use the scoreboard, puzzle state or a changing relationship to keep the story coherent. Preserve chronology within a claimed run. Make different runs, camera changes, time jumps and staged tests clear. Spend at least half the runtime in the real player view at normal speed. Save one unbroken decision through result. Do not interrupt that take with a logo, feature inventory or explanation of the tools.
+| Cue | Time | Picture and sound |
+|---|---|---|
+| `hook` | 0–2 | A block smacks the backboard. Freeze on the defender's stunned face for a breath. “Remember that guy?” |
+| `montage` | 2–13 | Cut a turning ball into a spinning crossover. Track low along the baseline. Match a shoe plant to a stop in live play. The ball bounces twice and the crowd starts counting down. |
+| `payoff` | 13–21 | Stay in the player's view through the fake, cut and alley-oop over the same defender. Drop the crowd for half a beat. Let the rim and the roar take over. |
+| `invitation` | 21–24 | Show the title against the settling net. “Your court. Play Crew Circuit.” Use an invitation that is actually available. |
 
-## The jalAAApeno making-of · 60–90 seconds
+Keep at least half the spot in normal-speed player view. In this cut use `playerView: [[4,9],[13,21]]` for 13 seconds of play. Use cinematic angles and speed changes around it. Preserve chronology within a claimed run and label replays. Check [the edit](trailer.md) muted and on a phone speaker.
 
-**Show what a builder can do by handing jalAAApeno to a coding agent.** Say the name in the opening five seconds and show its exact spelling. Pair a moment of finished action with its working parts. Revisit the workflow at a real production decision and a test. End with a concrete way to start another game. The game is the case study.
+## The first-person build story
 
-Here is an 80-second example using a Three.js streetball build. Adapt the times and techniques. Keep the cue keys in order for the default checker. A builder should be able to point to each step on screen with the audio off.
+**Let a creator show another builder how to try it.** Open on the finished game in motion. Say and show **jalAAApeno** in the first five seconds. Say **HALL AHHHHHH PAIN YO** or **HALL TRIPLE-A PAIN YO**. Choose one read and keep it through the film. Spell the name **jalAAApeno** on screen. Audition the recorded line before mixing.
 
-| Beat in `explainer.cues` | Example time | Picture and narration |
-|---|---:|---|
-| `pitch` | 0–5 | Cut from the dunk to the working rig under it. “Watch jalapeño guide a coding agent through the build.” Show **jalAAApeno** immediately. |
-| `brief` | 5–12 | Render the actual constraints as readable type. Three on three, extreme dunks, a crew circuit. Define one-shot as one brief through testing and delivery. |
-| `plan` | 12–19 | Show what the selected rule changed. In this build, a longer combo unlocks a longer takeoff. Show how court, character and simulation work fit this decision. |
-| `blockout` | 19–27 | Replay a pass with six simple players and the real court dimensions. Label a later source reconstruction. Can viewers follow the ball? |
-| `assets` | 27–34 | Keep the camera fixed. Reveal painted markings, fence, crowd and shadows in order. Identify what sets the scale or separates the action. |
-| `motion` | 34–50 | Inspect the real athlete. Show mesh, skeleton and deformation. Then follow the ball target, elbow and wrist through the dunk. Explain inverse kinematics by what it does. |
-| `gameplay` | 50–60 | Play the whole possession at normal speed. Let viewers trace an input through a defender's response, contact, net movement and crowd sound. |
-| `verification` | 60–68 | Show the jalAAApeno matched trial. One player, four meters, same button. Empty heat gives a jumper. Full heat gives a dunk. This comparison is one beat in the film. |
-| `delivery` | 68–73 | Show a verified result and the playable package. Distinguish automated matches from human playtests. |
-| `invitation` | 73–80 | “Give your agent jalapeño and a game idea.” Hold **jalAAApeno** and `github.com/jalapenoseed/jalAAApeno` for at least three seconds. |
+For this 70-second example, save the ball leaving the same player's hands in each version. Return to normal play as each technique changes what we see. Fit the real evidence and keep the full build story between 60 and 90 seconds. Replace every invented example with the actual prompt, work and results. When building on an existing game, say what you started with.
 
-Devote at least 40% of the runtime to the production sequence from `plan` until `gameplay`. Use active demonstrations. A list of technologies, a static progress bar or a finished game running behind process narration cannot establish a production step. Do not count repeated gameplay with renamed captions as different stages. In particular, a comparison of two outcomes plus an end-card plug is insufficient.
+| Cue | Time | Creator voice | What to show |
+|---|---|---|---|
+| `pitch` | 0–5 | “Hey guys, I one-shot this game using jalAAApeno.” | Start mid-flight, hold the name above the court, cut to the same jump with rough shapes. |
+| `prompt` | 5–10 | “Here's my prompt. Give me three-on-three streetball with ridiculous dunks.” | Show those exact prompt words in two short beats as the ball finds the receiver. |
+| `plan` | 10–16 | “jalAAApeno had my agent pick one play to build around. Two passes earn a longer jump.” | Show the real board decision, then the second pass in play. |
+| `blockout` | 16–24 | “First, we tried it with six capsules. I could see the pass, but I kept losing the receiver.” | Play the rough possession, switch to the same court view in the demo and point out the receiver. |
+| `assets` | 24–31 | “So we pulled the crowd back and painted the key dark. Watch that white jersey now.” | Toggle the actual court layers on and let the player run through them. |
+| `motion` | 31–40 | “Here's the catch. The ball sets a target for the hand. See the elbow bend as I change the pass?” | Reveal mesh, bones, elbow and wrist target. Match the moment of contact to the finished dunk. |
+| `gameplay` | 40–50 | “Now watch it at game speed. One pass. Two. There it is.” | Hold the unbroken in-game possession through the landing. Let game audio through. |
+| `verification` | 50–57 | “I tried the same jump without the second pass. Same spot, same button. I came up short.” | Play both measured outcomes from the same spot. |
+| `delivery` | 57–62 | “Here's the build I opened in my browser.” | Show the delivered game opening and responding to input. Mention any real limits. |
+| `invitation` | 62–70 | “See how easy that was? Try jalAAApeno with your own prompt. Grab it on GitHub, right here.” | Keep playing beneath a steady **github.com/jalapenoseed/jalAAApeno** for at least three seconds. |
+
+Keep `plan` through the start of `gameplay` at least 40% of the film. Show the working parts on the same beats as the playable results. Use the actual rig, terrain, state changes, controls or mix. A final playthrough alone cannot show how the game came together. Include honest revisions and credit the people and tools that made them.
 
 ## Choose what matters in this game
 
@@ -75,7 +75,8 @@ Use the names of the actual techniques. Treat the five archive stages as jobs th
 
 ## Record and review
 
-- **Film evidence.** Initialize the [delivery record](one-shot.md#verify-a-build). Each cue needs `at` in seconds, actual spoken words in `voice` and what the viewer sees in `screen`. Enter `commercial.playerView` as sorted, non-overlapping normal-speed ranges, for example `[[6,15],[18,35]]`. Exclude close-ups, slow motion, menus and recreated scenes.
+- **Film evidence.** Initialize the [delivery record](one-shot.md#verify-a-build). Use the cue keys in the tables, with `at` in seconds, `screen` describing the picture and `voice` containing the spoken line. For `commercial.cues.montage` and `commercial.cues.payoff`, a specific game or sound cue in `sound` can take the place of speech. Keep the spoken hook and invitation. List normal-speed player-view ranges in order without overlap. Exclude cutaways, replays, menus and retimed shots.
+- **Prompt evidence.** Copy the short verbatim selection into `explainer.cues.prompt.excerpt` and include it in `explainer.cues.prompt.screen`. Show that text above the gameplay using the [caption limits](shorts.md). For a long prompt, select a shorter intact passage. Leave out private content. If no shareable text survives, explain the gap. Never pass a rewritten example off as the original request.
 - **Source evidence.** The default `explainer.archive` is `evidence` beside the record. Use the exact numbered filenames in `manifest.json` as the five `take` fields. Each must be distinct and match its stage. Use `live` for player gameplay. Include any reconstruction label in `screen`. In `review.workflow` name the decisions tied to jalAAApeno. In `review.provenance` identify captures, debug views, reconstructions and their basis.
 - **Direction.** Perform the commercial as someone inside the moment. For the making-of, address another builder. Let them see each operation as they hear it explained. Keep commentary clear on a small mono speaker. Make the title and address readable within the [portrait safe area](shorts.md). Keep the lower 35% free of added text.
 - **Final review.** In both `review` objects, record the unbroken player take and times in `gameplay`, encoded audio observations in `listen` and a phone-size silent review in `mutedPhone`. A sound-led title also needs a listening pass without picture. State whether review was independent or self-review. Check the export, not just the script.

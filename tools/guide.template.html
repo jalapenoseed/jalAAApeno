@@ -196,14 +196,15 @@ h1 em,.intro .tag,.intro p{color:#112c27;text-shadow:none}}
   </g>
   <path d="M0 0H800V340H0Z" fill="url(#veil)"/>
 </svg>
-</div><div class="wrap intro"><div class="tag">Real-time rendering &amp; game feel</div><h1>Game Graphics<br><em>Field Guide</em></h1><p><span id="total">512 terms</span> <b>·</b> <span id="topics">22 topics</span> <b>·</b> <span id="links">@SOURCES@ reference links</span></p></div></div></header>
+</div><div class="wrap intro"><div class="tag">Real-time rendering &amp; game feel</div><h1>Game Graphics<br><em>Field Guide</em></h1><p><span id="total">522 terms</span> <b>·</b> <span id="topics">23 topics</span> <b>·</b> <span id="links">@SOURCES@ reference links</span></p></div></div></header>
 <div class="tools js" id="tools"><div class="wrap">
 <div class="search"><label class="entry"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" aria-hidden="true"><circle cx="10" cy="10" r="7.7"/><path d="m16 16 6 6"/></svg><input type="search" id="q" aria-label="Search all terms" autocomplete="off" placeholder="Search terms"></label>
 <select id="topic" aria-label="Choose a topic"><option value="">All topics</option>@OPTIONS@</select></div>
 <nav class="tabs" aria-label="Collections">
 <button data-page="next">Next 18</button>
-<button data-page="all">All 512</button>
+<button data-page="all">All 522</button>
 <button data-page="alpine">Alpine</button>
+<button data-page="snow">Snow</button>
 <button data-page="fantasy">Fantasy</button>
 <button data-page="mobile">Mobile</button>
 <button data-page="six">Original six</button>
@@ -253,9 +254,14 @@ const sets = {
    ['06   Color grade','Keep detail when the light changes',143,157,163]],
  alpine:['Alpine','Suggested tests for the helicopter, ski and wingsuit sequence. Replay the same line at the same speed.',
  ['01   Helicopter','Push loose snow away from the rotor',90,97,98,99,114],
-   ['02   Ski edges','Leave a continuous trail through a hard carve',88,92,96,109,405],
-   ['03   Alpine light','Separate the ridges and keep snow highlights',118,120,132,135,157,189],
+   ['02   Ski edges','Leave a continuous trail through a hard carve',88,92,96,109,405,515,518],
+   ['03   Alpine light','Separate the ridges and keep snow highlights',118,120,132,135,157,189,250,517],
    ['04   Wingsuit','Hold a readable flight line at speed',326,16,371,410,483,488]],
+ snow:['Snow','Cross a drift twice, then bring in a storm. Keep the camera, route and exposure fixed between takes.',
+   ['01   Snowpack','Compare the windward slope with the lee',513,514],
+   ['02   Contact','Cut a track, cross it and watch it fill',515,518,521],
+   ['03   Light','Keep shape in shade and sparkle in sunlight',250,54,516,517],
+   ['04   Air','Watch flakes fall, wind lift snow and ice crystals catch the sun',519,520,522]],
  fantasy:['Fantasy','Suggested tests for a top-down town, dungeon and spell fight. Keep the camera height fixed for comparisons.',
  ['01   Town','Break up stone, tile and timber repetition',175,209,230,331,333],
    ['02   Dungeon','Make a torchlit exit easy to find',81,126,264,284,422],
@@ -274,11 +280,12 @@ const sets = {
 // Problem words can surface related techniques even without a literal match.
 const aliases = {
   plastic:[40,41,42,43,189],
-  snow:[88,89,97,98,109,118,120,143,157,189,331],shimmer:[72,179,184,188,189,469,474],flicker:[72,179,189,469,474],sliding:[385,386,389,405],
+  snow:[...sets.snow.slice(2).flatMap(group => group.slice(2)),88,89,97,98,109,118,120,143,157,189,331],
+  skylight:[250],shimmer:[72,179,184,188,189,469,474,517],flicker:[72,179,189,469,474],sliding:[385,386,389,405],
   floating:[64,81,389],blurry:[179,180,184,363,372,474,481],smear:[483,484,486,488,489],
   lag:[492,494,498,499,500,501],fog:[118,123,124,125,126,127,130],rotor:[90,97,98,114],lighting:[249,274,284,294],sparks:[89,96,101,102,103,110],
   halo:[120,139,140,374],vsm:[76,77],ssr:[303],grass:[58,60,188,336,339],
-  skis:[88,96,109,405],dust:[86,88,97,98,109],stutter:[494,498,499],shiny:[32,41,43,45],
+  skis:[88,96,109,405,515,518,521],dust:[86,88,97,98,109],stutter:[494,498,499],shiny:[32,41,43,45],
   jitter:[494,72],ghosts:[483,486,488,489]};
 const related = word => Object.hasOwn(aliases, word) ? aliases[word] : [];
 let mode = 'next';

@@ -115,11 +115,14 @@ export async function check(data, directory = '.') {
     if (!filled(cut.file)) errors.push('Missing '+name+' file')
     else try {
       const file = resolve(directory,cut.file)
-      const {width,height,seconds} = inspectMovie(file)
+      const {width,height,seconds,runtime} = inspectMovie(file)
       duration = seconds
       if (Math.abs(width / height - 9/16) > .005) errors.push(name+' needs a 9:16 frame')
-      if (seconds < min-.05 || seconds > max+.05)
-        errors.push(name+' runs '+seconds+'s, expected '+min+'–'+max+'s')
+      // The commercial's cap includes every frame and any tail on the final mix.
+      if (name === 'commercial') {
+        if (runtime > max) errors.push(name+' runs '+runtime+'s, expected at most '+max+'s')
+      } else if (seconds < min-.05 || seconds > max+.05)
+        errors.push(name+' runs '+seconds+'s, expected '+min+'-'+max+'s')
       const id = await digest(file)
       if (seen.has(id)) errors.push('Both cuts contain the same file')
       seen.add(id)
@@ -130,7 +133,9 @@ export async function check(data, directory = '.') {
       if (!Number.isFinite(cue?.at) || cue.at < 0 || cue.at <= prev || (duration != null && cue.at >= duration))
         errors.push(label+' needs an ordered start in seconds within the picture')
       else prev = cue.at
-      need(cue?.voice,label+'.voice')
+      const soundBeat = name === 'commercial' && (key === 'montage' || key === 'payoff')
+      if (!soundBeat || !filled(cue?.sound))
+        need(cue?.voice, label+'.voice'+(soundBeat ? ' or '+label+'.sound' : ''))
       need(cue?.screen,label+'.screen')
     }
     if (name === 'explainer') errors.push(...await builderErrors(cut,duration,directory,filled))
@@ -157,7 +162,10 @@ async function run([op,...args]) {
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
     console.log('Created '+file+'. Plan the production board first. See references/production-board.md and references/one-shot.md.')
-    if (data.films) console.log('Before replacing each stage, use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification. See references/launch-films.md.')
+    if (data.films) {
+      console.log('Plan a 20-30s cinematic commercial with real gameplay. The entire export must fit in 30s.')
+      console.log('For the 60-90s creator story, save the prompt and intercut gameplay with the build. Use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification before replacing each stage. See references/launch-films.md.')
+    }
     return
   }
   const board = op === 'board'

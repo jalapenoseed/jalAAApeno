@@ -6,6 +6,10 @@ Keep the lower **35%** clear of every added word, including subtitles, feature l
 
 Frame the main action just below the main caption, away from right-side controls. Put copy in the upper band with the text starting near 17% and ending by 34%. Fit titles near 45% of frame height. Keep moving labels between the copy and the lower margin. Only label what is visible. Pick fewer pieces if labels bunch up. Move the camera or retime words if a face, weapon or goal is covered. Never solve that by dropping copy toward the username.
 
+**Player spot.** Aim for 20-30 seconds or shorter. Allow for a title and the mix tail inside the 30-second limit. Keep real play legible between the cinematic shots.
+
+**Creator story.** Open on the finished move with the creator's voice and the spelling jalAAApeno. Show the real prompt in short readable phrases. Return to that move during the build. Close with `github.com/jalapenoseed/jalAAApeno` held steady for three seconds or more in the safe area. A single line of address text works in the `note` field under a short invitation. Recheck the smallest export.
+
 ## Shoot
 
 In `assets/films.js` the Low Water trailer matches a lock to its key, plays through an actual pickup and fight, then returns to the carrier. Only the making-of stages actors for breakdowns. Replace the example with the new game's route. Record normal inputs with original rules, camera and timing. Keep goals, danger and the visible result in frame.
@@ -38,7 +42,7 @@ node <skill>/scripts/film.mjs index.html hype clean.mp4 540x960 30 --clean
 node <skill>/scripts/film.mjs index.html hype trailer.mp4 1080x1920 30 --release --mix=final.wav
 ```
 
-**Encoding checks.** `--release` requires a separate mix long enough for the picture, checked with FFprobe. Keep each caption to six words. Both `hype` and a `making` plan with gameplay need a marked player take with a payoff check. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. The encoder also supports short standalone demos. Run the separate [one-shot delivery check](one-shot.md#verify-a-build) for the two full films and review each by eye and ear. A successful encode alone says nothing about narration or storytelling.
+**Encoding checks.** A `hype` release requires at least half of its frames in normal player view. The encoder checks the 30-second cap before encoding and after muxing. Watch the last frame and listen through the audio tail. If rounding at a fractional frame rate adds time, shorten the edit by one frame and recheck. `--release` requires a separate mix long enough for the picture, checked with FFprobe. Keep each caption to six words. Both `hype` and a `making` plan with gameplay need a marked player take with a payoff check. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. The encoder also supports short standalone demos. Run the separate [one-shot delivery check](one-shot.md#verify-a-build) for the two full films and review each by eye and ear. A successful encode alone says nothing about narration or storytelling.
 
 The review guide marks exclusion areas in red. Green marks the usable region. The capture script checks the text bounds each frame. Split overflowing copy. Use `--only=1,4` with stills for selected zero-based shots. A still shows one moment per shot. Scrub the final encoded output at each caption change, on the fastest motion and on the title. Review once at phone size with controls visible. Guide masks cannot be burned into export through `--guides`.
 

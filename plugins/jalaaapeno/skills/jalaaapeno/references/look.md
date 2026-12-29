@@ -57,7 +57,7 @@ Add one at a time and take the same picture before and after.
 | 11 Shafts of sun | `stage.fog.dust` for scattering through shadowed air |
 | 12 Motion blur | built in, the player stays sharp |
 
-Others: rim light on cloth is `sheen`, light patterns under water and wet shores come with `water`, snow and rain are `uSnow` and `uWet`.
+Others: rim light on cloth is `sheen`, light patterns under water and wet shores come with `water`, rain uses `uWet` and a distant dusting uses `uSnow`. For winter ground, use [Snow and ice](snow.md) to test depth, contact, light and weather together.
 
 ## Budgets
 

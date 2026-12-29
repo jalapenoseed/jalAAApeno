@@ -17,10 +17,10 @@ function run(args, status = 0) {
 const query = (...args) => JSON.parse(run([...args, '--json']))
 const ids = rows => rows.map(r => r.id)
 const topics = query('--topics')
-const {total, results: catalog} = query('--limit', '512')
-assert.equal(total, 512)
+const {total, results: catalog} = query('--limit', '522')
+assert.equal(total, 522)
 assert.equal(catalog.length, total)
-assert.equal(topics.length, 22)
+assert.equal(topics.length, 23)
 assert.deepEqual([...new Set(catalog.map(r => r.topic))], topics)
 assert.equal(new Set(catalog.map(r => r.term.toLowerCase())).size, total)
 for (const [i, r] of catalog.entries()) {
@@ -38,7 +38,16 @@ for (const [id, name] of [['1','GPU instancing'], ['088','Spawn per unit'], ['42
 assert.deepEqual(ids(query('vSm').results), ['076', '077'])
 assert.deepEqual(query('bias', '--topic', 'shadows', '--limit', '2'), {total: 4, results: catalog.slice(64, 66)})
 assert.equal(query('088', '--topic', 'shadows').total, 0)
-assert.equal(query('513').total, 0)
+assert.equal(query('523').total, 0)
+const snow = {
+  'subsurface scattering':'054', skylight:'250', snowdrifts:'513', accumulation:'514',
+  deformation:'515', 'crystal grains':'516', glints:'517', powder:'518', snowfall:'519',
+  spindrift:'520', refill:'521', 'ice halo':'522'
+}
+for (const [term,id] of Object.entries(snow)) assert.equal(query(term).results[0].id, id, term)
+assert.deepEqual(ids(query('snow','--limit','12').results), Object.values(snow))
+assert.deepEqual(ids(query('--topic','Snow','--limit','12').results), Object.values(snow).slice(2))
+assert.equal(query('skylight','--topic','Snow').total, 0)
 assert.match(run(['--help']), /--plan/)
 
 const plan = (goal, ...flags) => query('--plan', goal, ...flags)
@@ -48,7 +57,7 @@ const goals = {
   crowds:'503 016 017', materials:'039 041 043', textures:'209 179 184',
   shadows:'249 065 074', particles:'088 096 097', atmosphere:'118 125 124',
   color:'158 148 140', lighting:'263 284 287', reflections:'032 300 304',
-  terrain:'011 330 331', foliage:'009 339 342', water:'349 347 343',
+  terrain:'011 330 331', foliage:'009 339 342', water:'349 347 343', snow:'250 515 517',
   camera:'369 368', animation:'394 385 390', contact:'395 411',
   sound:'418 420 422', edges:'469 189 474', performance:'492 502'
 }
@@ -74,6 +83,9 @@ for (const [style, device, second] of [['pixel','desktop','427'], ['stylized','d
   assert.deepEqual(ids(p.candidates), ['088', second])
 }
 assert.deepEqual(ids(plan('sound','--style','pixel').candidates), ['418'])
+assert.deepEqual(ids(plan('snow','--style','pixel').candidates), ['250','436'])
+assert.deepEqual(ids(plan('snow','--style','stylized').candidates), ['250','513'])
+assert.deepEqual(ids(plan('snow','--style','realistic','--device','mobile',...measured).candidates), ['250','515'])
 for (const ms of ['20','21']) {
   const p = plan('particles', ...desktop, '--fps','50','--p95',ms)
   assert.equal(p.status, 'no headroom')
@@ -85,4 +97,4 @@ for (const line of ['--bogus', '--limit', '--limit 0', '--limit 1.5', '--topic !
   '--plan edges --p95 8', '--plan edges --fps 0', '--plan edges --fps 60 --p95 NaN']) {
   run(line.split(' '), 1)
 }
-console.log('Graphics catalog, search, 18 goals, style and device choices, frame budgets and invalid inputs passed')
+console.log('Graphics catalog, search, 19 goals, style and device choices, frame budgets and invalid inputs passed')
