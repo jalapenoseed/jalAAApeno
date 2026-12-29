@@ -12,16 +12,16 @@ const dir = mkdtempSync(join(tmpdir(), 'film-test-'))
 const index = join(dir, 'index.html'), mix = join(dir, 'test.wav')
 const ffmpeg = (...args) => execFileSync('ffmpeg', ['-v', 'error', ...args])
 
-function capture(name, change, flags, failure) {
+function capture(name, change, flags, failure, plan = 'hype') {
   const path = join(dir, name + '.mp4')
   writeFileSync(join(dir, 'films.js'), `
     const intro = {time: .25, text: 'Look up'}
     const action = {time: .75, gameplay: true, verify: G => G.hit && G.frames === 8}
     ${change}
-    export default {hype: {bpm: 60, shots: [intro, action]}}
+    export default {${plan}: {bpm: 60, shots: [intro, action]}}
   `)
-  const r = spawnSync(process.execPath, [join(skill, 'scripts/film.mjs'), index, 'hype',
-    path, '180x320', '8', ...flags], {encoding: 'utf8', timeout: 30000})
+  const r = spawnSync(process.execPath, [join(skill, 'scripts/film.mjs'), index, plan,
+    path, '180x320', '8', ...flags], {encoding: 'utf8', timeout: 60000})
   if (r.error) throw r.error
   if (failure) {
     assert.notEqual(r.status, 0, name)
@@ -30,6 +30,7 @@ function capture(name, change, flags, failure) {
   } else {
     assert.equal(r.status, 0, r.stdout + r.stderr)
     assert.equal(r.stdout.includes('THROWN'), false, r.stdout)
+    assert.match(r.stdout, /Declared gameplay: 6 of 8 frames/)
   }
   return path
 }
@@ -65,7 +66,8 @@ try {
     <script type="module">
     import * as K from './kit.js'
     const stage = {style(){}, cut(){}, render(){}, camera:new K.THREE.PerspectiveCamera()}
-    const game = {stage, world:{name:'Test'}, playing:true, frames:0, ears:new K.Ears()}
+    const game = {stage, world:{name:'Test'}, playing:true, frames:0, ears:new K.Ears(),
+      lock(on) {this.locked = on}}
     window.__game = {K, game, stage, film() {
       game.labels = [['Target',new K.THREE.Vector3(0,0,-2)]]
       const hit = game.frames++ === 4
@@ -84,6 +86,22 @@ try {
   const release = ['--release', '--mix=' + mix]
   inspect(capture('clean', '', ['--clean']), true)
   inspect(capture('release', '', release), false)
+  inspect(capture('making', `
+    intro.start = G => { G.shot = {} }
+    intro.verify = G => G.locked
+    action.start = G => { if (G.locked || G.shot) throw Error('Staged camera still active') }
+  `, release, null, 'making'), false)
+  capture('making-copy', "intro.note = 'three four five six seven'", release, /six words/, 'making')
+  capture('making-verify', 'delete action.verify', release, /normal player take/, 'making')
+  capture('making-camera', 'action.frame = G => G.lock(true)', release, /left normal play/, 'making')
+
+  // A standalone technical insert can still be encoded without a gameplay take.
+  const stackMix = join(dir, 'stack.wav')
+  ffmpeg('-i', mix, '-af', 'apad', '-t', '4', stackMix)
+  const stack = execFileSync(process.execPath, [join(skill, 'scripts/film.mjs'),
+    join(skill, 'assets/stack.html'), 'making', join(dir, 'stack.mp4'), '180x320', '2',
+    '--release', '--mix=' + stackMix], {encoding:'utf8', timeout:60000})
+  assert.match(stack, /Declared gameplay: 0 of 8 frames/)
   capture('short', '', ['--release', '--mix=' + short], /audio stream covering/)
   capture('no-play', 'delete action.gameplay', release, /normal player take/)
   capture('no-check', 'delete action.verify', release, /normal player take/)
@@ -94,7 +112,7 @@ try {
   capture('no-mix', '', ['--release'], /Release needs/)
   capture('first', 'intro.gameplay = true; intro.verify = () => false', release, /payoff missing in shot 0/)
   capture('last', 'action.verify = () => false', release, /payoff missing in shot 1/)
-  console.log('Film passed: clean preview, cue sync, release mix, duration and ten rejection cases')
+  console.log('Film passed: clean preview, cue sync, release mix, gameplay in both cuts, standalone stack and 13 rejection cases')
 } finally {
   rmSync(dir, {recursive:true, force:true})
 }

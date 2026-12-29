@@ -35,7 +35,7 @@ try {
     if (!n) assert.deepEqual(result,replay(result.seed))
   }
   assert.equal(JSON.parse(readFileSync(history)).length,16)
-  const example = readFileSync(join(root,'references/start.md'),'utf8').split('```json\n')[1].split('```')[0]
+  const example = readFileSync(join(root,'references/start.md'),'utf8').split(/```json\r?\n/)[1].split('```')[0]
   const options = JSON.parse(example)
   writeFileSync(join(dir,'ideas.json'),example)
   const before = readFileSync(history,'utf8')

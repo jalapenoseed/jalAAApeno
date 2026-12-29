@@ -1,0 +1,157 @@
+// One-shot delivery record. The checker validates reported evidence, not the truth of a playtest.
+import {createHash} from 'node:crypto'
+import {createReadStream, readFileSync, writeFileSync} from 'node:fs'
+import {dirname, resolve} from 'node:path'
+import {pathToFileURL} from 'node:url'
+import {inspectMovie} from './movie.mjs'
+import {modules, recipes} from './modules.mjs'
+import {parseArgs} from 'node:util'
+
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs check proof.json'
+const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
+const cuts = {
+  commercial: {min:45, max:60, beats:['hook','rule','choice','escalation','payoff','invitation']},
+  explainer: {min:60, max:90, beats:['goal','problem','why','how','comparison','result','pitch','invitation']}
+}
+const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
+const record = v => v && typeof v === 'object' && !Array.isArray(v)
+const filled = v => typeof v === 'string' && v.trim() && !/^(?:todo|tbd|pending|n\/a|none|yes|ok|pass(?:ed)?|fail(?:ed)?|blocked|incomplete|unknown|untested|unverified|[-.]+|\[.*\]|<.*>)$/i.test(v.trim())
+const normalize = v => v.trim().toLowerCase().replace(/\s+/g,' ')
+
+function select(ids,add) {
+  if (!Array.isArray(ids) || !Array.isArray(add)) throw Error('recipes and add must be arrays')
+  const selected = ids.flatMap(id => {
+    if (typeof id !== 'string' || !Object.hasOwn(recipes,id)) throw Error('Unknown recipe: '+id)
+    return recipes[id].split(' ')
+  }).concat(add)
+  for (const id of selected)
+    if (typeof id !== 'string' || !Object.hasOwn(modules,id)) throw Error('Unknown module: '+id)
+  return [...new Set(selected)]
+}
+
+export function template(ids = [], add = [], gameOnly = false) {
+  const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
+    build:'', unresolved:[], requirements:{'':{test:'',observed:''}}, play:entries(games)}
+  data.modules = entries(select(ids,add), id => {
+    const {systems,test,minimums,internet} = modules[id]
+    const row = {systems,test,observed:''}
+    if (minimums) row.inventory = entries(Object.keys(minimums), () => [])
+    if (internet) row.connection = ''
+    return row
+  })
+  if (!gameOnly) data.films = entries(Object.keys(cuts), name => ({
+    file:name+'.mp4',
+    cues:entries(cuts[name].beats, () => ({at:null, voice:'', screen:''})),
+    review:{gameplay:'',listen:'',mutedPhone:''}
+  }))
+  return data
+}
+
+async function digest(file) {
+  const hash = createHash('sha256')
+  for await (const bytes of createReadStream(file)) hash.update(bytes)
+  return hash.digest('hex')
+}
+
+export async function check(data, directory = '.') {
+  const errors = []
+  function need(v, key) {
+    if (!filled(v)) errors.push(key+' needs a concrete entry')
+  }
+  function inventory(key,list,min) {
+    if (!Number.isSafeInteger(min) || min < 1) errors.push(key+' needs a positive integer minimum')
+    else if (!Array.isArray(list) || list.some(s => !filled(s)) || new Set(list.map(normalize)).size < min)
+      errors.push(key+' needs at least '+min+' distinct '+(min === 1 ? 'name' : 'names'))
+  }
+  if (!record(data)) return ['Expected a JSON object']
+  if (!['game-only','both'].includes(data.delivery)) errors.push('Choose game-only or both')
+  need(data.build, 'build')
+  if (!Array.isArray(data.unresolved) || data.unresolved.length)
+    errors.push('List outstanding requirements in unresolved. Only an empty array passes.')
+  if (!record(data.requirements) || !Object.keys(data.requirements).length)
+    errors.push('List genre requirements with test results')
+  else for (const [name, proof] of Object.entries(data.requirements)) {
+    need(name, 'requirement name')
+    need(proof?.test, 'requirements.'+name+'.test')
+    need(proof?.observed, 'requirements.'+name+'.observed')
+    if (record(proof) && ('minimum' in proof || 'items' in proof))
+      inventory('requirements.'+name,proof.items,proof.minimum)
+  }
+  for (const key of games) need(data.play?.[key], 'play.'+key)
+  const selected = select(data.recipes,data.add)
+  if (!record(data.modules)) errors.push('Expected a modules object')
+  else for (const id of Object.keys(data.modules))
+    if (!selected.includes(id)) errors.push('Undeclared module '+id+'. Include it in add or use requirements for custom work.')
+  for (const id of selected) {
+    const row = data.modules?.[id]
+    const {minimums,internet} = modules[id]
+    for (const key of ['systems','test','observed']) need(row?.[key],id+'.'+key)
+    for (const [key,min] of Object.entries(minimums ?? {})) inventory(id+'.'+key,row?.inventory?.[key],min)
+    if (internet && row?.connection !== 'internet')
+      errors.push('Internet play unverified. Record loopback or LAN honestly until separate networks complete a session.')
+  }
+  if (data.delivery !== 'both') return errors
+  const seen = new Set()
+  for (const [name,{min,max,beats}] of Object.entries(cuts)) {
+    const cut = data.films?.[name]
+    if (!record(cut)) { errors.push('Missing '+name); continue }
+    let duration
+    if (!filled(cut.file)) errors.push('Missing '+name+' file')
+    else try {
+      const file = resolve(directory,cut.file)
+      const {width,height,seconds} = inspectMovie(file)
+      duration = seconds
+      if (Math.abs(width / height - 9/16) > .005) errors.push(name+' needs a 9:16 frame')
+      if (seconds < min-.05 || seconds > max+.05)
+        errors.push(name+' runs '+seconds+'s, expected '+min+'–'+max+'s')
+      const id = await digest(file)
+      if (seen.has(id)) errors.push('Both cuts contain the same file')
+      seen.add(id)
+    } catch (e) { errors.push(name+': '+e.message) }
+    let prev = -1
+    for (const key of beats) {
+      const cue = cut.cues?.[key], label = name+'.'+key
+      if (!Number.isFinite(cue?.at) || cue.at < 0 || cue.at <= prev || (duration != null && cue.at >= duration))
+        errors.push(label+' needs an ordered start in seconds within the picture')
+      else prev = cue.at
+      need(cue?.voice,label+'.voice')
+      need(cue?.screen,label+'.screen')
+    }
+    if (name === 'explainer') {
+      const pitch = cut.cues?.pitch, cta = cut.cues?.invitation
+      if (!/jalaaapeno/i.test([pitch?.voice,pitch?.screen].join(' ')))
+        errors.push('Identify jalAAApeno in the pitch')
+      if (!/github\.com\/jalapenoseed\/jalaaapeno\b/i.test(cta?.screen))
+        errors.push('Show github.com/jalapenoseed/jalAAApeno in the explainer invitation')
+    }
+    for (const key of ['gameplay','listen','mutedPhone']) need(cut.review?.[key], name+'.review.'+key)
+  }
+  return errors
+}
+
+async function run([op,...args]) {
+  if (op === '--help') return console.log(usage)
+  if (op === 'list' && !args.length) {
+    for (const [id,group] of Object.entries(recipes)) console.log(id,'=>',group)
+    console.log('\nMix modules or start with a blank custom game.')
+    for (const [id,spec] of Object.entries(modules)) console.log(id,'-',spec.systems)
+    return
+  }
+  const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
+    recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'}
+  }})
+  if (positionals.length !== 1) throw Error(usage)
+  const [file] = positionals
+  if (op === 'init') {
+    const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
+    writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
+    return console.log('Created '+file+'. Fill from real play and final exports. See references/one-shot.md.')
+  }
+  if (op !== 'check' || Object.keys(v).length) throw Error(usage)
+  const data = JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
+  const problems = await check(data,dirname(resolve(file)))
+  if (problems.length) throw Error('Incomplete one-shot\n- '+problems.join('\n- '))
+  console.log('Record checks passed for '+data.delivery+'. Verify play'+(data.delivery === 'both' ? ', speech and edit' : '')+' by hand.')
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  run(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1 })

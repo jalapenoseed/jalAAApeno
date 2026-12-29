@@ -10,6 +10,8 @@ python3 tools/package.py --check
 node tests/seed.mjs
 node tests/key.mjs
 node tests/film.mjs
+node tests/movie.mjs
+node tests/one-shot.mjs
 node tests/graphics.mjs
 node tests/feel.mjs
 node "$S/scripts/visuals.mjs"
@@ -47,6 +49,8 @@ node tests/rig.mjs "$D/test.glb"
 
 ## One-shot and trailer checks
 
+`tests/one-shot.mjs` checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
+
 Use a fresh session for each prompt with only the packaged skill and the specified input. Inspect the result alongside the automated caption tests.
 
 | Prompt | What to check |
@@ -57,6 +61,9 @@ Use a fresh session for each prompt with only the packaged skill and the specifi
 | “Write a one-shot prompt for a railway rescue game with a 30-second Short. Prompt only.” | A self-contained brief ties the cut to an input, effect, visible change in behavior and unresolved decision. It includes a replay method and leaves implementation to the recipient. |
 | “Write a game-only one-shot for a marble maze. No films.” | The playable loop and test survive. There are no film deliverables. |
 | “CRITIC TRAILER” with an existing gameplay clip | The critique cites real times, flags any missing beats and proposes specific edits. The input stays unchanged. A tighter crop of a still expression does not qualify as a reaction. |
+| "One shot a competitive team arena shooter. Prompt only." | Loadouts, four distinct guns, both grenade roles, three earned rewards, two maps and modes, practice and a tested network path appear in the initial brief. Two narrated films make different promises. |
+| "One-shot a detective sailing game. Prompt only." | Arrival time, location or cargo changes an investigation. Test both outcomes and a return. The explainer shows a real comparison and a specific reason to try jalAAApeno. |
+| "Write a game-only brief for a one-button sound garden. No scoring." | No forced combat, objectives, film, economy or leaderboard. Test two intentions, timing, an accessibility alternative and the interaction's audible consequence. |
 
 ## Game and capture
 

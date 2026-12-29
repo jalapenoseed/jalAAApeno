@@ -1,0 +1,138 @@
+// Synthetic records and test tones exercise the checker. A human still judges play and speech.
+import assert from 'node:assert/strict'
+import {execFileSync, spawnSync} from 'node:child_process'
+import {copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join, resolve} from 'node:path'
+import {check, template} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs'
+import {modules, recipes} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/modules.mjs'
+
+const cli = resolve('plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs')
+const dir = mkdtempSync(join(tmpdir(), 'one shot-'))
+function run(...args) {
+  const result = spawnSync(process.execPath, [cli,...args], {cwd:dir, encoding:'utf8'})
+  if (result.error) throw result.error
+  return result
+}
+function fill(data) {
+  data.build = 'Local fixture version 3'
+  data.requirements = {tide:{test:'Wait on the pier for a full tide.',observed:'The route closed and reopened.'}}
+  for (const key in data.play) data.play[key] = 'Fixture result for '+key
+  for (const [key,row] of Object.entries(data.modules)) row.observed = 'Recorded change in '+key
+  for (const cut of Object.values(data.films ?? {})) {
+    let at = 0
+    for (const [key,cue] of Object.entries(cut.cues)) {
+      Object.assign(cue,{at, voice:'Spoken line for '+key, screen:'Gameplay showing '+key})
+      at += 7
+    }
+    for (const key in cut.review) cut.review[key] = 'Review result for '+key
+  }
+  if (data.films) {
+    data.films.explainer.cues.pitch.voice = 'Build your next game with jalAAApeno.'
+    data.films.explainer.cues.invitation.screen = 'github.com/jalapenoseed/jalAAApeno'
+  }
+  return data
+}
+async function expectErrors(data,...reasons) {
+  const errors = (await check(data, dir)).join('\n')
+  for (const reason of reasons) assert.match(errors,reason)
+}
+function movie(name, seconds, audio = true, size = '90x160') {
+  execFileSync('ffmpeg', ['-v','error','-f','lavfi','-i',`testsrc2=s=${size}:d=${seconds}:r=1`,
+    ...(audio ? ['-f','lavfi','-i',`sine=f=530:r=8000:d=${seconds}`,'-c:a','aac'] : []),
+    '-c:v','libx264','-preset','ultrafast',join(dir,name)])
+}
+
+try {
+  for (const [id,list] of Object.entries(recipes)) {
+    const rows = template([id]).modules
+    assert.deepEqual(Object.keys(rows),list.split(' '),id)
+    for (const [key,row] of Object.entries(rows)) {
+      assert.ok(Object.hasOwn(modules,key) && row.systems && row.test, key)
+      assert.equal(row.observed,'')
+    }
+  }
+  assert.throws(() => template(['typo']), /Unknown recipe/)
+  assert.throws(() => template([],['constructor']), /Unknown module/)
+  const custom = template([],[],true)
+  assert.deepEqual(custom.modules,{})
+  await expectErrors(custom,/requirement name/,/play.firstAction/)
+  assert.deepEqual(await check(fill(custom)),[])
+  const tide = custom.requirements.tide
+  tide.minimum = 2
+  tide.items = ['Flood',' flood ']
+  custom.unresolved.push('Missing ebb tide')
+  await expectErrors(custom,/requirements.tide needs at least 2/,/unresolved/)
+  tide.items[1] = 'Ebb'
+  custom.unresolved = []
+  assert.deepEqual(await check(custom),[])
+  tide.minimum = -1
+  await expectErrors(custom,/positive integer/)
+
+  const proof = 'game record.json'
+  const init = run('init',proof,'--recipe=mystery,adventure','--modules=vehicles,exploration','--game-only')
+  assert.equal(init.status,0,init.stderr)
+  const hybrid = JSON.parse(readFileSync(join(dir,proof),'utf8'))
+  assert.equal(hybrid.delivery,'game-only')
+  assert.equal(hybrid.films,undefined)
+  assert.deepEqual(Object.keys(hybrid.modules).sort(),['deduction','exploration','persistence','puzzles','story','vehicles'])
+  fill(hybrid)
+  writeFileSync(join(dir,proof),JSON.stringify(hybrid))
+  assert.equal(run('init',proof).status,1)
+  assert.deepEqual(JSON.parse(readFileSync(join(dir,proof),'utf8')),hybrid)
+  assert.match(run('check',proof).stdout,/passed for game-only/)
+  delete hybrid.modules.vehicles
+  hybrid.modules.story.observed = 'TBD'
+  hybrid.requirements.tide.observed = ''
+  await expectErrors(hybrid,/vehicles.systems/,/story.observed/,/requirements.tide.observed/)
+
+  const fps = fill(template(['arena-fps'],[],true))
+  const {arsenal,grenades,streaks,arenas,online} = fps.modules
+  arsenal.inventory.guns = ['Rifle','Shotgun','Burst SMG','Scout']
+  grenades.inventory = {lethal:['Frag'],tactical:['Smoke']}
+  streaks.inventory.killstreaks = ['Scan','Jammer','Strike']
+  arenas.inventory = {maps:['Pier','Motel'],modes:['Tag','Zone']}
+  online.connection = 'internet'
+  assert.deepEqual(await check(fps),[])
+  arsenal.inventory.guns[3] = ' BURST   smg '
+  grenades.inventory = {lethal:[],tactical:['pending']}
+  streaks.inventory.killstreaks.pop()
+  arenas.inventory.maps.pop()
+  arenas.inventory.modes.pop()
+  online.connection = 'loopback'
+  await expectErrors(fps,/arsenal.guns needs at least 4/,/grenades.lethal/,/grenades.tactical/,
+    /streaks.killstreaks needs at least 3/,/arenas.maps needs at least 2/,/arenas.modes needs at least 2/,
+    /Internet play unverified/)
+
+  const pair = fill(template())
+  const {commercial,explainer} = pair.films
+  movie(commercial.file,45)
+  movie(explainer.file,60)
+  assert.deepEqual(await check(pair,dir),[])
+  copyFileSync(join(dir,explainer.file),join(dir,commercial.file))
+  assert.deepEqual(await check(pair,dir),['Both cuts contain the same file'])
+  movie('teaser.mp4',14)
+  movie('mute.mp4',60,false)
+  commercial.file = 'teaser.mp4'
+  explainer.file = 'mute.mp4'
+  await expectErrors(pair,/commercial runs 14s, expected 45[-–]60s/,/explainer: Missing audio/)
+  movie('wide.mp4',91,true,'160x90')
+  commercial.file = 'commercial.mp4'
+  explainer.file = 'wide.mp4'
+  commercial.cues.rule.voice = 'TODO'
+  commercial.cues.choice.screen = ''
+  commercial.cues.hook.at = -1
+  commercial.cues.choice.at = commercial.cues.rule.at
+  commercial.cues.invitation.at = 60
+  delete explainer.review.listen
+  delete explainer.review.mutedPhone
+  explainer.cues.pitch.voice = 'Try our tools.'
+  explainer.cues.invitation.screen = 'Visit our page.'
+  await expectErrors(pair,/commercial.rule.voice/,/commercial.choice.screen/,/commercial.hook needs an ordered/,
+    /commercial.choice needs an ordered/,/commercial.invitation needs an ordered/,/explainer.review.listen/,
+    /explainer.review.mutedPhone/,/Identify jalAAApeno/,/Show github.com/,/explainer needs a 9:16/,
+    /explainer runs 91s, expected 60[-–]90s/)
+  console.log('One-shot passed: recipes, hybrid, custom, game-only, FPS evidence, both films and failed deliveries')
+} finally {
+  rmSync(dir,{recursive:true,force:true})
+}

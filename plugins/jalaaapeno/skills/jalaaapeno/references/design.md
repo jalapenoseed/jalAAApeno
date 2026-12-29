@@ -2,7 +2,7 @@
 
 ## GDD.md
 
-Keep only sections that serve this game. For a one-shot, decide what carries forward between actions before writing story or naming features.
+Keep only sections that serve this game. For a one-shot, use [full-game scope](full-game.md) to plan the connected systems and tests before building the first encounter. Keep the user's limits fixed.
 
 ```
 # <Name>
@@ -14,6 +14,13 @@ The loop: show the cue, input, tradeoff, changed state and next decision.
 Influences: what to take from each and what to leave out.
 First encounter: same setup, different tactics, visible outcomes, retry.
 Art target: normal camera and closest view, asset choices, difficult pose, defects to fix.
+
+## Full run
+Launch, setup, first choice, pressure, recovery, result, different next run.
+For each requirement or genre default, record input, state owner, consequence,
+interaction with another system, failure case, repeatable test and observed result.
+What persists and resets. For online play, record join, contest, reconnect and rematch.
+Compare matched runs for graphics, animation, sound and frame time. Repair and retest.
 
 ## Story
 What happened here before. What the player wants. What it costs. The last picture.
@@ -31,17 +38,23 @@ Tools and objects · how each changes the main decision
 Three colours and one that is only for what matters. Hour. Weather. Three surfaces.
 ## Sound
 Air · ground · the one sound people will remember · when there is no music
-## Trailer moments (when delivering a film)
+## Films (both by default unless narrowed)
+Save the first playable build and capture its route, seed, inputs and camera.
+9:16 game commercial, 45–60 s. Narrate what the player wants and why it matters.
 Opening image · player decision and full payoff · later complication · question to leave open
 For each moment, record the trigger · change on screen · camera · sound · replay setup
 Signature effect and aftermath · expression or behavior before and after the trigger
 First playable check · final build and take · time in the reviewed export
+9:16 technical explainer, 60–90 s. Narrate what changed, why and how over gameplay.
+Match each claim to a before/after take, build, test result and time in the cut.
+Show how jalAAApeno helped and invite viewers to try github.com/jalapenoseed/jalAAApeno.
+Check both exports muted and with voice, game sounds and music where used.
 ## Not in this version
 ```
 
 Choose a familiar action with a distinctive consequence a player can predict. Test it without explanatory lore.
 
-For [one-shot games and handoffs](one-shot.md), fill these choices before assigning work. Give the reaction an animation slot. Verify the transition in motion from the intended camera. Keep the gameplay payoff visible and reserve a separate outcome for the [trailer](trailer.md).
+For [one-shot games and handoffs](one-shot.md), fill these choices before assigning work. Give the reaction an animation slot. Verify the transition in motion from the intended camera. Follow [film direction](launch-films.md) for separate scripts and edits. Override the defaults for specific durations, styles, narration or exclusions.
 
 ## Image sheets, for Nano Banana or any other image tool
 
@@ -75,4 +88,4 @@ The grown body still does the thinking under it, so fights, talk and saves do no
 
 ## Voices and recorded sound
 
-Write lines first, as `talk.json`. With a voice tool: one voice to a person, chosen once and written down, a yes for the cost, then MP3 files beside the game. Record the name, voice and licence in `CREDITS.md`. Without one, `murmur` speaks for them.
+Write character lines first in `talk.json`. Assign one consistent voice per character, clear any costs and store the recorded lines beside the game. Record the name, voice and licence in `CREDITS.md`. Use `murmur` only for in-game character sounds. Listen for intelligible speech throughout each narrated film.

@@ -77,14 +77,15 @@ try {
     const G = custom ?? window.__game.game
     const f = custom ? custom.plans[n] : (await import('./films.js')).default[n]
     if (!f?.shots?.length || !Number.isFinite(f.bpm) || f.bpm<=0) throw new Error('Missing film plan '+n)
-    if (release && n === 'hype' && !f.shots.some(s => s.gameplay === true && typeof s.verify === 'function'))
+    const takes = f.shots.filter(s => s.gameplay === true)
+    if (release && (n === 'hype' || takes.length) && !takes.some(s => typeof s.verify === 'function'))
       throw new Error('Show a normal player take with gameplay: true and verify(G) for the payoff')
     for (const s of f.shots) {
       if (s.gameplay && (s.title || (s.slow ?? 1) !== 1))
         throw new Error('Keep titles and speed changes out of gameplay takes')
       if (s.slow != null && (!Number.isFinite(s.slow) || s.slow <= 0))
         throw new Error('Shot speed must be positive')
-      if (release && n === 'hype') for (const line of [s,...(s.captions ?? [])]) {
+      if (release) for (const line of [s,...(s.captions ?? [])]) {
         if ([line.text,line.note].filter(Boolean).join(' ').trim().split(/\s+/).length > 6)
           throw new Error('Shorten trailer copy to six words per caption')
       }
@@ -93,8 +94,6 @@ try {
         throw new Error('Check shot duration and captions')
     }
     await document.fonts.ready
-    // Keep the active quest, input path and player camera for actual play.
-    if (!custom && n === 'making') G.lock(true)
     const cues = []
     let clock = 0
     if (capture && !custom && G.ears?.play) {
@@ -125,6 +124,15 @@ try {
         const s = f.shots[i]
         if (this.i !== i) {
           if (this.i >= 0) this.finish()
+          // Lock only staged breakdowns. Return control before the next take's start check.
+          if (!custom && n === 'making') {
+            const staged = this.i >= 0 && !f.shots[this.i].gameplay
+            if (!staged && !s.gameplay) G.lock(true)
+            if (staged && s.gameplay) {
+              G.shot = null
+              G.lock(false)
+            }
+          }
           this.i = i
           G.labels = []
           if (!custom) G.stage.style(G.stage.styleName ?? 'ps5')
@@ -172,7 +180,7 @@ try {
     console.log(`Shot ${i} ${(a/fps).toFixed(2)}–${(z/fps).toFixed(2)}s ${s.gameplay?'player':s.title?'title':'other'}${s.verified?' + state check':''}`)
   }
   const all = Math.round(T * fps), seconds = all / fps
-  if (name === 'hype') console.log('Declared gameplay:', gameplayFrames, 'of', all, 'frames')
+  console.log('Declared gameplay:', gameplayFrames, 'of', all, 'frames')
   if (mix) {
     const probe = spawnSync('ffprobe', ['-v','error','-select_streams','a:0','-show_entries','stream=duration','-of','csv=p=0',resolve(mix)], {encoding:'utf8'})
     if (probe.status !== 0 || !(Number(probe.stdout) >= seconds-0.001 && Number(probe.stdout)>0))

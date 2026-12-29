@@ -1,6 +1,8 @@
 # Direct a gameplay trailer
 
-Give the viewer a move they want to try and an image they will remember. Resolve a small problem on screen. Leave the outcome of a harder one open.
+Give the viewer something they want to try and a moment they will remember. Let one interaction unfold, then suggest another possibility. A quiet discovery, an unexpected reply or a finished creation can carry the whole cut.
+
+For a complete game, plan the [two narrated launch films](launch-films.md) from the start. Use this guide for the player commercial and the gameplay sequences in the technical explainer. Follow a specific request for a single film, different length or silent delivery.
 
 ## Choose the scene before shooting
 
@@ -10,7 +12,7 @@ For a new game, use the [one-shot brief](one-shot.md) while designing the first 
 
 ## Cut the action first
 
-1. **Start with the best continuous take.** Include the instant before the choice and the recovery. Watch at phone size without music, narration or added text. Can you point to the player, target, obstacle and result? If play seems automatic, show a costly miss and a successful change of tactic from the same setup.
+1. **Start with the best continuous take.** Include the moment before the input and enough time to experience the response. Watch at phone size without added text or narration. What did the player do and what changed? If agency is unclear, show two approaches from the same setup.
 2. **Work outward from that take.** Follow the same person, object or destination from the hook into play. At each cut ask what the viewer learned and why the next shot follows. Remove unrelated features even if the footage looks good.
 3. **Earn the surprise.** Let the audience predict the outcome before bending the rule. If a new character, meter or ability needs explaining at the climax, introduce it in use earlier or cut it.
 
@@ -18,25 +20,25 @@ For a new game, use the [one-shot brief](one-shot.md) while designing the first 
 
 | Moment | What to put on screen | When to cut |
 |---|---|---|
-| Hook | Open in motion on a striking detail, dangerous choice or unexpected interaction. Establish who wants what and what it might cost. | Once the viewer can anticipate something. Skip the opening logo. |
-| Gameplay | Stay in the real player camera at normal speed. Keep useful HUD, the obstacle, the choice, the action and its consequence readable together. | After contact, recovery and reward. Let the viewer see what better timing buys. |
+| Hook | Open on a striking detail, an intriguing question or an unexpected interaction. Establish the player's interest. | Once the viewer can anticipate something. Skip the opening logo. |
+| Gameplay | Keep the actual player view at normal speed. Preserve relevant text, controls, board state, timing cues and the response. | After the change registers. Give readers time to finish the line and listeners time to hear the phrase. |
 | Spectacle | Give one signature effect a clear cause, peak and aftermath. Frame the approaching wave wide, hold as it lifts the towboat, then let spray drain off the deck. | Once the change in the world reads. Lose any flash, shake or particles that hide contact. |
 | Performance | Show a baseline, a stimulus and a changed expression or decision. Follow the captain's glance to the taut cable. Hold as a grin fades, fingers tighten and the throttle eases. | After the change registers at viewing size. A closer crop of an idle face adds no performance. |
 | Mystery | Reuse a rule or sound the viewer now knows. A second distress flare rises while the first line is still taut. Let the captain look back. | Before the decision or consequence. Keep the real stakes visible. Save the solution, ending and final reveal. |
 
 Combine moments in a single take where possible. If a character has an expressive rig, plan a close-up. Show the eyes finding the danger, a breath catching or a smile fading before the body moves. Check the gaze against the next shot. If the face loses detail, the eyes drift or a hand passes through a prop, repair the model, light or pose before filming. A clear grip, flinch or change of course can carry the scene.
 
-For creatures use posture, ears, wing rhythm or a partner's response. For games without actors, let the player's hesitation, a machine under strain or a changing environment carry the reaction. Keep it true to the genre. Curiosity can come from a clever puzzle, a joke or an invitation to explore.
+For creatures use posture, ears, wing rhythm or a partner's response. For games without actors, follow the cursor hovering over a choice, a machine settling into rhythm or a landscape changing in a single stroke. Match the game's pace. In a long simulation, show a complete local interaction first and mark any later time jump. See [examples by experience](launch-films.md#choose-what-matters-in-this-game).
 
 ## Shape the cut
 
-Use these timings as starting points. Give the action room to finish. For a gameplay demo, aim to spend at least half the running time in the player view when the material supports it.
+Default to a 45–60 second narrated commercial. Use the shorter column for a requested cutdown. Give the action room to finish. Spend at least half the commercial in the player view and show a second meaningful choice. With limited source footage, identify missing takes.
 
-| Beat | 30 s short | 60 s demo |
+| Beat | 30 s cutdown | 60 s commercial |
 |---|---|---|
 | Cold open and premise | 0–2 | 0–5 |
 | Play one decision through its payoff | 2–9 | 5–15 |
-| Raise the stakes and show the signature effect | 9–16 | 15–30 |
+| Deepen the experience and show the signature effect | 9–16 | 15–30 |
 | Drop the sound back and hold a reaction | 16–20 | 30–36 |
 | Escalate into a memorable image and an open question | 20–27 | 36–56 |
 | Legible title and verified next step if available | 27–30 | 56–60 |
@@ -48,13 +50,13 @@ Use these timings as starting points. Give the action room to finish. For a game
 
 ## Make every word earn its place
 
-Try the cut with the title alone. Add a line only if it clarifies a goal, risk, rule or relationship at the instant it matters. Name what the viewer sees. Keep dialogue intelligible, subtitles accurate and each portrait caption to six words or fewer. Read it aloud at playback speed. If the copy could sell ten unrelated games, delete it.
+Review the pictures muted with promotional text hidden. Preserve native text in reading games. For sound-led play, also check a pass with game audio alone. Then record and mix the narration. Give each line a job. Explain why the choice matters, change the viewer's expectation or invite them to play. Keep dialogue intelligible, subtitles accurate and each added portrait caption to six words or fewer. If the copy could sell ten unrelated games, replace it with a detail from this game.
 
 **Example edit.** “The sea remembers” over a storm, a face and a flare leaves the mission unclear. Open on a flare above a skiff drifting toward rocks. Show the tug hook the skiff, ease off as the line strains, then pull it clear in one player-view take. Let a second flare light the wheelhouse while the first line is still taut. If a radio call helps, use “Another boat on the rocks.” Only promise a second rescue if the game supports it.
 
 ## Review the actual export
 
-**Cold viewing.** When available, give a fresh reviewer only the encoded cut. After one muted play at viewing size, ask “Who or what does the player control? What's the goal? Which move changed the outcome? Which image stayed with you? What are you wondering now?” Record their answers before sharing the premise. A mood or genre alone fails. If nothing sticks, stage a stronger reveal. Without a fresh reviewer, run a self-check and mark independent review pending.
+**Cold viewing.** Give a fresh reviewer only the encoded cut. After a muted pass at viewing size and a listen for sound-led games, ask “What can you do? What changed? Which moment stayed with you? What would you try next?” Record their answers before sharing the premise. A genre label alone leaves the experience unclear. If nothing sticks, stage a stronger reveal. Without a fresh reviewer, run a self-check and mark independent review pending.
 
 Watch once muted at normal speed, then with sound. Scrub contacts, transitions and the title through the last frame. Check clipping, sliding, camera pops, obscured targets, repeated footage, audio sync and whether dialogue masks the action. A contact sheet alone cannot show timing or acting.
 

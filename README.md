@@ -1,6 +1,6 @@
 # jalAAApeno
 
-Build a game around one move worth mastering. Give this repo to your coding agent or [install the Claude skill](#install). Start with **“Use jalAAApeno to make me a game.”**
+Build a complete game in any genre, then show players why it is worth playing and builders how it works. Give this repo to your coding agent or [install the Claude skill](#install). Start with **“Use jalAAApeno to make me a game.”**
 
 ## Start with five questions
 
@@ -16,7 +16,29 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.6.0
+## Version 0.7.0
+
+A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
+
+- **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
+- **Mix genres or invent one.** Start with [31 recipes and 45 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
+- **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
+- **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a 45-60 second game commercial and a 60-90 second technical explainer. Both default to narrated 9:16 video over gameplay. The explainer demonstrates a design or engineering choice, how jalAAApeno contributed and where to get it.
+
+### Plan and check a one-shot
+
+Run from your game directory with Node 22.12+ and set `S` to the installed skill folder. The example combines mystery and sailing. Compare the time of arrival after a direct crossing and a sheltered detour. Can the player still solve the case if the witness has left?
+
+```sh
+node "$S/scripts/one-shot.mjs" list
+node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
+# Build, play, fill the record and review the two final movies.
+node "$S/scripts/one-shot.mjs" check proof.json
+```
+
+For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
+
+### Foundations from 0.6.0
 
 - **One coherent game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) tests a passive attempt, a mistake and a skilled variation on the same encounter. Every mode changes the next decision. Prompts carry these tests to the next builder.
 - **Models that hold up in motion.** [Finish a playable scene](plugins/jalaaapeno/skills/jalaaapeno/references/art-direction.md) before expanding. Compare the best available assets, scale, expression, contact, lighting and material response against the target from the play camera and the closest shot.

@@ -1,7 +1,7 @@
 {
   "name": "jalaaapeno",
-  "version": "0.6.0",
-  "description": "Start with optional images and five questions. Draw a fresh game seed around one playable decision. Compare hero models and animation in motion, improve game feel and capture a cinematic trailer that shows what the player did. Includes the 512-term graphics guide, PBR tools, sprite stacks, Blender and native movement adapters.",
+  "version": "0.7.0",
+  "description": "Build complete games across genres from five starter questions and a seed. Combine gameplay systems, test the full experience, refine art, motion and sound, then produce a narrated game commercial and a technical explainer. Includes a delivery checker, the 512-term graphics guide, PBR, sprite stacks, Blender and native adapters.",
   "author": {
     "name": "Jalapeño Seed Productions",
     "url": "https://github.com/jalapenoseed"

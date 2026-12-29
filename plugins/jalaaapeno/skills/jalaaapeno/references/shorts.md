@@ -1,6 +1,6 @@
 # Portrait trailers
 
-Use [trailer direction](trailer.md) to choose shots and review the story. Start [one-shot builds](one-shot.md) with the action, effect, reaction and unresolved question. Use the checks here for portrait capture and text placement.
+Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short Low Water and stack examples demonstrate the encoder. Replace them with game-specific captures for both films.
 
 Keep the lower **35%** clear of every added word, including subtitles, feature labels, calls to action and end cards. Leave the top **15%**, left **8%** and right **20%** free too. These are conservative project margins for phone overlays. Check the actual upload preview when available. Platform controls, caption settings and crops vary.
 
@@ -10,7 +10,7 @@ Frame the main action just below the main caption, away from right-side controls
 
 In `assets/films.js` the Low Water trailer matches a lock to its key, plays through an actual pickup and fight, then returns to the carrier. Only the making-of stages actors for breakdowns. Replace the example with the new game's route. Record normal inputs with original rules, camera and timing. Keep goals, danger and the visible result in frame.
 
-**Player takes.** Mark each ordinary shot `gameplay: true`. On the unbroken payoff shot, check the starting condition in `start(G)` and return true from a synchronous `verify(G)` only if the live result occurred. It runs before `end(G)`, including on the last shot. Keep scripted poses, custom cameras, retiming and state edits outside gameplay. When a HUD cue helps explain the action set `hud: true` to retain native kit UI for that shot and inspect it for overlaps. Standalone adapters control their own UI and cameras.
+**Player takes.** Mark ordinary play in both plans `gameplay: true`. On the unbroken payoff shot, check the starting condition in `start(G)` and return true from a synchronous `verify(G)` only if the live result occurred. It runs before `end(G)`, including on the last shot. Keep scripted poses, custom cameras, retiming and state edits outside gameplay. Set `hud: true` to retain essential cues such as a score, a limited resource or a dialogue choice. Confirm the capture inputs actually exercise both sides of a decision. Standalone adapters control their own UI and cameras.
 
 **Cut for clarity.** Render a `--clean` review to remove added captions, tags and titles. Play it muted first. If the viewer cannot see the difference the player made, reframe, reshoot or improve the gameplay. Check that the final words add useful information and never cover the action.
 
@@ -38,7 +38,7 @@ node <skill>/scripts/film.mjs index.html hype clean.mp4 540x960 30 --clean
 node <skill>/scripts/film.mjs index.html hype trailer.mp4 1080x1920 30 --release --mix=final.wav
 ```
 
-**Release checks.** `--release` requires a separate mix long enough for the picture, checked with FFprobe. For `hype` it requires a marked player take with a payoff check and limits each caption to six words. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. These checks cannot judge the truth of custom callbacks, gameplay quality, sound balance or story clarity. Watch the result.
+**Encoding checks.** `--release` requires a separate mix long enough for the picture, checked with FFprobe. Keep each caption to six words. Both `hype` and a `making` plan with gameplay need a marked player take with a payoff check. The kit checks camera overrides, input locks and pauses on marked shots. Review the printed time ranges and declared gameplay frames. The encoder also supports short standalone demos. Run the separate [one-shot delivery check](one-shot.md#verify-a-build) for the two full films and review each by eye and ear. A successful encode alone says nothing about narration or storytelling.
 
 The review guide marks exclusion areas in red. Green marks the usable region. The capture script checks the text bounds each frame. Split overflowing copy. Use `--only=1,4` with stills for selected zero-based shots. A still shows one moment per shot. Scrub the final encoded output at each caption change, on the fastest motion and on the title. Review once at phone size with controls visible. Guide masks cannot be burned into export through `--guides`.
 
