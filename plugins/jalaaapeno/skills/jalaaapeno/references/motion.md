@@ -10,12 +10,12 @@ Use this pass for movement, impacts, touch controls and filming a playable actio
 ## Preserve motion across states
 
 - Anchor hands, feet and rails to the moving support. Show a weight shift, grip, compression and release from an angle that shows the contact. Inherit velocity at the departure point, including platform rotation. Detect lost support **before** projecting speed onto the next slope. Keep the outgoing tangent through a lip. Log velocity one tick on each side and account for gravity, impulses and drag.
-- Sweep the body and equipment through the first moments of the new state. Allow steering immediately. Gate deployment on actual clearance. Keep the camera outside obstructing geometry until the chase view is clear, then blend to the player's chosen view.
+- Sweep the body and equipment through the first moments of the new state. Allow steering immediately. Gate deployment on actual clearance. Cut away geometry that blocks the view. Keep the player's chosen view through the change.
 - On landing, drive knee compression and recovery with speed into the surface. Carry remaining lateral speed into a slide or run. When terrain detail differs from the collision mesh, correct the visible foot placement separately with a bounded offset. Check a seam, steep slope and moving support frame by frame.
 
 ## Frame the cause
 
-- Lead the view along intent by a few degrees. Ease with `1 - exp(-rate * dt)`, with seconds as the time unit. Keep the horizon steady in comfort mode. When a threat draws alongside, slide toward the midpoint and pull back enough to include both actors. Preserve forward aim and the next goal. Ease back more slowly when the threat leaves. Reduce the adjustment on wide screens. Respect manual aim and first-person control.
+- Follow [the still camera](screen.md). It tracks the player's position and holds its angle and distance. Ease position with `1 - exp(-rate * dt)`, with seconds as the time unit. Fit the threat, the player and the next goal by choosing a wide enough fixed framing and by placing the action, instead of moving the view to them. Vehicles and flight use a chase view locked to the path, with a steady horizon. Respect manual aim and first-person control.
 - Count frames where the threat is visible during its windup **and** frames where the goal stays visible. Check occlusion and HUD overlap as well as screen bounds. Compare both counts on the same replay. For sustained wrong-way travel, strengthen an existing landmark cue after 2.5 s, enlarge it after 6 s and add a single short hint around 11 s. Reset as soon as the player corrects course. Keep general quest hints on their own timer.
 
 ## Let the surface answer

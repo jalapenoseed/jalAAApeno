@@ -16,7 +16,17 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.7.0
+## Version 0.8.0
+
+![Five looks of the drawn kit, from the game BRAD: Best of Three](previews/drawn.jpg)
+
+- **One still camera.** From above or behind the shoulder. It stands well back and never turns by itself. Walls and roofs in the way are cut away.
+- **Three touch buttons.** One corner, left or right hand. The [screen guide](plugins/jalaaapeno/skills/jalaaapeno/references/screen.md) has the numbers and the tests.
+- **A quiet screen.** The player, the threat and the way come first.
+- **The drawn kit.** A [second engine](plugins/jalaaapeno/skills/jalaaapeno/references/drawn.md) for comic, print, ink, pencil and paint looks, with small round planets, bullet time and comic strips. Its sample is in `drawn`.
+- **Swarm.** [How to split one game](plugins/jalaaapeno/skills/jalaaapeno/references/swarm.md) between many agents.
+
+### From 0.7.0
 
 A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
 
@@ -96,6 +106,7 @@ The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. Wi
 
 ## Try it
 
+- “One shot a comic-book game on tiny planets, seen from above. Swarm it.”
 - “GRAPHICS. My pixel game's camera jitters on phones. Pick two techniques, a fallback and a test I can repeat.”
 - “GRAPHICS. What are the two meanings of VSM and which one is my renderer using?”
 - “One shot me a game about a lighthouse keeper who steals ships.”

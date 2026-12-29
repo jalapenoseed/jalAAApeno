@@ -10,6 +10,8 @@ One sentence a stranger would repeat.
 Fixed answers, image traits and exclusions · defaults chosen by the builder
 Design seed, selected rule and version · private record of ordered options and runtime streams
 Verb: what the hands do most.        Look:        Length:
+Camera: from above, or behind the shoulder. One, for the whole game.
+The three touch buttons:
 The loop: show the cue, input, tradeoff, changed state and next decision.
 Influences: what to take from each and what to leave out.
 First encounter: same setup, different tactics, visible outcomes, retry.
