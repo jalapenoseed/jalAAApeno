@@ -11,7 +11,7 @@ Pick one action that tells the story of the game. Record it as soon as it works 
 | Integration | Keep the controls visible long enough to follow a decision and its consequence in play. |
 | QA and final | Match the test to a change the audience can check. Return to the same action in the delivered build. |
 
-Save a matching gameplay shot for each candidate change, with the same camera, seed, input and timing. Note the sync frame in both takes. Choose the comparisons that answer the [visual question](explainer.md). The archive can contain many unused stages.
+Save a matching gameplay shot for each candidate change, with the same camera, seed, input and timing. Note the sync frame in both takes. For the [build film](build-film.md), capture a bare scene and at least three successive passes. Retain the changes from each prior pass and use one camera and replay ID. For [focused comparisons](explainer.md), choose the views that answer the visual question. The archive can contain many unused stages.
 
 Adapt the stages to the medium. Use an engine recorder, screen capture, audio export or other project tool to make each file. Include a test log or plan when it explains the choice. Keep notes and logs as extra files. For the five archive entries, use an image, video or audio file that FFprobe can decode. The delivery checker samples the first 32 packets. Trim an excerpt or save a representative frame if a container takes longer to start.
 
@@ -26,7 +26,7 @@ node "$S/scripts/checkpoint.mjs" add evidence final jump.mp4 --source=live --tec
 node "$S/scripts/checkpoint.mjs" check evidence
 ```
 
-For a full pair, archive distinct media under `blockout`, `assets`, `motion`, `gameplay` and `verification`. Save a continuous normal-speed live recording under `gameplay` long enough for the final replay. Put numbered filenames into `films.explainer.takes` by stage. Use the [edit record](explainer.md#plan-and-check-the-edit) to point each comparison at its source files and offsets. Extra takes can share a stage. Only label reconstructions that actually appear.
+For a full pair, archive distinct media under `blockout`, `assets`, `motion`, `gameplay` and `verification`. Save a continuous normal-speed live recording under `gameplay` long enough for the final replay. Put numbered filenames into `films.explainer.takes` by stage. Use the [build record](build-film.md) or [comparison record](explainer.md#plan-and-check-the-edit) to identify source files and offsets for each view. Extra takes can share a stage. Only label reconstructions that actually appear.
 
 Choose the source honestly and carry it into the [film notes](launch-films.md).
 

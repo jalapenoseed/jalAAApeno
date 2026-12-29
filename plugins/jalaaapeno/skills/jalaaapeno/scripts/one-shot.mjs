@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {createReadStream, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
-import {cuts,filmTemplate,playerViewErrors,builderErrors} from './launch.mjs'
+import {cuts,filmTemplate,playerViewErrors,builderErrors,commercialReadErrors} from './launch.mjs'
 import {storyboard} from './explainer.mjs'
 import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
@@ -13,7 +13,7 @@ import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from
 import {lookup} from './techniques.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=mechanism|fixes]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=build|mechanism|fixes] [--no-narration]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
@@ -138,12 +138,24 @@ export async function check(data, directory = '.') {
         if (!Number.isFinite(cue?.at) || cue.at < 0 || cue.at <= prev || (duration != null && cue.at >= duration))
           errors.push(label+' needs an ordered start in seconds within the picture')
         else prev = cue.at
-        const soundBeat = key === 'montage' || key === 'payoff'
-        if (!soundBeat || !filled(cue?.sound))
-          need(cue?.voice, label+'.voice'+(soundBeat ? ' or '+label+'.sound' : ''))
         need(cue?.screen,label+'.screen')
       }
+      const build = data.films?.explainer?.format==='build' || cut.action!==undefined
+      errors.push(...commercialReadErrors(cut,build,filled))
       errors.push(...playerViewErrors(cut,duration))
+      // One continuous player-view interval must contain the setup, input and visible result.
+      // Times document the intended edit. Confirm the action with overlays hidden on a phone.
+      if (build) {
+        const a=cut.action ?? {}, fields=['goal','choice','result','nextRisk']
+        for (const k of fields) need(a[k],'commercial.action.'+k)
+        if (fields.every(k=>filled(a[k])) && new Set(fields.map(k=>normalize(a[k]))).size<fields.length)
+          errors.push('Give the goal, player choice, visible result and next risk distinct descriptions')
+        const times=[a.setupAt,a.inputAt,a.resultAt,a.holdUntil]
+        if (!times.every((n,i)=>Number.isFinite(n) && n>=0 && (!i || n>times[i-1])) ||
+            !(a.holdUntil<=cut.cues?.invitation?.at) || !Array.isArray(cut.playerView) ||
+            !cut.playerView.some(r=>Array.isArray(r) && r[0]<=a.setupAt && r[1]>=a.holdUntil))
+          errors.push('Show setup, input, result and a hold in order within one normal-speed player view before the invitation')
+      }
     }
     for (const key of ['gameplay','listen','mutedPhone']) need(cut.review?.[key], name+'.review.'+key)
   }
@@ -159,13 +171,16 @@ async function run([op,...args]) {
     return
   }
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
-    explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},prompts:{type:'string'}
+    explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},
+    'no-narration':{type:'boolean'},prompts:{type:'string'}
   }})
   if (positionals.length !== (op==='session' ? 3 : 1)) throw Error(usage)
   const [file] = positionals
   if (op === 'init' && v.prompts === undefined) {
-    if(v['game-only'] && v.explainer!==undefined) throw Error('Choose game-only or an explainer')
-    const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'],v.explainer)
+    if(v['game-only'] && (v.explainer!==undefined || v['no-narration'])) throw Error('Choose game-only or film options')
+    // New CLI projects use the cumulative build film. Keep the imported template API stable.
+    const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'],v.explainer ?? 'build')
+    if (v['no-narration']) for (const cut of Object.values(data.films)) cut.narration='user-opt-out'
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
     console.log('Created '+file+'. Before the board, fill gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
     if (data.recipes.length||data.add.length) {
@@ -175,8 +190,14 @@ async function run([op,...args]) {
     }
     console.log('Use scripts/techniques.mjs to inspect candidates or define a custom technique. Link gameplay.study to a requirement. Compare the cue in both sessions.')
     if (data.films) {
-      console.log('Plan a 20-30s cinematic commercial with real gameplay. The entire export must fit in 30s.')
-      console.log('Creator visual explainer ('+data.films.explainer.format+'). Open with a visible puzzle. Lock one replay, expose one cause at a time and match the result. Run storyboard before recording. See references/explainer.md.')
+      console.log('Commercial up to 30s including sound. Show the goal, decision and result. Change the risk on the next play.')
+      console.log(v['no-narration']
+        ? 'User requested speechless cuts. Use synchronized game sounds in both films.'
+        : 'Cut both films on mute first, then record both reads. Voice the stakes and invitation for players. Explain a visible change and name jalAAApeno for builders. Leave space for the hit.')
+      const format=data.films.explainer.format
+      console.log(format==='build'
+        ? 'Creator build film. Lock one replay, show the base, add one visible layer at a time and finish in live play. Run storyboard before recording. See references/build-film.md.'
+        : 'Creator visual explainer ('+format+'). Open with a visible puzzle. Lock one replay, expose one cause at a time and match the result. Run storyboard before recording. See references/explainer.md.')
       console.log('Save blockout, assets, motion, gameplay and verification with checkpoint.mjs. Edit only what teaches the answer.')
     }
     return
@@ -206,7 +227,7 @@ async function run([op,...args]) {
   const problems = await check(data,dir)
   problems.push(...checkExport(data?.board,file,data))
   if (problems.length) throw Error('Incomplete one-shot\n- '+problems.join('\n- '))
-  console.log('Record checks passed for '+data.delivery+'. This checks records and file integrity only. Verify play'+(data.delivery === 'both' ? ', speech and edit' : '')+' by hand.')
+  console.log('Record checks passed for '+data.delivery+'. This checks records and file integrity only. Verify play'+(data.delivery === 'both' ? ', narration, sound and edit' : '')+' by hand.')
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   run(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1 })

@@ -1,8 +1,8 @@
 # Two films for two audiences
 
-**The player commercial invites play. The [creator explainer](explainer.md) teaches how one thing works.** Give each an original opening, a different main take, its own voice direction and a different invitation. If muting the sound turns the second film into another game trailer, recut it.
+**The player commercial invites play. The [creator film](build-film.md) shows how one shot became playable.** Give each an original opening, a different main take, its own voice direction and a different invitation. If muting the sound turns the second film into another game trailer, recut it.
 
-These are the defaults for a full one-shot. Follow the user's scope for a single film, prototype, game only, private build, alternate runtime, language, silence or no promotion. A one-shot starts with one brief and includes the agent's implementation, tests and revisions. Credit the actual engine, tools, source assets and human contributions. Skip claims of zero iteration, a particular build time or autonomous publishing without evidence.
+A full one-shot includes two narrated films. Make each picture understandable on mute before recording the two reads. Keep room for real game sounds, especially the impact and reaction. Follow the user's scope for a single film, prototype, game only, private build, alternate runtime, language, silence or no promotion. A one-shot starts with one brief and includes the agent's implementation, tests and revisions. Credit the actual engine, tools, source assets and human contributions. Skip claims of zero iteration, a particular build time or autonomous publishing without evidence.
 
 ## Before the first build
 
@@ -11,7 +11,7 @@ For a one-shot, start saving evidence immediately. Use the [gameplay checks](gam
 1. **Pick one repeatable action.** A pass between capsule players, the delivery of a line of dialogue or the sound of a successful connection should still be recognizable in the finished game.
 2. **Connect the [production board](production-board.md) to the shoot.** Save the target beside the first playable take. Label concept art as a concept. For each row below, record the owner, source, build or seed, input, camera, question, technique, expected result, actual change and saved take. Keep a short shot list beside the board. On a team, make the capture part of each contributor's handoff. Agree on a repeatable shot before art, animation and simulation diverge.
 3. **Save the work while it exists.** [Archive each take](checkpoints.md) outside the runtime before replacing placeholders, baking animation, flattening layers or deleting diagnostics. Keep the actual source recording with room for edits. The five stage names below connect those files to `proof.json`. Keep an unbroken live payoff. For other stages a short excerpt or representative frame can suffice.
-4. **Separate the stories.** Write one sentence each for what the player wants and what another builder could reproduce. Plan an opening shot, one line of voice and supporting footage per beat. Use the [one-shot handoff](one-shot.md) even if another agent will do the edit.
+4. **Separate the stories.** Write one sentence each for what the player wants and what another builder could reproduce. Plan an opening shot, brief narration, clear sound cues and supporting footage per beat. Use the [one-shot handoff](one-shot.md) even if another agent will do the edit.
 
 | Stage to save | What to capture | What the viewer should learn |
 |---|---|---|
@@ -33,20 +33,20 @@ Here is a 24-second streetball example. The same sequence could follow a creatur
 
 | Cue | Time | Picture and sound |
 |---|---|---|
-| `hook` | 0–2 | A block smacks the backboard. Freeze on the defender's stunned face for a breath. “Remember that guy?” |
-| `montage` | 2–13 | Cut a turning ball into a spinning crossover. Track low along the baseline. Match a shoe plant to a stop in live play. The ball bounces twice and the crowd starts counting down. |
+| `hook` | 0–2 | A block smacks the backboard. Freeze on the defender's stunned face for a breath. The court goes quiet. |
+| `montage` | 2–13 | Cut a turning ball into a spinning crossover. Track low along the baseline. Match a shoe plant to a stop in live play. The ball bounces twice. “He’s waiting for the drive. Who’s guarding the rim?” Leave room for the crowd countdown. |
 | `payoff` | 13–21 | Stay in the player's view through the fake, cut and alley-oop over the same defender. Drop the crowd for half a beat. Let the rim and the roar take over. |
-| `invitation` | 21–24 | Show the title against the settling net. “Your court. Play Crew Circuit.” Use an invitation that is actually available. |
+| `invitation` | 21–24 | Show the title against the settling net. “Play Crew Circuit.” Let the net rattle under the invitation. Use an invitation that is actually available. |
 
-Keep at least half the spot in normal-speed player view. In this cut use `playerView: [[4,9],[13,21]]` for 13 seconds of play. Use cinematic angles and speed changes around it. Preserve chronology within a claimed run and label replays. Check [the edit](trailer.md) muted and on a phone speaker.
+For this example set `decisionCue` to `montage` and `title` to `Crew Circuit`. Keep at least half the spot in normal-speed player view. In this cut use `playerView: [[4,9],[13,21]]` for 13 seconds of play. Use cinematic angles and speed changes around it. Preserve chronology within a claimed run and label replays. Check [the edit](trailer.md) muted and on a phone speaker.
 
 ## The visual explainer
 
-Use the [visual explainer guide](explainer.md) for a repo demo, creator film or making-of. Begin on something puzzling in the working game. Isolate the moving part that explains it. Return to the same view to show what changed and why it matters. If showing several prompts, repeat one controlled demonstration for each fix. The five files in the archive are a source library. Their order never dictates the edit.
+Default to [build](build-film.md) for a repo demo or making-of. Add each material, light and effect over one matched view. For a single rule or successive revisions use the [comparison guide](explainer.md). Begin on something puzzling in the working game. Isolate the moving part that explains it. Return to the same view to show what changed and why it matters. If showing several prompts, repeat one controlled demonstration for each fix. The five files in the archive are a source library. Their order never dictates the edit.
 
 - Direct one **mechanism** when one rule or illusion is the story. Let the viewer see through the normal surface and then reconstruct the full scene.
 - Use **fixes** when the story is how a scene improved. Show the flaw, a precise instruction, one adjustment and the identical replay before moving to the next fix. Preserve the source of each instruction.
-- Give the actual prompt and one concrete jalAAApeno decision space on the same action. A creator can say “I one shot this with my jalAAApeno skill” over the opening puzzle if that matches the brief. Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Keep jalAAApeno on screen. Avoid repeating a brand line just to fill time.
+- Give the actual prompt and one concrete jalAAApeno decision space on the same action. A creator can say “I one shot this with my jalAAApeno skill” over the opening puzzle if that matches the brief. Narrate a specific change on one step. Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Keep jalAAApeno on screen. Avoid repeating a brand line just to fill time.
 - End in normal play. Ask viewers to try the technique with their own prompt. Keep github.com/jalapenoseed/jalAAApeno steady for at least three seconds. Use the time needed to see the result. Keep the 30-second limit specific to the commercial.
 
 ## Choose what matters in this game
@@ -65,8 +65,8 @@ Choose one row or define a better comparison. Save all five stages as evidence. 
 
 ## Record and review
 
-1. Run the [paper edit](explainer.md#plan-and-check-the-edit) before committing to narration. Compare the two views on mute. Show only verified features, label debug views, credit tools and people and keep project or private material out of public examples.
-2. Use the [delivery record](one-shot.md#verify-a-build). The commercial has four cues. Actual game sounds can replace dialogue in the montage and payoff. Report normal-speed player-view ranges. The explainer uses four framing cues and one or more demonstrations. Log the real source moments and update times to the final picture.
+1. Run the [paper edit](build-film.md) before committing to narration. Compare the two views on mute. Show only verified features, label debug views, credit tools and people and keep project or private material out of public examples.
+2. Use the [delivery record](one-shot.md#verify-a-build). The commercial has four cues. Speak the stakes or decision in the hook or montage, then read the invitation over the title. Allow gaps for game sounds. For a specific speechless request, follow [the override](one-shot.md#verify-a-build). Report normal-speed player-view ranges. The explainer uses four framing cues and one or more demonstrations. Log the real source moments and update times to the final picture.
 3. Check each encoded mix on a small mono speaker and each picture with the sound off. Keep the lower 35% free of added text. Preserve essential HUD cues. For sound-led work listen to an audio-only pass and inspect the accessible visual or tactile equivalent.
 4. Can a player describe what they want to try? Can a builder identify the changed variable, reproduce the test, predict the result and find the repo? Record the answers and whether review was independent. Recut weak moments. If recording is blocked, provide a timed script and mark the remaining work.
 

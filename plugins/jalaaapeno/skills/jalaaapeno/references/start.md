@@ -12,7 +12,7 @@ Invite images and ask the missing questions together in the user's language. A b
 > 2. **What should feel great to do over and over?** What should you control directly? Mention gear, abilities or a game that gets the feel right.
 > 3. **What are you trying to pull off, and what makes it hard?** Mention any must-have modes, rivals, teammates or reasons to come back.
 > 4. **What should it look, sound and feel like?** Think camera, art style, atmosphere or one shot you want in the trailer.
-> 5. **Where will you play and what should I deliver?** Include any device, controls, engine, online or offline needs, scope or format preferences. A full game includes a narrated game spot of up to 30 seconds and a separate visual explainer by default.
+> 5. **Where will you play and what should I deliver?** Include any device, controls, engine, online or offline needs, scope or format preferences. A full game includes two narrated films by default. The game spot shows one player decision in 30 seconds or less. The making-of shows the same scene taking shape in stages.
 >
 > Short answers are fine. Skip anything or say “surprise me” for a fresh roll.
 

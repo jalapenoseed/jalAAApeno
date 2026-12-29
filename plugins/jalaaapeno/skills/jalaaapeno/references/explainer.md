@@ -2,7 +2,7 @@
 
 Someone watching should be able to point at the cause, predict the next replay and borrow one idea. Choose a shot that makes the question obvious before the first sentence ends. Keep one recognizable object, one camera reference and one observable test throughout.
 
-Use this for the creator film, a repo demo, a technical Short, a prompt breakdown or “show me how you did that.” Use [the player spot](trailer.md) for a commercial. Respect a specific opening, format, duration or exclusion. For an existing project, begin with the footage and working build you have.
+For the default repo demo, see [build film](build-film.md). Use this guide for `--explainer=mechanism` or `--explainer=fixes`. Use [the player spot](trailer.md) for a commercial. Respect a specific opening, format, duration or exclusion. For an existing project, begin with the footage and working build you have.
 
 ## Choose the most interesting difference
 
@@ -14,7 +14,7 @@ Run a scene twice. Find the instant a viewer would point at the screen. Can you 
 | Several real revisions of one moment | **Fixes**. For each problem, make one precise change and repeat the same action. | The same landing feels weightless in A and heavy in B. |
 | A mixed bag of unrelated features | Pick the strongest mechanism. Save the others for another film. | One action with an observable consequence. |
 
-Default to one mechanism. Use a series when showing successive prompts or improvements is the point. Two good changes can carry a series. A requested count needs that many genuine comparisons. Use the shortest cut that lets the viewer make a prediction and see it tested. Try 25–45 seconds for one idea or 40–75 for several. A longer reveal can earn more time. Skip padding, greetings, spin reels and chapter cards.
+Choose one mechanism for a single hidden rule. Use a series when showing successive prompts or improvements is the point. Two good changes can carry a series. A requested count needs that many genuine comparisons. Use the shortest cut that lets the viewer make a prediction and see it tested. Try 25–45 seconds for one idea or 40–75 for several. A longer reveal can earn more time. Skip padding, greetings, spin reels and chapter cards.
 
 ## Direct the eye
 
@@ -81,8 +81,8 @@ node "$S/scripts/one-shot.mjs" storyboard proof.json
 Fill these in `films.explainer` before the storyboard command. Times are seconds in the planned edit. The command prints a paper edit. It requires no footage, renderer or narration file.
 
 - `format` is `mechanism` for one demonstration or `fixes` for two or more. Duplicate a step for each additional fix. `question` names the mystery. `anchor` is the object to watch. `match` gives the replay setup and what stays fixed.
-- `cues` contains `hook`, `prompt`, `payoff` and `invitation`. Give each an `at`, `screen` and `voice`. They can share a continuous shot. Start at zero. Show the brief by five seconds with a short verbatim `prompt.excerpt` in `prompt.screen`. Use jalAAApeno on screen and in the read at least once. Say HALL TRIPLE-A PAIN YO or HALL AHHHHHH PAIN YO. One meaningful credit is enough. Keep the invitation short and the address exact.
-- For each entry in `steps`, set `at` for the first view, `revealAt` for the visible mechanism and `replayAt` for the matched result. Describe `before`, one `change`, the actual `reveal`, `after`, `why` and `voice`. Allow at least a second for each result and two for the clean payoff. Give longer actions their full duration. Show both views of one subject before switching variables.
+- `cues` contains `hook`, `prompt`, `payoff` and `invitation`. Give each an `at`, `screen` and either `voice` or `sound`. They can share a continuous shot. Start at zero. Show the brief by five seconds with a short verbatim `prompt.excerpt` in `prompt.screen`. Cut the pictures on mute first. Record the creator narration next. Show jalAAApeno and say HALL TRIPLE-A PAIN YO or HALL AHHHHHH PAIN YO. One meaningful credit is enough. Keep the invitation short and the address exact.
+- For each entry in `steps`, set `at` for the first view, `revealAt` for the visible mechanism and `replayAt` for the matched result. Describe `before`, one `change`, the actual `reveal`, `after`, `why` and either `voice` or `sound`. Narrate at least one step with a real explanation. Use game sound alone where a pause helps. Honor an explicit [no-speech request](one-shot.md#verify-a-build). Allow at least a second for each result and two for the clean payoff. Give longer actions their full duration. Show both views of one subject before switching variables.
 
 For comparison, open [Compare takes](compare.html) from the extracted skill folder. Pick two local videos, line up the same action using independent sync marks, and scrub the shared interval. Flip views or drag the wipe across matching frames. Check perspective, scale and screen direction yourself. The viewer stays local and muted. Use the actual takes and original sound in the edit.
 

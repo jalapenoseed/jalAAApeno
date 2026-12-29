@@ -68,6 +68,8 @@ node tests/rig.mjs "$D/test.glb"
 
 ## One-shot and trailer checks
 
+In the default build plan, also check a real narrated pair. The commercial should make its choice audible and keep its result in the same continuous player view. In the creator film, compare one layer at phone size, listen for the spoken brand and follow the explanation into real play. Open the [interactive study](../plugins/jalaaapeno/skills/jalaaapeno/references/build.html) from the extracted package offline. Exercise the comparison, playback and final interaction at narrow and wide widths. Check both exported films with the music and effects up. A valid cue sheet cannot detect missing or unintelligible speech in a mix.
+
 `tests/gameplay.mjs` exercises the plan, first playable, final package, receipt, stale predictions and build hashes, challenge and expression modes, spatial evidence and shortcut rejection. `tests/tactics.mjs` compares tiny golf, fishing and pottery simulations with and without meaningful control. These are synthetic tests. For release review with an actual game, try both inputs as fixed policies, look for a stronger shortcut and compare against play using cues. Follow the consequence through another action. Retest the packaged build.
 
 `tests/board.mjs` exercises the required production board, modular coverage, prompt export and nonvisual play. Check a real project too. Compare the master target and each asset's acceptance test against the same action in the packaged build. Mark gaps explicitly. Synthetic fixtures establish checker behavior only.

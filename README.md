@@ -16,13 +16,30 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.15.0
+## Version 0.16.0
+
+**Show the game coming together. Then let the player make a choice.** A full one-shot produces two narrated 9:16 films. Check the pictures on mute first, then give each voice a specific job.
+
+- **The [creator film](plugins/jalaaapeno/skills/jalaaapeno/references/build-film.md) builds one scene in stages.** Show the finished moment and a real prompt fragment. Strip the scene back to its basic shapes. Add surface detail, shadows, lighting and effects in a matched view. Keep earlier improvements visible. Explain one change, then show what it does during real play.
+- **The [commercial](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) sells a decision in 30 seconds or less.** Voice the stakes. Keep the setup, input, result and reaction in one continuous player view. Let the impact land. Raise the stakes once, then speak the title or invitation.
+- **[Try the interactive breakdown](plugins/jalaaapeno/skills/jalaaapeno/references/build.html)** or [compare your own clips](plugins/jalaaapeno/skills/jalaaapeno/references/compare.html). [Download the skill](jalaaapeno.zip), extract it and open `jalaaapeno/references/build.html` in your browser. The [editing study](plugins/jalaaapeno/skills/jalaaapeno/references/trailer-study.md) includes a timed commercial script, voice direction, film techniques and source notes.
+
+~~~sh
+S=plugins/jalaaapeno/skills/jalaaapeno
+node "$S/scripts/one-shot.mjs" init proof.json
+# Fill the creator brief, base view, layers, voice and sound cues.
+node "$S/scripts/one-shot.mjs" storyboard proof.json
+~~~
+
+New CLI plans default to `--explainer=build`. Use `--explainer=mechanism` to explain a hidden rule or `--explainer=fixes` to compare real revisions. Use `--no-narration` only when the user requests no speech. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) validates the plan and media. Watch and listen to both exports to verify what the audience can see and hear.
+
+### From 0.15.0
 
 **Why can an invisible door still stop you?** Watch the character walk into the same doorway twice. Hiding the wood leaves a collision box in place. Using the key switches that box off.
 
 [![Silent diagnostic preview. The red box blocks a character even when the door is hidden. Unlocking clears the path.](previews/collision.webp)](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md)
 
-That ten-second insert uses the sample game’s movement solver and a staged actor. It demonstrates how to [make a visual explainer](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md). The default repo demo now starts with something you can see and gives you a chance to predict the replay.
+That ten-second insert uses the sample game’s movement solver and a staged actor. It demonstrates how to [make a visual explainer](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md). This optional mechanism demo starts with something you can see and gives you a chance to predict the replay.
 
 - **Explain one trick.** Ask “How does this work?” Isolate one element, reveal its working parts and return to the opening frame to test the explanation.
 - **Show a series of fixes.** Ask “Which prompts improved this?” Keep the same route and camera. Show each flaw, the precise change, then its effect on the same action. Use real prompt excerpts or clearly marked summaries.
@@ -30,9 +47,9 @@ That ten-second insert uses the sample game’s movement solver and a staged act
 
 ~~~sh
 S=plugins/jalaaapeno/skills/jalaaapeno
-node "$plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs" init proof.json --explainer=mechanism
+node "$S/scripts/one-shot.mjs" init proof.json --explainer=mechanism
 # Fill the explainer's question, replay setup, cues and comparison before recording
-node "$plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs" storyboard proof.json
+node "$S/scripts/one-shot.mjs" storyboard proof.json
 ~~~
 
 For a series, use `--explainer=fixes` at initialization. The [planning guide](plugins/jalaaapeno/skills/jalaaapeno/references/explainer.md#plan-and-check-the-edit) explains how to transfer an existing film record. Game-only builds keep their existing checks. The separate [player commercial](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) still ends by 30 seconds.
@@ -82,7 +99,7 @@ Use the new `fishing` and `golf` recipes or choose from [50 recipes and 64 syste
 
 **The player spot ends by 30 seconds.** Start on the moment someone would rewind. Cut from a wide shot to the smaller detail that decides the play. Let the real game take over for the payoff, then get the title and invitation on screen. The [edit guide](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) targets 20–30 seconds and welcomes shorter spots.
 
-**The creator film teaches a repeatable trick.** Keep the same subject in view. Explain the prompt and the part jalAAApeno played while the mechanism changes. The [film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) covers the voice, proof and invitation.
+**The narrated creator film builds the scene in front of the viewer.** Keep the same subject in view. Explain the prompt and the part jalAAApeno played while the mechanism changes. The [film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) covers the voice, proof and invitation.
 
 ### From 0.11.0
 
@@ -122,7 +139,7 @@ Existing projects can generate a fresh record at a new path and transfer their v
 
 ### From 0.7.0
 
-A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
+A one-shot includes the whole playable experience, a narrated game commercial and a separately narrated creator film by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
 
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
 - **Mix genres or invent one.** Start with [50 recipes and 64 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.

@@ -1,14 +1,16 @@
 # Portrait trailers
 
-Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short adventure and stack examples demonstrate the encoder. Replace them with game-specific captures for both films. Start [saving production takes](checkpoints.md) while building. A making-of should let someone see how a rough version became playable, including the layers, controls or rules underneath the final image.
+Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. Review the [film examples](trailer-study.md) for editing ideas and the [build demonstration](build.html) for matched layers. The short adventure and stack examples demonstrate the encoder. Replace them with game-specific captures for both films. Start [saving production takes](checkpoints.md) while building. A making-of should let someone see how a rough version became playable, including the layers, controls or rules underneath the final image.
 
 Keep the lower **35%** clear of every added word, including subtitles, feature labels, calls to action and end cards. Leave the top **15%**, left **8%** and right **20%** free too. These are conservative project margins for phone overlays. Check the actual upload preview when available. Platform controls, caption settings and crops vary.
 
 Frame the main action just below the main caption, away from right-side controls. Put copy in the upper band with the text starting near 17% and ending by 34%. Fit titles near 45% of frame height. Keep moving labels between the copy and the lower margin. Only label what is visible. Pick fewer pieces if labels bunch up. Move the camera or retime words if a face, weapon or goal is covered. Never solve that by dropping copy toward the username.
 
-**Player spot.** Aim for 20-30 seconds or shorter. Allow for a title and the mix tail inside the 30-second limit. Keep real play legible between the cinematic shots.
+**Player spot.** Aim for 20-30 seconds or shorter. Allow for a title and the mix tail inside the 30-second limit. Keep at least half the cut in normal-speed player view. Preserve one unbroken decision through its consequence. Narrate the stakes briefly and read the title or invitation at the close. Leave room to hear the action.
 
-**Creator visual explainer.** [Plan the visual question](explainer.md). Start with the surprising action, overlay the prompt excerpt and explain the decision that follows. Compare two matched views of one subject before introducing another change. Keep the explanatory label anchored to the correct part. Let the viewer predict the clean replay. Show and say jalAAApeno once in context. Hold `github.com/jalapenoseed/jalAAApeno` for at least three seconds in the safe area. Recheck the smallest export.
+**Creator film.** [Build up the same scene](build-film.md) by default. Reserve [focused comparisons](explainer.md) for a rule or a series of fixes. Start with the surprising action, overlay the prompt excerpt and explain the decision that follows. Return to basic forms. Keep the camera and action aligned as the surface, light and effects appear one at a time. Keep earlier changes visible. Keep the explanatory label anchored to the correct part. Let the viewer predict the clean replay. Explain one visible change in the narration. Show and say jalAAApeno once in context. Hold `github.com/jalapenoseed/jalAAApeno` for at least three seconds in the safe area. Recheck the smallest export.
+
+For an explicit request to omit speech, use `--no-narration` when initializing the one-shot record. Replace spoken lines with timed game sounds and keep the picture understandable muted.
 
 ## Shoot
 

@@ -53,15 +53,16 @@ Production board · stage · owner · question · build or seed · input · came
 Archive blockout, asset assembly, motion or logic, normal gameplay and verification.
 Mark each source live, debug or reconstruction. Label reconstructions in the film.
 9:16 player spot, 20-30 s or shorter. Keep the entire commercial within 30 s.
-Hook · cinematic montage · unbroken player payoff · title and invitation
+Hook · stakes or choice in a short line · unbroken player payoff · visible title and spoken invitation
 For each moment, record the trigger · change on screen · camera · sound · replay setup
 Signature effect and aftermath · expression or behavior before and after the trigger
 First playable check · final build and take · normal-speed player-view ranges covering at least half the film
-9:16 visual explainer. Pick one mechanism or a series of matched fixes.
+9:16 creator film. Rebuild one scene in stages by default. Use focused comparisons for a rule or successive fixes.
 Visible question · anchor · exact replay setup · prompt fragment · reason the skill chose this test
-Per comparison · baseline · one change · reveal · same-view replay · what it lets a player do
-Clean live payoff · prediction · timed narration · archive sources and offsets
-Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO. Show jalAAApeno.
+Build · bare scene · three or more cumulative changes · same view · material, light and effects or their equivalents
+Per focused comparison · baseline · one change · reveal · same-view replay · what it lets a player do
+Prediction · uninterrupted live payoff · one narrated change and its effect · archive sources and offsets
+Show jalAAApeno. Say HALL AHHHHHH PAIN YO or HALL TRIPLE-A PAIN YO unless the user requested no speech.
 Invite a new prompt over github.com/jalapenoseed/jalAAApeno for at least three seconds.
 Check both exports muted and with voice, game sounds and music where used.
 ## Not in this version

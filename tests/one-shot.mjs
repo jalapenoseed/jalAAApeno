@@ -36,6 +36,11 @@ async function fill(data) {
   }
   if (data.films) {
     data.films.commercial.playerView = [[0,3],[4,8],[10,13],[15,18],[19,21]]
+    const spot=data.films.commercial
+    spot.title='Corner Key'
+    spot.cues.hook.voice='One turn left. Can you connect both paths?'
+    spot.cues.invitation.screen='Corner Key title over the lit path.'
+    spot.cues.invitation.voice='Play Corner Key.'
     const cut = data.films.explainer, c = cut.cues
     cut.question = 'Why did that corner go quiet?'
     cut.anchor = 'The corner tile with a blue line.'
@@ -205,10 +210,25 @@ try {
   assert.deepEqual(Object.keys(commercial.cues), ['hook','montage','payoff','invitation'])
   assert.equal(commercial.cues.montage.sound, '')
   assert.equal(commercial.cues.payoff.sound, '')
-  assert.equal(commercial.cues.hook.sound, undefined)
+  assert.equal(commercial.cues.hook.sound, '')
   movie(commercial.file,30)
   movie(explainer.file,26)
   assert.equal(explainer.format,'mechanism')
+  assert.equal(run('init','default.json').status,0)
+  const defaultCut = JSON.parse(readFileSync(join(dir,'default.json'))).films.explainer
+  for(const cut of Object.values(JSON.parse(readFileSync(join(dir,'default.json'))).films))
+    assert.equal(cut.narration,'required')
+  assert.equal(run('init','no-vo.json','--no-narration').status,0)
+  for(const cut of Object.values(JSON.parse(readFileSync(join(dir,'no-vo.json'))).films))
+    assert.equal(cut.narration,'user-opt-out')
+  assert.notEqual(run('init','no-vo-game.json','--no-narration','--game-only').status,0)
+  assert.equal(defaultCut.format,'build')
+  assert.deepEqual(defaultCut.steps.map(s=>s.kind),['material','lighting','effect'])
+  for(const format of ['build','mechanism']) {
+    const file = format+'-plan.json'
+    assert.equal(run('init',file,'--explainer='+format).status,0)
+    assert.equal(JSON.parse(readFileSync(join(dir,file))).films.explainer.format,format)
+  }
   assert.equal(run('init','series.json','--explainer=fixes').status,0)
   assert.equal(JSON.parse(readFileSync(join(dir,'series.json'))).films.explainer.steps.length,2)
   assert.notEqual(run('init','typo.json','--explainer=no').status,0)
@@ -222,6 +242,99 @@ try {
   assert.match(timeline.stdout,/9.00s  Reveal.*open edge/)
   assert.match(timeline.stdout,/13.00s  B1.*pulse jumps/)
   assert.notEqual(run('storyboard','series.json').status,0)
+  // Historic records lack sound fields. Explicit mechanism/fixes still use A and B.
+  const historic=structuredClone(pair)
+  for(const cut of Object.values(historic.films)) {
+    delete cut.narration
+    for(const cue of Object.values(cut.cues)) delete cue.sound
+  }
+  delete historic.films.explainer.steps[0].sound
+  delete historic.films.commercial.title
+  delete historic.films.commercial.decisionCue
+  assert.deepEqual(await check(historic,dir),[])
+  Object.assign(historic.films.commercial.cues.hook,{voice:'',sound:'Click.'})
+  await expectErrors(historic,/commercial.hook.voice/)
+  // Build view. A detail can use the same frame. The next layer must visibly advance.
+  const build = structuredClone(pair), b=build.films.explainer
+  for(const cut of Object.values(build.films)) for(const cue of Object.values(cut.cues))
+    Object.assign(cue,{voice:'',sound:'Tile clicks over the room tone.'})
+  const source = stage=>({file:b.takes[stage],offset:0,view:'tile-04-turn-1'})
+  b.format='build'
+  const action=build.films.commercial.action={
+    goal:'Connect two tiles',setupAt:4,choice:'Turn the blue corner',inputAt:5,
+    result:'The line lights up',resultAt:6,holdUntil:7,nextRisk:'A second path must stay open'}
+  assert.ok(JSON.parse(readFileSync(join(dir,'default.json'))).films.commercial.action)
+  const broken=structuredClone(build)
+  broken.films.commercial.action.holdUntil=11
+  broken.films.commercial.action.nextRisk=action.result
+  await expectErrors(broken,/one normal-speed player view/,/distinct descriptions/)
+  const missing=structuredClone(build)
+  delete missing.films.commercial.action
+  await expectErrors(missing,/commercial.action.choice/)
+  b.base={at:5,screen:'Reconstruction of the plain board.',sound:'Soft tap.',source:source('blockout')}
+  const changes=['Enamel','Side light','Contact ring']
+  b.steps=defaultCut.steps.map((s,i)=>({...s,at:7+3*i,change:changes[i],layers:changes.slice(0,i+1),
+    source:source(['assets','motion','verification'][i]),sound:'Turn clicks into the groove.',
+    after:['White tile with a blue stripe.','The lip casts a shadow.','The ring tracks the edge.'][i],
+    why:['Read the edge.','Judge the gap.','See the connection.'][i]}))
+  b.steps[0].insert={at:8.5,screen:'Detail of the stripe.',source:source('assets')}
+  await expectErrors(build,/commercial.decisionCue/,/commercial invitation/,/Identify jalAAApeno/,/Narrate at least one/)
+  const requested=structuredClone(build)
+  for(const cut of Object.values(requested.films)) cut.narration='user-opt-out'
+  assert.deepEqual(await check(requested,dir),[])
+  requested.films.explainer.steps[0].voice='jalAAApeno'
+  requested.films.commercial.cues.hook.voice='One more turn.'
+  await expectErrors(requested,/Remove commercial.hook.voice/,/Remove explainer.steps.0.voice/)
+  const player=build.films.commercial
+  player.decisionCue='montage'
+  player.cues.montage.voice='Can you turn the corner without cutting the second path?'
+  player.cues.invitation.voice='Play Corner Key.'
+  b.cues.prompt.voice='I built this with jalAAApeno.'
+  b.steps[0].voice='The stripe shows which edge connects.'
+  assert.deepEqual(await check(build,dir),[])
+  const token=structuredClone(build)
+  token.films.commercial.cues.montage.voice='Wow!'
+  token.films.commercial.cues.invitation.screen='Logo'
+  token.films.explainer.steps[0].voice='HALL TRIPLE-A PAIN YO'
+  await expectErrors(token,/commercial.decisionCue/,/Show commercial.title/,/Narrate at least one/)
+  const paper = structuredClone(build)
+  for(const s of [paper.films.explainer.base,...paper.films.explainer.steps]) delete s.source.file
+  function boardForBuild() {
+    writeFileSync(join(dir,'build-board.json'),JSON.stringify(paper))
+    return run('storyboard','build-board.json')
+  }
+  const buildPlan=boardForBuild()
+  assert.equal(buildPlan.status,0,buildPlan.stderr)
+  assert.match(buildPlan.stdout,/8.50s  Detail.*stripe/)
+  assert.match(buildPlan.stdout,/Enamel \+ Side light \+ Contact ring/)
+  assert.match(buildPlan.stdout,/Sound  Soft tap/)
+  assert.match(buildPlan.stdout,/stripe shows which edge connects/)
+  assert.match(buildPlan.stdout,/Cut on mute first/)
+  const p=paper.films.explainer
+  p.steps[0].insert.at=p.steps[1].at
+  p.steps[0].insert.source.view='other camera'
+  p.steps[1].layers.reverse()
+  p.steps[1].kind='geometry'
+  p.steps[2].kind='geometry'
+  p.steps[2].change=p.steps[0].change
+  p.steps[2].after=p.steps[0].after
+  delete p.base.sound
+  const rejection=boardForBuild()
+  assert.notEqual(rejection.status,0)
+  for(const expected of [/ordered build view/,/same camera/,/earlier change/,/lighting, effect/,
+      /repeats a change/,/repeats a visible result/,/base.sound/]) assert.match(rejection.stderr,expected)
+  b.steps[0].kind='art'
+  b.steps[1].kind='feedback'
+  b.steps[2].voice='I used jalAAApeno to make the edge light up.'
+  assert.deepEqual(await check(build,dir),[])
+  b.base.screen='Plain board without a source label.'
+  b.steps[0].source.offset=2
+  b.steps[0].insert.source.file='missing.png'
+  b.steps[1].source=b.steps[2].source
+  b.cues.invitation.sound=''
+  build.films.commercial.cues.hook.sound=''
+  await expectErrors(build,/Reconstruction label/,/zero offset/,/insert needs a verified/,
+    /repeats a build source/,/invitation.sound/,/commercial.hook.sound/)
   // A short explanation may use a single comparison. A series must demonstrate a new change each time.
   const series=structuredClone(pair), s=series.films.explainer
   s.format='fixes'
@@ -318,7 +431,7 @@ try {
   explainer.cues.prompt.voice = 'Try our tools.'
   explainer.cues.invitation.screen = 'Visit our page.'
   await expectErrors(pair,/commercial.montage.voice or commercial.montage.sound/,
-    /commercial.payoff.voice or commercial.payoff.sound/,/commercial.hook.voice/,
+    /commercial.payoff.voice or commercial.payoff.sound/,
     /commercial.payoff.screen/,/commercial.hook needs an ordered/,
     /commercial.payoff needs an ordered/,/commercial.invitation needs an ordered/,/explainer.review.listen/,
     /explainer.review.mutedPhone/,/Identify jalAAApeno/,/Show github.com/,

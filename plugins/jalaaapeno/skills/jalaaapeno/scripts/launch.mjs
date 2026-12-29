@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {check as checkArchive} from './checkpoint.mjs'
 
-import {beats,stages,explainerTemplate,planProblems,sourceProblems} from './explainer.mjs'
+import {beats,stages,explainerTemplate,planProblems,sourceProblems,hasLine,narrationMode} from './explainer.mjs'
 
 export const cuts = {
   commercial: {min:0, max:30, beats:['hook','montage','payoff','invitation']},
@@ -12,12 +12,38 @@ export const cuts = {
 }
 export function filmTemplate(name,format) {
   if(name==='explainer') return explainerTemplate(format)
-  const cues = Object.fromEntries(cuts[name].beats.map(key => {
-    const cue = {at:null, voice:'', screen:''}
-    if (key === 'montage' || key === 'payoff') cue.sound = ''
-    return [key,cue]
-  }))
-  return {file:'commercial.mp4',cues,playerView:[[null,null]],review:{gameplay:'',listen:'',mutedPhone:''}}
+  const cues = Object.fromEntries(cuts[name].beats.map(key => [key,{at:null, voice:'', sound:'', screen:''}]))
+  const action = {goal:'',setupAt:null,choice:'',inputAt:null,result:'',resultAt:null,holdUntil:null,nextRisk:''}
+  return {file:'commercial.mp4',narration:'required',title:'',decisionCue:'hook',cues,
+    ...(format==='build'?{action}:{}),playerView:[[null,null]],review:{gameplay:'',listen:'',mutedPhone:''}}
+}
+
+export function commercialReadErrors(cut,build,filled) {
+  const errors=[], cues=cut.cues??{}
+  const mode=narrationMode(cut,!build,'commercial',errors)
+  const clean=v=>typeof v==='string'?v.normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '):''
+  for(const key of cuts.commercial.beats) {
+    const cue=cues[key], label='commercial.'+key
+    if (mode==='user-opt-out') {
+      if (filled(cue?.voice)) errors.push('Remove '+label+'.voice for a speechless cut')
+      if (!filled(cue?.sound)) errors.push(label+'.sound needs an audible cue')
+    } else if (mode==='legacy' && (key==='hook'||key==='invitation')) {
+      if (!filled(cue?.voice)) errors.push(label+'.voice needs a spoken line')
+    } else if (!filled(cue?.voice) && !filled(cue?.sound))
+      errors.push(label+'.voice or '+label+'.sound needs a concrete entry')
+  }
+  if (mode==='legacy') return errors
+  const end=cues.invitation, title=clean(cut.title)
+  if (!filled(cut.title) || !clean(end?.screen).includes(title))
+    errors.push('Show commercial.title in the invitation screen')
+  if (mode==='required') {
+    const key=cut.decisionCue, line=cues[key]?.voice
+    if (!['hook','montage'].includes(key) || !hasLine(line,filled) ||
+        clean(line)===title || clean(line)===clean(end?.voice))
+      errors.push('Set commercial.decisionCue to hook or montage. Narrate the decision or stakes there before the payoff.')
+    if (!filled(end?.voice)) errors.push('Read the commercial invitation or title aloud.')
+  }
+  return errors
 }
 
 export function playerViewErrors({playerView}, duration) {
@@ -47,7 +73,7 @@ function mediaInfo(file) {
   const video=data.streams?.find(s=>s.codec_type==='video')
   const duration=Number(video?.duration ?? data.format?.duration)
   const kind=video?'video':'audio'
-  return {duration:Number.isFinite(duration) ? duration : null,
+  return {kind,duration:Number.isFinite(duration) ? duration : null,
     moving:frames.filter(frame=>frame.media_type===kind).length>1}
 }
 
