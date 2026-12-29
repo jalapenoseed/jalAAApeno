@@ -6,6 +6,13 @@ import {join} from 'node:path'
 import {checkPrototype, makeGameplay, makeSession} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/gameplay.mjs'
 
 export function planGame(data) {
+  data.originality = {
+    source:'existing',title:'Last Ferry Home',names:[],kind:'play',
+    theme:'punctuality under pressure',motif:'countdown lamp',
+    arc:['read tide','commit to speed','dock or overshoot'],
+    review:'This existing test fixture keeps its crossing rules and setting.'
+  }
+  data.board.title = data.originality.title
   data.gameplay = {
     ...makeGameplay(), mode:'challenge', maxRoutineRate:0.5,
     promise:'Pilot a ferry through a closing tide gate.',

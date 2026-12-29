@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto'
 import {createReadStream, lstatSync, readFileSync, writeFileSync} from 'node:fs'
 import {isAbsolute, join, resolve} from 'node:path'
+import {originalityErrors} from './originality.mjs'
 import {studyFields,studyErrors} from './techniques.mjs'
 
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -27,7 +28,7 @@ function requireFields(row, names, label, errors) {
 }
 
 export function planErrors(data) {
-  const g = data?.gameplay, errors = []
+  const g = data?.gameplay, errors = originalityErrors(data)
   if (!object(g)) return ['Missing gameplay plan. Start from a fresh record and transfer the real evidence.']
   requireFields(g, [...design,...stages], 'gameplay', errors)
   if (!['challenge','expression'].includes(g.mode)) errors.push('Choose gameplay.mode challenge or expression')
@@ -79,7 +80,7 @@ function planId(d) {
   const {question,relation,expected}=d.trials.signature
   const modules=Object.fromEntries(Object.entries(d.modules ?? {}).map(([name,m]) =>
     [name,{systems:m?.systems,test:m?.test}]))
-  return fingerprint({gameplay,title:d.board?.title,systems,modules,
+  return fingerprint({gameplay,originality:d.originality,title:d.board?.title,systems,modules,
     signature:{question,relation,expected},connection:d.trials.connection?.question,
     delivery:d.delivery,recipes:d.recipes,add:d.add})
 }

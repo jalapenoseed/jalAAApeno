@@ -7,8 +7,8 @@ For a [build film](build-film.md) or [focused comparison](explainer.md), agree o
 ## The order that works
 
 1. **The lead builds the floor first, alone.** Pick the kit and write the GDD. For every one-shot, define the [gameplay checks](gameplay.md) and prepare one shared [production board](production-board.md) before implementation. For nonvisual games share the cue, flow and timing board. Get one rough page playing with placeholder art, sound and screens behind the *final* method names. Test it through normal controls and run `playable` before expanding the work. Keep the prototype and its receipt.
-2. **Write `CONTRACT.md`.** Who owns which files, how to run and look, the method names everyone calls, the budget, the taste. Record the applicable camera, control and HUD decisions from `screen.md`. Without that line every agent adds its own camera moves, its own counters and its own sparkle, and the sum is a mess.
-3. **Start them all at once**, each with its own files and nobody else's:
+2. **Write `CONTRACT.md`.** Record file ownership, shared methods, budget, how to run the game and the applicable camera, control and HUD decisions from `screen.md`. For new games the lead alone runs the [originality check](originality.md), records the draw and shares the chosen direction. Keep the history private.
+3. **Assign only the roles the game needs.** Start them together with separate files.
 
 | Who | Owns |
 |---|---|
@@ -27,6 +27,7 @@ The lead records board revisions in `CONTRACT.md` and sends changes to every aff
 ## What every brief needs
 
 - What to read first, and the only files it may write.
+- The selected title, names, theme, story or form of play and exclusions. Route new names and premise changes through the lead. Never reroll independently.
 - The shared style, named asset or cue IDs, one filled prompt per assigned job, adjacent parts to match and the moment to capture for comparison. Return evidence under those IDs.
 - The place in one picture, what the player does there minute by minute, and what is taught without words.
 - "Playable first with plain shapes and the bot passing. Then art. Then polish."

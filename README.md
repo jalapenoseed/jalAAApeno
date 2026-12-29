@@ -14,9 +14,19 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **For agents opening this repo**, read [Start a game](plugins/jalaaapeno/skills/jalaaapeno/references/start.md) first. Ask only what's missing in one message. Use the answers and images to constrain the draw. For existing games or repo maintenance, follow the task directly.
 
-**“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
+**“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the same ordered choices and seed. Save the project too, since the number alone cannot recreate the art or code.
 
-## Version 0.16.0
+## Version 0.17.0
+
+**Would you recognize the last game if we changed all the names?** The [originality check](plugins/jalaaapeno/skills/jalaaapeno/references/originality.md) starts each new game with three different directions. The agent removes the proper nouns and compares what sets events in motion, what the player changes and how it turns out.
+
+- **Keep a genre without repeating its story.** For a narrative, compare the cause, reversal and outcome. For a sport, puzzle, sandbox or other game without a plot, compare the player's intent, how the options change and what follows.
+- **Check across games.** The [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) screens titles, named people and places, recurring motifs, themes, story or play sequences and move choices against the last 64 selected designs on this machine. Use private exclusions for older work. Spelling and term comparisons still need a human or agent to catch the same idea in different words.
+- **Keep what belongs together.** Explicit sequels and targeted rerolls can keep requested names or story elements. The production board, asset prompts, playtest records and standalone handoff share the chosen direction. Existing games keep their identity.
+
+[Try a draw](#try-a-seed) or [download the updated skill](jalaaapeno.zip). To upgrade an existing one-shot record, keep the original, fill the new `originality` section in a fresh plan, export the board and repeat the two play sessions.
+
+### From 0.16.0
 
 **Show the game coming together. Then let the player make a choice.** A full one-shot produces two narrated 9:16 films. Check the pictures on mute first, then give each voice a specific job.
 
@@ -148,13 +158,13 @@ A one-shot includes the whole playable experience, a narrated game commercial an
 
 ### Plan and check a one-shot
 
-Run from your game directory with Node 22.12+ and set `S` to the installed skill folder. The example combines mystery and sailing. Compare the time of arrival after a direct crossing and a sheltered detour. Can the player still solve the case if the witness has left?
+Run from your game directory with Node 22.12+ and set `S` to the installed skill folder. For a new game, use the [draw](#try-a-seed) and initialize only once. The example combines mystery and sailing. Compare the time of arrival after a direct crossing and a sheltered detour. Can the player still solve the case if the witness has left?
 
 ```sh
 node "$S/scripts/one-shot.mjs" list
-node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
+node "$S/scripts/one-shot.mjs" init proof.json --draw=draw.json --recipe=mystery --modules=vehicles
 node "$S/scripts/techniques.mjs" --recipe=mystery --modules=vehicles
-# Fill gameplay including study, named requirements, trial predictions and board before implementation.
+# Complete originality.review, gameplay including study, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
 # Fill the visual question, framing cues and comparisons. Check the paper edit before mixing.
 node "$S/scripts/one-shot.mjs" storyboard proof.json
@@ -203,16 +213,18 @@ For the Claude app, download [jalaaapeno.zip](jalaaapeno.zip) and upload it wher
 
 ## Try a seed
 
-Run from the repo root with Node.js. The third command uses your own [ordered alternatives](plugins/jalaaapeno/skills/jalaaapeno/references/start.md#roll-within-those-choices).
+Run from the repo root with Node.js. The first command gives three different creative starting points, even with no prior history. The agent writes [three compatible choices](plugins/jalaaapeno/skills/jalaaapeno/references/originality.md#make-a-private-choices-file) in a private working directory before the second command. The final command starts a build with the selected design. Add your chosen recipe or modules to that command.
 
 ```sh
 S=plugins/jalaaapeno/skills/jalaaapeno
-node "$S/scripts/seed.mjs"
-node "$S/scripts/seed.mjs" --seed=42
-node "$S/scripts/seed.mjs" choices.json --history=./local-draws.json
+node "$S/scripts/seed.mjs" --explore
+node "$S/scripts/seed.mjs" --game ideas.json > draw.json
+node "$S/scripts/one-shot.mjs" init proof.json --draw=draw.json
 ```
 
-Default history lives in `~/.jalaaapeno/recent.json`. Use `--no-history` for a stateless draw. Keep local notes and images out of published game files. Explicit seed replay leaves history alone.
+Complete `originality.review` before [exporting the board](#plan-and-check-a-one-shot). For a handoff prompt, include the selected direction inline and skip initialization.
+
+Full draws store fingerprints in `~/.jalaaapeno/games.json`. A new machine starts empty. Use `--history=path` for a private file you control, `--no-history` for a stateless draw or `--seed=N` to replay without reading or changing stored history. Keep the choices, draw, history and review private. Older move-only studies and replays still use `seed.mjs` without `--game` and their separate `recent.json` history.
 
 ## Find a technique
 

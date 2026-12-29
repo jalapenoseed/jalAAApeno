@@ -2,7 +2,7 @@
 
 `drawn/` is a second engine, for games that look **drawn**: flat print, clear line and hatching, black ink, coloured pencil, oil paint. It also has little round planets you can walk right round, cubes too, bullet time, comic strips made of photographs of the level, and one paint so everything merges and runs light. Use `assets/` for realistic people and places. Use `drawn/` for anything a person would call a cartoon, a comic, a toy or a picture book.
 
-Copy `drawn/*` into the project, `npm i three@0.170.0 playwright-core`, then:
+For a new project using this kit, copy `drawn/*` and run `npm i three@0.170.0 playwright-core`. Replace the title and `claude:search` metadata in `index.html`, the save ID and display text in `src/pages/index.js`, and the sample levels, dialogue and rules. Check the opening, menus and ending against the selected design. Test with these commands.
 
 ```
 node tools/shot.mjs 1 shots '[["start",0.5],["later",3,"hold({x:0,y:1})"]]' 390x844 phone     # 0 is the title

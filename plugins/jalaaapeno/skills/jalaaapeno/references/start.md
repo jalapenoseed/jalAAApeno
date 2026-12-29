@@ -1,6 +1,6 @@
 # Start a game
 
-Use this when someone hands over the repo to start a game, invokes jalAAApeno without a brief or asks for a new game with missing direction. Read the request and inspect the supplied images first. Do this **once, before choosing the premise or rolling the seed**. For an existing game, review, bug fix, package task or repo maintenance, go directly to the requested work.
+Use this when someone hands over the repo to start a game, invokes jalAAApeno without a brief or asks for a new game. Read the request and inspect the supplied images first. Do this **once, before choosing the premise or rolling the seed**. For an existing game, review, bug fix, package task or repo maintenance, go directly to the requested work.
 
 ## First reply
 
@@ -25,25 +25,16 @@ Invite images and ask the missing questions together in the user's language. A b
 
 Run one draw for a new design. Keep the seed through implementation, debugging, saves, capture and packaging. Never reroll on each agent, level load or retry. Do not randomize a requested fact or add procedural gameplay to a fixed design just to use a seed.
 
-1. **Wide open request.** Run `node <skill>/scripts/seed.mjs`. Build an original character, setting, goal and standout image around the selected action, tradeoff and consequence. The 24 starting patterns supply mechanics, not fixed characters or worlds.
-2. **Any creative constraints.** First write three complete, compatible alternatives for the open part in a private working JSON file. Give each a distinct decision, cost and visible consequence. If the mechanic is fixed, vary encounters or routes that use it. If only art is open, vary a visual approach to the same event. Drop anything that contradicts the answers, image traits, audience, format or available tools. Avoid recent games by meaning, even if renamed. Run `node <skill>/scripts/seed.mjs choices.json` to select one whole row. Never splice winners from different games. If everything is specified, preserve the exact design.
-3. **Use the result.** Put the seed, ordered choices or built-in version, selected rule, image traits and one-sentence game in private design notes. For handoffs include the seed and resolved direction inline. State the chosen idea briefly and continue without another approval step. Tie the lead model, control, first encounter, later twist, sound and trailer payoff to that rule. Run the [one-shot brief](one-shot.md) next.
+1. **Separate fixed decisions from open ones.** Keep the stated intent and genre essentials. If the entire design is specified, skip the draw and record it as supplied. For an existing project only reroll the parts the user asks to replace.
+2. **Run the [originality check](originality.md).** Even for “surprise me”, use `node <skill>/scripts/seed.mjs --explore` to start three independent directions for the open parts. Compare names, themes, motifs and the underlying story or pattern of play with each other and with known work. Remove proper nouns and test whether each premise still differs. Keep past games out of the creative brief. Use `avoid` for known exclusions, especially on a new machine.
+3. **Draw one complete design.** Write the private choices file in the [documented format](originality.md#make-a-private-choices-file). Run `node <skill>/scripts/seed.mjs --game ideas.json > draw.json`. If blocked, replace the overlapping ideas within the brief. Preserve the input, selected row, seed, image traits and one-sentence game privately. Carry the choice through the controls, world, sound, art and films. State the chosen direction briefly and continue without another approval step.
+4. **Start the [one-shot brief](one-shot.md).** For a build, pass `--draw=draw.json` at initialization and fill `originality.review`. For a prompt, include the selected direction and name-free comparison inline. Never splice different options together.
 
 For every one-shot, set the [gameplay standard](gameplay.md) next. Use the player's reference or choose a comparable interaction. Describe what makes the tenth attempt interesting, which adjustments belong to the player and how the engine supports them. Carry these decisions into a [production board](production-board.md) before implementation, even without supplied images. Use the same named assets and style across the game. For nonvisual play map the cues, flow and timing. A prompt-only handoff carries the board, individual prompts and planned playback checks inline. Continue without another interview or sign-off.
-
-Example input for a game about flying one cargo glider to a mountain hospital. The pilot, location and delivery stay fixed.
-
-```json
-[
-  {"move":"Bank through updrafts","tradeoff":"Gain lift or hold the fast line","result":"Extra height clears the ridge above the clinic"},
-  {"move":"Shift cargo in flight","tradeoff":"Balance a sharp turn or protect fragile supplies","result":"The crate slides and changes the landing angle"},
-  {"move":"Skim the snow","tradeoff":"Brake early or carry speed past the drift","result":"The skis carve a shorter stop on the roof"}
-]
-```
 
 ## Reroll and replay
 
 - **“Another one” or “reroll.”** Keep answers, image traits and exclusions. Draw again without `--seed`. For a targeted change, save the previous selection and vary only the named part. When options run out, generate new compatible ones. Preserve earlier work unless asked to replace it.
 - **“Use that seed again.”** Use the same ordered options and append `--seed=42` with the saved number. Explicit replays ignore recent history and leave it unchanged. Restore the saved concept and assets. A seed repeats the selection and starting numbers. It cannot regenerate an identical AI-authored game from a number alone.
 - **Runtime randomness.** If needed, initialize separate deterministic random generators from `streams.layout`, `streams.encounters` and `streams.detail`. Keep cosmetic draws from changing enemy timing or routes. Save generator state or replay from a known checkpoint with the same build, inputs and simulation step. Check that a poor early choice or depleted resource has a recovery route, and that each generated goal is reachable. Test alternate seeds in addition to the chosen run.
-- **Storage.** A fresh draw remembers the last 16 normalized move and tradeoff fingerprints on this machine in `~/.jalaaapeno/recent.json`. The helper stores no raw answers or pictures there. Use `--history=path` for an isolated history, or `--no-history` for a stateless draw. Different machines, reworded alternatives and stateless runs can repeat ideas. If Node or persistent storage is unavailable, use a local random draw over compatible rows with the same exclusions and record the selection. If no execution is available, provide the choices and draw instruction to the builder and label the draw pending.
+- **Storage.** A full draw keeps fingerprints for the last 64 selected games in `~/.jalaaapeno/games.json`. See [privacy, history and fallback](originality.md#what-the-helper-can-see). The original 24 patterns and three-field arrays remain available for mechanic studies and old replays. They use the separate 16-move `recent.json` history and do not complete the originality check.

@@ -8,6 +8,7 @@ python3 -m pip install numpy pillow playwright
 S=plugins/jalaaapeno/skills/jalaaapeno
 python3 tools/package.py --check
 node tests/seed.mjs
+node tests/originality.mjs
 node tests/key.mjs
 node tests/film.mjs
 node tests/compare.mjs
@@ -34,7 +35,9 @@ For the material render test, set `CHROME` explicitly on machines where Chromium
 
 ## Seed and capture regression tests
 
-`tests/seed.mjs` uses an isolated history and the documented choices. It checks fresh draws, replay, recent exclusions, exhaustion and invalid inputs. `tests/key.mjs` runs the lock and key through a headless world with a real door, pickup and restore. `tests/film.mjs` needs FFmpeg and FFprobe. It uses a small local scene to decode and inspect frame count, overlay visibility, event audio sync and final mix replacement. It also rejects bad takes and short mixes. Run from the repo root.
+`tests/originality.mjs` uses synthetic story, sports, expressive and hybrid designs. Check cross-role names, sequels, repeated themes, motif swaps, hidden plot reuse, exclusions, fixed facts, isolated history, replay and the import into a game-only record. For a manual check remove proper names from three pitches. Reject a paraphrase of the same cause and ending even if every word changed. Repeat with a non-narrative game. Confirm the production prompts follow one direction and omit review notes.
+
+`tests/seed.mjs` uses an isolated history and legacy move choices. It checks fresh draws, replay, recent exclusions, exhaustion and invalid inputs. `tests/key.mjs` runs the lock and key through a headless world with a real door, pickup and restore. `tests/film.mjs` needs FFmpeg and FFprobe. It uses a small local scene to decode and inspect frame count, overlay visibility, event audio sync and final mix replacement. It also rejects bad takes and short mixes. Run from the repo root.
 
 ## Mechanics and polish
 

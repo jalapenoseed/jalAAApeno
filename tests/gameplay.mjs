@@ -63,6 +63,10 @@ try {
     assert.match((await checkGameplay(test,dir)).join('\n'),reason)
     put(g.final,example)
   }
+  await reject(t=>delete t.originality,/originality/)
+  await reject(t=>t.originality.review='TBD',/originality.review/)
+  await reject(t=>t.originality.title='Drifted title',/board.title/)
+  await reject(t=>t.originality.motif='A new motif after testing',/Plan changed/)
   await reject(t=>delete t.gameplay,/Missing gameplay/)
   await reject(t=>delete t.gameplay.study,/study.technique/)
   await reject(t=>t.gameplay.study.technique='invalid',/technique ID/)

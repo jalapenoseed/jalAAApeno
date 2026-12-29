@@ -4,7 +4,7 @@ Every [one-shot](one-shot.md), including game-only work, needs a board before as
 
 **Prompt-only handoff.** Include the filled master board, asset list, individual prompts, omissions and acceptance tests inline, even without this repository or tools. The next builder must be able to start from that text alone. Leave future observations open. Stop there unless the user also asks for rendered assets.
 
-**Build.** First record the [gameplay standard](gameplay.md), named requirements and predicted outcomes. The exported board includes these targets. Fill `board` in the project's `proof.json`, export it at planning time, then build, compare, repair and retest. Keep the board and evidence beside the project, outside the shipped game.
+**Build.** Complete the [originality check](originality.md) and keep the exact selected title. The exported prompts include the same names, theme, motif and story or play sequence. Keep comparison notes private. Record the [gameplay standard](gameplay.md), named requirements and predicted outcomes. The exported board includes these targets. Fill `board` in the project's `proof.json`, export it at planning time, then build, compare, repair and retest. Keep the board and evidence beside the project, outside the shipped game.
 
 For a winter setting, include the applicable [snow studies](snow.md) in the existing environment and contact prompts. Compare one route before contact, after a second pass and during changing weather. Keep camera, ground scale and exposure consistent.
 

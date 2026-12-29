@@ -35,9 +35,8 @@ try {
     if (!n) assert.deepEqual(result,replay(result.seed))
   }
   assert.equal(JSON.parse(readFileSync(history)).length,16)
-  const example = readFileSync(join(root,'references/start.md'),'utf8').split(/```json\r?\n/)[1].split('```')[0]
-  const options = JSON.parse(example)
-  writeFileSync(join(dir,'ideas.json'),example)
+  const options = ['left','right','up'].map(move=>({move,tradeoff:'Space or time',result:'Change position'}))
+  writeFileSync(join(dir,'ideas.json'),JSON.stringify(options))
   const before = readFileSync(history,'utf8')
   run(['ideas.json','--no-history'])
   assert.equal(readFileSync(history,'utf8'),before)

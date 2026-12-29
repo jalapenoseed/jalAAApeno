@@ -10,10 +10,11 @@ import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
 import {makeBoard, checkBoard, exportBoard, checkExport} from './board.mjs'
 import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from './gameplay.mjs'
+import {makeOriginality,fromDraw} from './originality.mjs'
 import {lookup} from './techniques.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=build|mechanism|fixes] [--no-narration]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--draw=draw.json] [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=build|mechanism|fixes] [--no-narration]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
@@ -33,7 +34,7 @@ function select(ids,add) {
 
 export function template(ids = [], add = [], gameOnly = false, format = 'mechanism') {
   const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
-    gameplay:makeGameplay(), board:makeBoard(), build:'', unresolved:[],
+    originality:makeOriginality(), gameplay:makeGameplay(), board:makeBoard(), build:'', unresolved:[],
     requirements:{'[name the mechanic]':{input:'',state:'',next:'',test:'',observed:''}}, play:entries(games)}
   data.modules = entries(select(ids,add), id => {
     const {systems,test,minimums,internet} = modules[id]
@@ -171,7 +172,7 @@ async function run([op,...args]) {
     return
   }
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
-    explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},
+    draw:{type:'string'},explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},
     'no-narration':{type:'boolean'},prompts:{type:'string'}
   }})
   if (positionals.length !== (op==='session' ? 3 : 1)) throw Error(usage)
@@ -181,8 +182,12 @@ async function run([op,...args]) {
     // New CLI projects use the cumulative build film. Keep the imported template API stable.
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'],v.explainer ?? 'build')
     if (v['no-narration']) for (const cut of Object.values(data.films)) cut.narration='user-opt-out'
+    if (v.draw!==undefined) {
+      data.originality = fromDraw(JSON.parse(readFileSync(v.draw,'utf8').replace(/^\uFEFF/,'')))
+      data.board.title = data.originality.title
+    }
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-    console.log('Created '+file+'. Before the board, fill gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
+    console.log('Created '+file+'. Before the board, complete originality (references/originality.md), gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
     if (data.recipes.length||data.add.length) {
       const guide = lookup({ids:data.recipes,add:data.add})
       for (const [key,comparison] of Object.entries(guide.comparisons)) console.log(key+' — '+comparison)

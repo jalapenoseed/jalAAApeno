@@ -91,9 +91,15 @@ export function checkBoard(board, final = false) {
 
 // Give each prompt the shared art direction and the identities it must match.
 // Do not infer humanoids, 3D materials, image generation or even a screen.
-function sheets(b) {
+function sheets(b,identity) {
   const names = new Map(b.assets.map(a => [a.id,a.name]))
-  const shared = [b.title,b.medium,b.style,b.scale].join('\n')
+  // The private review and rejected ideas never go to the asset team.
+  const direction = identity ? [
+    identity.names.length && 'Names — '+identity.names.join(', '),
+    'Theme — '+identity.theme, 'Motif — '+identity.motif,
+    (identity.kind==='story'?'Story':'Play')+' — '+identity.arc.join(' → ')
+  ].filter(Boolean) : []
+  const shared = [b.title,...direction,b.medium,b.style,b.scale].join('\n')
   const jobs = [{stem:'000-master',title:'Master production board',prompt:[
     shared,b.master.prompt,b.master.moment,b.master.detail,b.master.small
   ].join('\n\n')}]
@@ -134,7 +140,7 @@ export function renderBoard(board,plan) {
   }
   for (const [key,reason] of Object.entries(board.omissions))
     lines.push('- **'+key+'** — '+clean(reason))
-  for (const {title,prompt,asset:a} of sheets(board)) {
+  for (const {title,prompt,asset:a} of sheets(board,plan?.originality)) {
     lines.push('','## '+clean(title),'')
     if (a) lines.push('**Areas** '+a.areas.join(', '),'','**Owner** '+clean(a.owner),'',
       '**Source** '+clean(a.source),'','**Test** '+clean(a.test),'')
@@ -157,7 +163,7 @@ export function exportBoard(board,file,prompts,plan) {
   if (prompts !== undefined) {
     if (resolve(prompts) === path) throw Error('Choose a prompt directory separate from the board file')
     mkdirSync(prompts) // Require a new folder, never merge into another prompt set.
-    for (const {stem,prompt} of sheets(board))
+    for (const {stem,prompt} of sheets(board,plan?.originality))
       writeFileSync(join(prompts,stem+'.txt'),prompt+'\n',{flag:'wx'})
   }
   const tmp = mkdtempSync(join(dirname(path),'.board-'))

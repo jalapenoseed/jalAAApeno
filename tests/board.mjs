@@ -152,7 +152,8 @@ try {
   assert.deepEqual(names, ['000-master.txt','001-tidal-lock.txt','002-pilot-boat.txt','003-tide-pulse.txt'])
   for (const [i,asset] of [plan.master,...plan.assets].entries()) {
     const text = readFileSync(join(prompts,names[i]),'utf8')
-    for (const value of [plan.style,asset.prompt,...(asset.dependsOn ?? [])])
+    assert.ok(!text.includes(proof.originality.review))
+    for (const value of [plan.style,proof.originality.motif,proof.originality.theme,...proof.originality.arc,asset.prompt,...(asset.dependsOn ?? [])])
       assert.ok(text.includes(value), value)
   }
   writeFileSync(join(prompts,names[0]),'Keep this draft.')

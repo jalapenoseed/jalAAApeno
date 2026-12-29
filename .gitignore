@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 *.frames-*/
 local-draws.json
+.jalaaapeno/
+local-games.json
+ideas.json
+draw.json

@@ -70,9 +70,9 @@ For every countable promise, add `minimum` and `items` to its entry under `requi
     "state": "The case file gains a clue and unlocks a new question.",
     "next": "Confront the witness with the clue or verify the alibi first.",
     "minimum": 3,
-    "items": ["The stolen key", "The silent bell", "The missing keeper"],
+    "items": ["case-timing", "case-access", "case-cross-check"],
     "test": "Solve each case in a different order of discovery.",
-    "observed": "The key used sound, the bell used tide marks and the keeper required combining both. All three accepted clues out of order."
+    "observed": "The first case required ordering events, the second ruled out suspects by access and the third combined both deductions. All three accepted clues out of order."
   }
 }
 ```

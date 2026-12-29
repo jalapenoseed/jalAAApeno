@@ -1,11 +1,13 @@
 // Pick one whole design under the player's constraints. No network or dependencies.
 import { createHash, randomInt } from 'node:crypto'
-import { mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, renameSync, unlinkSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 
-// Starting points for an open brief. For constrained games pass compatible choices instead.
+import { screen, explore } from './originality.mjs'
+
+// Preserve the original option order for old seed replays and mechanic studies.
 const open = [
   ['Bank momentum','Build speed or keep a tight turning line','The approach determines which exit is reachable'],
   ['Shape a current','Divert flow to move one object at the expense of another','The downstream route changes as the water rises'],
@@ -36,48 +38,79 @@ const open = [
 const normalize = s => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
 const digest = s => createHash('sha256').update(s).digest('hex')
 const number = (s,label) => digest('jal-1/'+s+'/'+label).slice(0,8)
-function run() {
-  const {values:v,positionals} = parseArgs({allowPositionals:true, options:{
-    seed:{type:'string'}, history:{type:'string'}, 'no-history':{type:'boolean'}, help:{type:'boolean'}
-  }})
-  if (v.help) {
-    console.log('node seed.mjs [choices.json] [--seed=0..4294967295] [--history=path | --no-history]\nSupply an ordered array of {move,tradeoff,result} alternatives. See references/start.md.')
-    return
-  }
-  if (positionals.length>1 || (v.history!==undefined && (v['no-history'] || !v.history)))
-    throw Error('Use one choice file and at most one history option')
-  const choices = positionals.length ? JSON.parse(readFileSync(positionals[0],'utf8')) : open
+function moves(choices,recent) {
   if (!Array.isArray(choices) || !choices.length || choices.some(c =>
     !['move','tradeoff','result'].every(k => typeof c?.[k]==='string' && normalize(c[k]))))
     throw Error('Each option needs a move, tradeoff and result')
-  const ids = choices.map(c => digest(normalize(c.move)+'/'+normalize(c.tradeoff)))
-  if (new Set(ids).size !== ids.length) throw Error('Vary the move or tradeoff, not just the name or look')
-  const replay = v.seed!==undefined
-  if (replay && (!/^\d+$/.test(v.seed) || Number(v.seed)>0xffffffff)) throw Error('Use an unsigned 32-bit seed')
-  const path = resolve(v.history ?? join(homedir(),'.jalaaapeno','recent.json'))
-  if (positionals.length && resolve(positionals[0])===path) throw Error('Keep choice and history files separate')
-  const remember = !replay && !v['no-history']
-  let recent = []
-  if (remember) {
+  const prints = choices.map(c => digest(normalize(c.move)+'/'+normalize(c.tradeoff)))
+  if (new Set(prints).size !== prints.length) throw Error('Vary the move or tradeoff, not just the name or look')
+  if (!Array.isArray(recent) || !recent.every(k => typeof k==='string' && /^[a-f0-9]{64}$/.test(k)))
+    throw Error('Unrecognized recent choices file. Use a separate --history path')
+  const blocked = new Set(prints.flatMap((p,i)=>recent.includes(p)?[i]:[]))
+  if (blocked.size===prints.length) throw Error('All options were used recently. Write new compatible options or replay a saved seed')
+  return {prints,blocked}
+}
+
+// One writer per history. Keep the previous file intact on errors.
+function remember(path,limit,draw) {
+  mkdirSync(dirname(path), {recursive:true,mode:0o700})
+  const lock = path+'.lock'
+  try { writeFileSync(lock,'',{flag:'wx',mode:0o600}) }
+  catch (e) {
+    if (e.code==='EEXIST') throw Error('History busy. Retry after the other draw finishes: '+lock)
+    throw e
+  }
+  try {
+    let recent = []
     try { recent = JSON.parse(readFileSync(path,'utf8')) }
     catch (e) { if (e.code!=='ENOENT') throw e }
-    if (!Array.isArray(recent) || !recent.every(k => typeof k==='string' && /^[a-f0-9]{64}$/.test(k)))
-      throw Error('Unrecognized recent choices file. Use a separate --history path')
+    const {result,entry} = draw(recent)
+    writeFileSync(lock,JSON.stringify([...recent,entry].slice(-limit))+'\n',{mode:0o600})
+    renameSync(lock,path)
+    return result
+  } catch (e) {
+    unlinkSync(lock)
+    throw e
   }
-  const used = new Set(recent)
-  if (ids.every(id => used.has(id))) throw Error('All options were used recently. Write new compatible options or replay a saved seed')
-  let seed, index
-  do {
-    seed = replay ? Number(v.seed) : randomInt(0x100000000)
-    index = parseInt(number(seed,'choice'),16) % choices.length
-  } while (used.has(ids[index]))
-  if (remember) {
-    mkdirSync(dirname(path), {recursive:true})
-    const temp = path+'.'+process.pid+'.tmp'
-    writeFileSync(temp, JSON.stringify([...recent,ids[index]].slice(-16))+'\n',{flag:'wx',mode:0o600})
-    renameSync(temp,path)
+}
+
+function run() {
+  const {values:v,positionals} = parseArgs({allowPositionals:true, options:{
+    explore:{type:'boolean'}, game:{type:'boolean'}, seed:{type:'string'}, history:{type:'string'}, 'no-history':{type:'boolean'}, help:{type:'boolean'}
+  }})
+  if (v.help) {
+    console.log('node seed.mjs --explore\nnode seed.mjs --game ideas.json [--seed=0..4294967295] [--history=path | --no-history]\nFor a new game supply three complete choices. See references/originality.md.\nLegacy move study or replay: node seed.mjs [moves.json] [same options without --game]')
+    return
   }
-  const streams = Object.fromEntries(['layout','encounters','detail'].map(k => [k,parseInt(number(seed,k),16)]))
-  console.log(JSON.stringify({version:1,seed,streams,choice:index+1,selected:choices[index]},null,2))
+  if (v.explore) {
+    if (positionals.length || Object.keys(v).length!==1) throw Error('Run --explore on its own before writing ideas')
+    return console.log(JSON.stringify(explore(randomInt),null,2))
+  }
+  if (positionals.length>1 || (v.history!==undefined && (v['no-history'] || !v.history)))
+    throw Error('Use one choice file and at most one history option')
+  if (v.game && !positionals.length) throw Error('--game needs an ideas file. See references/originality.md.')
+  const replay = v.seed!==undefined
+  if (replay && (!/^\d+$/.test(v.seed) || Number(v.seed)>0xffffffff)) throw Error('Use an unsigned 32-bit seed')
+  const input = positionals.length ? JSON.parse(readFileSync(positionals[0],'utf8').replace(/^\uFEFF/,'')) : open
+  const game = v.game || input?.choices!==undefined
+  if (!game && !replay) console.error('Move study only. For new games use seed.mjs --game ideas.json to check names, themes and arcs.')
+  const path = resolve(v.history ?? join(homedir(),'.jalaaapeno',game?'games.json':'recent.json'))
+  if (positionals.length && resolve(positionals[0])===path) throw Error('Keep choice and history files separate')
+  function draw(recent) {
+    const {prints,blocked} = game ? screen(input,recent) : moves(input,recent)
+    const choices = game ? input.choices : input
+    // Index the original ordered list so a saved seed replays without history.
+    let seed,index
+    do {
+      seed = replay ? Number(v.seed) : randomInt(0x100000000)
+      index = parseInt(number(seed,'choice'),16) % choices.length
+      if (replay && blocked.has(index)) throw Error('That seed selects an explicitly excluded idea. Restore the original input for replay.')
+    } while (blocked.has(index))
+    const streams = Object.fromEntries(['layout','encounters','detail'].map(k => [k,parseInt(number(seed,k),16)]))
+    const result = {version:game?2:1,seed,streams,choice:index+1,selected:choices[index]}
+    return {result,entry:prints[index]}
+  }
+  const result = replay || v['no-history'] ? draw([]).result : remember(path,game?64:16,draw)
+  console.log(JSON.stringify(result,null,2))
 }
 try { run() } catch (e) { console.error(e.message); process.exitCode=1 }

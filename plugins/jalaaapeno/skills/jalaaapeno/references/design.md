@@ -9,6 +9,7 @@ Keep only sections that serve this game. For every one-shot, plan the [full-game
 One sentence a stranger would repeat.
 Fixed answers, image traits and exclusions · defaults chosen by the builder
 Design seed, selected rule and version · private record of ordered options and runtime streams
+Chosen title and names · theme and how it changes play · story or form of play
 Benchmark and observable standard · what the player controls and what runs automatically
 Engine, renderer, simulation and a playable test for the chosen medium
 Each essential input → changed state → next decision · rejection test
@@ -31,8 +32,9 @@ interaction with another system, failure case, repeatable test and observed resu
 What persists and resets. For online play, record join, contest, reconnect and rematch.
 Compare matched runs for graphics, animation, sound and frame time. Repair and retest.
 
-## Story
-What happened here before. What the player wants. What it costs. The last picture.
+## Story or form of play
+For a story, trace the cause, player choice and resulting change in stakes or relationships.
+Without a story, describe how a tactic, skill, discovery or creation develops. Skip unused lore, cast and places.
 ## Lore
 Use only what explains a choice, place or relationship. Let the environment show it.
 ## Cast
