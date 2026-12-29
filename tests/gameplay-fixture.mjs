@@ -17,6 +17,14 @@ export function planGame(data) {
     carry:'The destination pier determines whether to retry or unload.',
     rejectIf:'A slow crossing always clears the gate.',
     deliveryReason:data.delivery === 'both' ? 'Default paired films.' : 'Requested game-only fixture.',
+    study:{
+      technique:'custom', term:'Time window', requirement:'tide',
+      reference:'A three-step crossing timetable in a paper prototype.',
+      feature:'The countdown remains visible before a choice.',
+      parameter:'Ticks until closure minus the cost of crossing.',
+      feedback:'The terminal prints the remaining time and which pier is available.',
+      comparison:'At flood, compare slow and fast departures and the next available command.'
+    },
     route:{
       intent:'nonvisual', engine:'Node.js', renderer:'Terminal text', simulation:'logical',
       reason:'Travel and gate closing are discrete events.',
@@ -63,6 +71,7 @@ ${crossing}
 console.log(crossing(process.argv[2], process.argv[3] || 'idle'))`)
     const run = await makeSession(data,dir,stage,build)
     Object.assign(run, {
+      study:{repeat:'The gate closes before arrival at B.',adapt:'Arrival enables unloading at B.',decision:'Keep the remaining ticks visible before departure.'},
       source:'replay', platform:'Node.js', setup:'Begin each run at pier A during ebb.',
       changed:'Flood shortens the crossing window from three ticks to one.',
       probe:'Check the destination pier and allowed follow-up.',

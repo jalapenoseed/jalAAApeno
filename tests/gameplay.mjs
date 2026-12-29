@@ -64,6 +64,13 @@ try {
     put(g.final,example)
   }
   await reject(t=>delete t.gameplay,/Missing gameplay/)
+  await reject(t=>delete t.gameplay.study,/study.technique/)
+  await reject(t=>t.gameplay.study.technique='invalid',/technique ID/)
+  await reject(t=>t.gameplay.study.requirement='missing',/named requirement/)
+  await reject(t=>t.gameplay.study.reference='A different tide sequence',/Plan changed/)
+  await reject((t,r)=>delete r.study,/study.repeat/)
+  await reject((t,r)=>r.study.adapt=r.study.repeat,/distinct cues/)
+  await reject((t,r)=>r.study.decision='pending',/study.decision/)
   await reject(t=>t.gameplay.route.intent='immersive-3d',/spatial-3d/)
   for (const field of ['playerControl','benchmark','standard','carry','rejectIf','automatic','deliveryReason'])
     await reject(t=>t.gameplay[field]='TBD',new RegExp(field))
@@ -141,7 +148,7 @@ try {
       run(false,'session',proof,stage,build)
       const file=gp[stage],session=get(file)
       assert.deepEqual(session,await makeSession(record,dir,stage,build))
-      Object.assign(session,{source:'observed',platform:'test fixture',setup:'At ebb',changed:'At flood',review:'Compare travel rates',probe:'Gate contacts the prow',verdict:'ready',attempts:structuredClone(example.attempts)})
+      Object.assign(session,{source:'observed',platform:'test fixture',setup:'At ebb',changed:'At flood',review:'Compare travel rates',probe:'Gate contacts the prow',verdict:'ready',study:structuredClone(example.study),attempts:structuredClone(example.attempts)})
       if (!spatial) {
         assert.equal(session.routine,undefined)
         for (const row of Object.values(session.attempts)) delete row.metGoal

@@ -4,6 +4,18 @@ Start with the [player promise](full-game.md). A **module** groups related playe
 
 ## Choose a starting point
 
+The [mechanics guide](techniques.md) has an interaction benchmark for every recipe and techniques for all systems. Ask for only what fits. After initialization inspect the suggested IDs with `node <skill>/scripts/techniques.mjs --recipe=ID`. For hybrids, pass the same comma-separated recipes and extra modules you used to initialize the record. For original work, use a term search or choose a custom study.
+
+| Play | Additional recipe IDs | What to follow beyond the first input |
+|---|---|---|
+| Flight and movement | `flight-sim`, `downhill`, `grappling`, `time-trial` | Airspeed, surface grip, tension and checkpoint time through recovery |
+| Sports and physical play | `team-sport`, `baseball`, `pinball`, `marble-run` | A change of possession, signed contact error, moving contact and the resting position |
+| Combat and command | `beat-em-up`, `base-defense`, `swarm-tactics`, `escort` | A counter, a breach, broken formation or exposed objective and the responding action |
+| Social and logistical play | `social-rpg`, `card-table`, `time-management`, `delivery` | Stored trust, turn ownership, queue pressure and the reserve for the next job |
+| Construction puzzles | `precision-puzzle` | Effect of a small placement change on the chain of downstream states |
+
+The systems `flight`, `terrain`, `tether`, `possession`, `waves`, `recovery`, `perception` and `service` each add their own matched trial. Use `--modules` for individual systems. Add `coop` and the appropriate local or online systems separately when the brief calls for friends to participate.
+
 Substitute the installed skill directory for `<skill>`. List the current choices from [the catalog](../scripts/modules.mjs), then run **one** initialization command in the game directory. Use a fresh path for each plan.
 
 ```sh

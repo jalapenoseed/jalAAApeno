@@ -6,6 +6,8 @@ Pick a comparable commercial game, a player-supplied reference or an established
 
 Make each system essential to that promise a [requirement](modules.md). Set the expected result before play. Save a common start, try the obvious input, change one condition and retry the same input. Then use a cue available to the player to change the approach. Follow the result through the **next decision**. Record the [matched trials](depth.md) at first playable and repeat them in the delivered build.
 
+Use [genre comparisons](techniques.md) for additional starting points. Describe the relevant behavior without carrying any game name, art or private reference into reusable instructions.
+
 ## Two sports examples
 
 ### Bass tournament

@@ -3,6 +3,14 @@ const general = {
   signature: ['In the changed condition, repeat the baseline input and then adapt. Compare the gameplay state that shapes the next action.'],
 }
 const byModule = {
+  flight: ['Cross the same ridge after a shallow dive and a pull-up. Compare the remaining vertical clearance.'],
+  terrain: ['Change only surface resistance. Compare speed at the next turn or the point of rest.'],
+  tether: ['Release at two points of a swing or pull. Compare the next reachable position or remaining tension.'],
+  possession: ['Play through the same passing lane before and after a defender enters it. Compare who gets the next touch.'],
+  waves: ['Block the preferred path or change a defense. Compare the route or time at first contact.'],
+  recovery: ['Vary the last safe checkpoint reached before failure and compare the first legal recovery action or position.'],
+  perception: ['Traverse the same route quietly and noisily behind cover. Compare the first investigation target or alert state.'],
+  service: ['Change dispatch order with identical arrivals. Compare late orders, wasted inputs or the next free station.'],
   sport: ['Replay the same opportunity. Change execution alone and compare the next playable position, possession or recovery.'],
   casting: ['From the same starting position vary the cast angle. Compare the first part of the retrieve that clears or catches cover.'],
   retrieve: ['Land in the same water. Vary only retrieve speed and compare time in the feeding zone or contact with structure.'],

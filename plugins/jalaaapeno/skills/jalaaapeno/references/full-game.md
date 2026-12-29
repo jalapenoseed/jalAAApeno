@@ -33,7 +33,7 @@ Use these examples as starting points. Mix only the parts that fit. For each con
 
 ## Example defaults for a competitive arcade FPS
 
-Use these minimums for a full team arena shooter in the Hot Tag vein unless the brief overrides them. Include the [five arena checks](depth.md#arena-shooter-acceptance) in both prompts and builds. Keep a solo campaign, a precision duel or a tiny range within its own brief. Use original settings, assets and names.
+Use these minimums for a full team arena shooter unless the brief overrides them. Include the [five arena checks](depth.md#arena-shooter-acceptance) in both prompts and builds. Keep a solo campaign, a precision duel or a tiny range within its own brief. Use original settings, assets and names.
 
 | Build in the first delivery | Prove in play |
 |---|---|

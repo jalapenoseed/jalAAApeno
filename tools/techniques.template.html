@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Mechanics &amp; polish · jalAAApeno</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#192823;background:#f7f6ef;font:16px/1.5 system-ui,sans-serif;--green:#195943;--muted:#526158;--rule:#d2d6cb}
+main,header,footer{max-width:1200px;margin:auto;padding:0 clamp(18px,4vw,56px)}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-block:19px;border-bottom:1px solid var(--rule);font-size:15px}
+header strong{font-size:19px;letter-spacing:-.8px}header i{color:#b04520;font-style:normal}
+small,.cap,label,h3{font:700 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.3px;color:var(--green)}
+.hero{display:grid;grid-template-columns:1fr 1.03fr;align-items:center;gap:5%;padding:35px 0 26px}
+h1,h2,.number{font-family:Georgia,serif;font-weight:400;line-height:1.03;letter-spacing:-.045em}
+h1{font-size:clamp(48px,6.5vw,88px);margin:14px 0 23px}h1 em{color:var(--green)}
+.intro{max-width:39ch;font-size:18px;color:#36443f}
+.stats{display:flex;gap:22px;margin-top:24px}.number{display:block;font-size:31px}.stats span{font-size:14px;color:var(--muted)}
+.plates{display:grid;gap:4px;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b8c2b8;border-radius:5px;background:#fffefa;padding:10px 12px;min-width:0}
+button,summary,select{cursor:pointer}button:hover,summary:hover{color:var(--green);background:#ecf1e9}
+button:focus-visible,summary:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #d57129;outline-offset:3px}
+.plates button{aspect-ratio:1;position:relative;display:flex;align-items:flex-end;padding:0;border:0;border-radius:3px;background:#365342 url("studies.webp") no-repeat;background-size:300% 200%;color:white}
+.plates button[aria-pressed=true]{outline:4px solid #e9ae4b;outline-offset:-4px}
+.plates b{width:100%;background:linear-gradient(transparent,#101916df);padding:28px 8px 8px;text-align:left;font-weight:600;font-size:14px}
+#note{color:var(--muted);font-size:14px;min-height:3em}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;padding:20px 0;border-block:1px solid var(--rule)}
+input,select{display:block;width:100%;margin-top:6px;font:16px/1.5 system-ui,sans-serif;letter-spacing:0;text-transform:none;min-height:46px}
+.filters button{background:var(--green);color:white;border:0;min-height:46px}
+#compare{padding:17px 20px;background:#e7ece1;border-left:4px solid var(--green);margin-top:20px}
+.line{margin:20px 0}.line small{color:#485b52}
+summary{display:flex;gap:18px;align-items:center;padding:23px 16px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:27px;margin-left:auto;color:var(--green)}details[open]>summary:after{content:"−"}
+details{border-top:1px solid var(--rule)}
+details[open]{background:white;border:1px solid var(--rule);border-radius:6px;margin-bottom:18px}
+h2{font-size:clamp(24px,3vw,34px);margin:0 0 6px}
+.code{font:13px ui-monospace,monospace;color:var(--muted)}
+summary .index{color:#a44a21;min-width:23px}
+.content{padding:0 26px 24px;display:grid;grid-template-columns:1fr .83fr;gap:25px}
+.question{margin:0;color:var(--green);font-size:19px;font-weight:600}
+h3{margin:16px 0 3px}p,dl{margin:0}dt{font-weight:650;color:#253c32}dd{margin:1px 0 12px;color:#45584f}
+aside{background:#f4f5ee;padding:17px 20px;align-self:start;border-radius:4px}
+aside h3{margin-top:0;margin-bottom:12px}
+textarea{width:100%;min-height:220px;margin-top:8px;font-size:14px;resize:vertical}
+a{color:var(--green)}footer{color:var(--muted);font-size:14px;padding-block:22px 45px;border-top:1px solid var(--rule)}
+@media(max-width:740px){.hero,.content{grid-template-columns:1fr;gap:20px}.hero{padding:22px 0 12px}.intro{font-size:16px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:span 2}.filters label:nth-child(3){grid-row:3}.filters button{grid-row:3;grid-column:2}.filters label:nth-child(2){grid-column:span 2}
+h1{font-size:48px;margin:8px 0 12px}h1 br{display:none}.stats{margin-top:12px;gap:16px}.number{font-size:23px}.plates b{font-size:12px;padding-inline:5px}
+summary{padding:16px 8px;gap:8px}.content{padding:0 14px 16px}.index{display:none}.code{font-size:12px}footer{display:block}footer a{display:block;margin-top:8px}}
+</style>
+<header><strong>jal<i>AAA</i>peno</strong><small>Design reference &nbsp; / &nbsp; 01</small></header>
+<main>
+<section class="hero">
+<div><div class="cap">Field guide &nbsp;·&nbsp; Game design</div>
+<h1>Mechanics<br> <em>&amp; polish</em></h1>
+<p class="intro">Start with a move. Find the rule behind it, the cue a player can read and a test that shows why it matters.</p>
+<div class="stats" id="stats"></div></div>
+<div><div class="plates" id="plates" aria-label="Filter by visual study"></div><p id="note" aria-live="polite"></p></div>
+</section>
+<section class="filters">
+<label>Find a technique<input type="search" id="q" placeholder="Try slack, edge angle or input latency"></label>
+<label>Genre<select id="genre"><option value="">All recipes</option></select></label>
+<label>System<select id="system"><option value="">All systems</option></select></label>
+<button type="button" id="clear">Reset</button>
+</section>
+<div id="compare" hidden></div>
+<div class="line"><strong id="count" role="status"></strong><small>Open a technique</small></div>
+<section id="results" aria-label="Techniques"></section>
+<noscript>Enable JavaScript to filter the guide, or read techniques.json directly.</noscript>
+</main>
+<footer><span>Original generated studies for visual direction. Verify movement and timing in play.</span><a href="graphics.html">Graphics field guide ↗</a></footer>
+<script type="application/json" id="catalog">@CATALOG@</script>
+<script>
+const el=id=>document.getElementById(id)
+const {cards,benchmarks,terms,plates,modulePicks}=JSON.parse(el('catalog').textContent)
+const add=(parent,tag,text,css)=>{
+ const n=document.createElement(tag)
+ if(text!=null)n.textContent=text
+ if(css)n.className=css
+ parent.append(n)
+ return n
+}
+const tidy=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const help='Select an image to explore its techniques. Select it again to clear that filter.'
+const genres=Object.keys(benchmarks).sort()
+const systems=[...new Set(cards.flatMap(c=>c.modules))].sort()
+for(const [name,items] of [['genre',genres],['system',systems]])for(const item of items)
+ el(name).add(new Option(item.replaceAll('-',' '),item))
+for(const [n,label] of [[genres.length,'recipes'],[cards.length,'techniques'],[Object.keys(terms).length,'terms']]){
+ const item=add(el('stats'),'div')
+ add(item,'div',n,'number')
+ add(item,'span',label)
+}
+let active=null
+function reset(){
+ for(const id of ['q','genre','system'])el(id).value=''
+ active=null
+}
+plates.forEach((p,i)=>{
+ const b=add(el('plates'),'button')
+ add(b,'b',p.title)
+ b.style.backgroundPosition=(i%3*50)+'% '+(i<3?0:100)+'%'
+ b.onclick=()=>{const next=active===p?null:p;reset();active=next;render()}
+})
+function show(c,open){
+ const box=add(el('results'),'details')
+ const head=add(box,'summary')
+ add(head,'small',String(cards.indexOf(c)+1).padStart(2,'0'),'index')
+ const title=add(head,'div')
+ add(title,'h2',c.title)
+ add(title,'div',c.modules.join(' · '),'code')
+ box.open=open
+ const body=add(box,'div',null,'content')
+ const left=add(body,'div')
+ add(left,'p',c.cue,'question')
+ for(const [label,key] of [['Mechanic','rule'],['Feedback','feel'],['Reference to collect','study'],['Playtest','test']]){
+  add(left,'h3',label)
+  add(left,'p',c[key])
+ }
+ const aside=add(body,'aside')
+ add(aside,'h3','Vocabulary')
+ const dl=add(aside,'dl')
+ for(const t of c.terms){add(dl,'dt',t);add(dl,'dd',terms[t])}
+ add(aside,'p','ID · '+c.id,'code')
+ const toggle=add(aside,'button','Select prompt')
+ toggle.style.marginTop='15px'
+ const prompt=add(aside,'textarea')
+ prompt.setAttribute('aria-label',c.title+' prompt')
+ prompt.hidden=prompt.readOnly=true
+ prompt.value=['Adapt '+c.title+' ('+c.id+') to the brief. '+c.cue,c.rule,c.feel,c.study,c.test,'Identify a named requirement, observable reference feature, control parameter and player cue. Compare the prototype and final build through normal controls. Report what you actually observed.'].join('\n\n')
+ toggle.onclick=()=>{prompt.hidden=false;prompt.focus();prompt.select()}
+}
+function render(){
+ const recipe=benchmarks[el('genre').value],system=el('system').value
+ const words=tidy(el('q').value).split(' ')
+ el('results').replaceChildren()
+ el('note').textContent=active?active.note:help
+ Array.from(el('plates').children).forEach((n,i)=>n.setAttribute('aria-pressed',String(plates[i]===active)))
+ el('compare').hidden=!recipe
+ el('compare').textContent=recipe?.compare||''
+ const picks=active?.picks||recipe?.picks
+ let rows=cards.filter(c=>(!picks||picks.includes(c.id))&&(!system||c.modules.includes(system)))
+ .filter(c=>{
+   const full=tidy([c.title,c.id,...c.modules,...c.terms,...c.terms.map(t=>terms[t]),c.rule,c.cue,c.study,c.feel,c.test].join(' '))
+   return words.every(w=>full.includes(w))
+ })
+ if(system&&!picks)rows.sort((a,b)=>Number(b.id===modulePicks[system])-Number(a.id===modulePicks[system]))
+ if(picks)rows.sort((a,b)=>picks.indexOf(a.id)-picks.indexOf(b.id))
+ el('count').textContent=rows.length+' '+(rows.length===1?'technique':'techniques')
+ if(!rows.length)add(el('results'),'p','No match. Clear a filter or try a broader action.')
+ rows.forEach((c,i)=>show(c,i===0))
+}
+el('clear').onclick=()=>{reset();render();el('q').focus()}
+el('q').oninput=render
+el('genre').onchange=()=>{active=null;render()}
+el('system').onchange=render
+render()
+</script>
+</html>

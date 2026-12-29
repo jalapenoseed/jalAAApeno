@@ -1,6 +1,6 @@
 # Portrait trailers
 
-Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short Low Water and stack examples demonstrate the encoder. Replace them with game-specific captures for both films. Start [saving production takes](checkpoints.md) while building. A making-of should let someone see how a rough version became playable, including the layers, controls or rules underneath the final image.
+Use [launch films](launch-films.md) for scripts, audience, runtimes and voice direction. Use [trailer direction](trailer.md) to choose shots. The short adventure and stack examples demonstrate the encoder. Replace them with game-specific captures for both films. Start [saving production takes](checkpoints.md) while building. A making-of should let someone see how a rough version became playable, including the layers, controls or rules underneath the final image.
 
 Keep the lower **35%** clear of every added word, including subtitles, feature labels, calls to action and end cards. Leave the top **15%**, left **8%** and right **20%** free too. These are conservative project margins for phone overlays. Check the actual upload preview when available. Platform controls, caption settings and crops vary.
 
@@ -12,7 +12,7 @@ Frame the main action just below the main caption, away from right-side controls
 
 ## Shoot
 
-In `assets/films.js` the Low Water trailer matches a lock to its key, plays through an actual pickup and fight, then returns to the carrier. Only the making-of stages actors for breakdowns. Replace the example with the new game's route. Record normal inputs with original rules, camera and timing. Keep goals, danger and the visible result in frame.
+In `assets/films.js` the sample trailer matches a lock to its key, plays through an actual pickup and fight, then returns to the carrier. Only the making-of stages actors for breakdowns. Replace the example with the new game's route. Record normal inputs with original rules, camera and timing. Keep goals, danger and the visible result in frame.
 
 **Player takes.** Mark ordinary play in both plans `gameplay: true`. On the unbroken payoff shot, check the starting condition in `start(G)` and return true from a synchronous `verify(G)` only if the live result occurred. It runs before `end(G)`, including on the last shot. Keep scripted poses, custom cameras, retiming and state edits outside gameplay. Set `hud: true` to retain essential cues such as a score, a limited resource or a dialogue choice. Confirm the capture inputs actually exercise both sides of a decision. Standalone adapters control their own UI and cameras.
 

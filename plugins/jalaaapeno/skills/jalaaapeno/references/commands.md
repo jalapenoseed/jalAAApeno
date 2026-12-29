@@ -4,6 +4,8 @@ Treat these as ordinary requests, including case changes, misspellings and synon
 
 ## Plan, run and check
 
+- **MECHANICS / GENRES / VOCAB** — use the [reference guide](techniques.md). Search by term, recipe or system. For a lookup, explain the move, state variable, feedback, reference view and test. For a build, connect the selected technique to the board and both play sessions.
+
 - **QA / DEPTH** - use [matched trials](depth.md) on the actual build. Identify the most obvious thing a player expects to work. Test both the normal input and an alternate, then compare the player's next choice. For a review give the failure, repro and proposed fix. For a build repair it and rerun both trials.
 
 - **START / NEW GAME** — use [Start a game](start.md) once. Keep the answers and reference traits fixed. **SURPRISE ME** skips questions. **REROLL** changes open choices with a fresh seed. **REPLAY SEED** restores the saved options and seed. Keep game progress separate.

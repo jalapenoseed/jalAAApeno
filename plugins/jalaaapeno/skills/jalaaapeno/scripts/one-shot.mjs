@@ -9,6 +9,7 @@ import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
 import {makeBoard, checkBoard, exportBoard, checkExport} from './board.mjs'
 import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from './gameplay.mjs'
+import {lookup} from './techniques.mjs'
 import {parseArgs} from 'node:util'
 
 const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
@@ -165,6 +166,12 @@ async function run([op,...args]) {
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
     console.log('Created '+file+'. Before the board, fill gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
+    if (data.recipes.length||data.add.length) {
+      const guide = lookup({ids:data.recipes,add:data.add})
+      for (const [key,comparison] of Object.entries(guide.comparisons)) console.log(key+' — '+comparison)
+      console.log('Study candidates: '+guide.cards.map(c=>c.id).join(', '))
+    }
+    console.log('Use scripts/techniques.mjs to inspect candidates or define a custom technique. Link gameplay.study to a requirement. Compare the cue in both sessions.')
     if (data.films) {
       console.log('Plan a 20-30s cinematic commercial with real gameplay. The entire export must fit in 30s.')
       console.log('For the 60-90s creator story, save the prompt and intercut gameplay with the build. Use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification before replacing each stage. See references/launch-films.md.')

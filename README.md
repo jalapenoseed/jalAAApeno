@@ -16,7 +16,26 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.13.0
+## Version 0.14.0
+
+**What should a player notice just before making a different move?** A taut line bends around a post. A ball leaves the fingertips. A loaded wheel throws spray until it lifts. Turn that observation into a game rule, a cue and a comparison the player can repeat.
+
+[![Six original studies of contact, release, tension, flow, material wear and route visibility](plugins/jalaaapeno/skills/jalaaapeno/references/studies.webp)](plugins/jalaaapeno/skills/jalaaapeno/references/techniques.md)
+
+- **Choose a move.** The [mechanics and polish guide](plugins/jalaaapeno/skills/jalaaapeno/references/techniques.md) connects 50 genre recipes and 64 systems with 72 techniques and 252 defined terms. Each technique includes a player decision, implementation rule, feedback, a reference to collect and a playtest. The [original studies](plugins/jalaaapeno/skills/jalaaapeno/references/techniques.md#six-visual-studies) show what to look for in a picture.
+- **Try the offline guide.** [Download the skill](jalaaapeno.zip), extract the folder and open `jalaaapeno/references/techniques.html`. Pick an image or filter by recipe, system or term. Open a technique and select a prompt for your project.
+- **Use it in a one-shot.** Initialization suggests techniques. Choose one that fits or define your own. Link the reference to a requirement on the board. Record what changed for the player in both the first playable and the packaged build. A prompt-only handoff includes the study and test. The same process works with a sequence of sounds, written choices or tabletop pieces.
+
+```sh
+S=plugins/jalaaapeno/skills/jalaaapeno
+node "$S/scripts/techniques.mjs" --recipe=downhill
+node "$S/scripts/techniques.mjs" --recipe=base-defense --modules=coop,command
+node "$S/scripts/techniques.mjs" "input latency"
+```
+
+**Upgrading?** Keep the old record. [Initialize a fresh one](#plan-and-check-a-one-shot), transfer the plan, complete the [study](plugins/jalaaapeno/skills/jalaaapeno/references/techniques.md#worked-example), export the board and retest both builds. Existing project assets stay in place.
+
+### From 0.13.0
 
 **Can one routine solve the game?** Before building a whole lake, play one cove. Cast into the same pocket from two angles. One line clears the stump. The other wraps around it. Can you see why, steer free and decide whether the fish is still worth chasing?
 
@@ -26,7 +45,7 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 2. **Test the first playable.** Predict what happens when a cue changes. Compare each fixed tactic with a player who responds. For creative play, show two intentions with different consequences. Stop, fix and replay a shallow encounter before expanding or cutting the trailer.
 3. **Repeat on the package.** The checker links both play sessions to the plan and actual build files. It catches missing evidence, changed predictions, stale builds and dominant routines in the reported tests. Play the game to judge quality and verify the reports.
 
-Use the new `fishing` and `golf` recipes or choose from [33 recipes and 56 systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Add `tournament` wherever the field matters. The [genre examples](plugins/jalaaapeno/skills/jalaaapeno/references/genre-tests.md) cover sports, action, strategy, creative tools, branching stories and more.
+Use the new `fishing` and `golf` recipes or choose from [50 recipes and 64 systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Add `tournament` wherever the field matters. The [genre examples](plugins/jalaaapeno/skills/jalaaapeno/references/genre-tests.md) cover sports, action, strategy, creative tools, branching stories and more.
 
 **Upgrading an older project?** Start a [new record](#plan-and-check-a-one-shot) at a fresh path. Carry over verified evidence, fill the gameplay plan and run the two play sessions. Keep the original record. [Download the updated skill](jalaaapeno.zip).
 
@@ -74,7 +93,7 @@ Existing projects can generate a fresh record at a new path and transfer their v
 
 ### From 0.8.0
 
-![Five looks of the drawn kit, from the game BRAD: Best of Three](previews/drawn.jpg)
+![Five looks of the drawn kit](previews/drawn.jpg)
 
 - **One still camera.** From above or behind the shoulder. It stands well back and never turns by itself. Walls and roofs in the way are cut away.
 - **Three touch buttons.** One corner, left or right hand. The [screen guide](plugins/jalaaapeno/skills/jalaaapeno/references/screen.md) has the numbers and the tests.
@@ -87,7 +106,7 @@ Existing projects can generate a fresh record at a new path and transfer their v
 A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
 
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
-- **Mix genres or invent one.** Start with [33 recipes and 56 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
+- **Mix genres or invent one.** Start with [50 recipes and 64 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
 - **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a game commercial of up to 30 seconds and a 60–90 second creator walkthrough. Both default to narrated 9:16 video with separate scripts and shots.
 
@@ -98,7 +117,8 @@ Run from your game directory with Node 22.12+ and set `S` to the installed skill
 ```sh
 node "$S/scripts/one-shot.mjs" list
 node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
-# Fill gameplay, named requirements, trial predictions and board before implementation.
+node "$S/scripts/techniques.mjs" --recipe=mystery --modules=vehicles
+# Fill gameplay including study, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
 # Once you have recorded the rough crossing, save it before adding the art.
 node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
@@ -119,7 +139,7 @@ Use the [session instructions](plugins/jalaaapeno/skills/jalaaapeno/references/g
 
 - **One coherent game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) tests a passive attempt, a mistake and a skilled variation on the same encounter. Every mode changes the next decision. Prompts carry these tests to the next builder.
 - **Models that hold up in motion.** [Finish a playable scene](plugins/jalaaapeno/skills/jalaaapeno/references/art-direction.md) before expanding. Compare the best available assets, scale, expression, contact, lighting and material response against the target from the play camera and the closest shot.
-- **Readable gameplay trailers.** [Direct a complete action](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) before editing the spectacle. The Low Water example now matches a modeled lock and key, then follows ten uninterrupted seconds of player input. [Capture](plugins/jalaaapeno/skills/jalaaapeno/references/shorts.md) supports clean previews, synchronized kit effects, gameplay state checks and a supplied final mix.
+- **Readable gameplay trailers.** [Direct a complete action](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) before editing the spectacle. The browser example now matches a modeled lock and key, then follows ten uninterrupted seconds of player input. [Capture](plugins/jalaaapeno/skills/jalaaapeno/references/shorts.md) supports clean previews, synchronized kit effects, gameplay state checks and a supplied final mix.
 
 ## Included tools
 
@@ -188,11 +208,11 @@ The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. Wi
 
 See the [game commands](plugins/jalaaapeno/skills/jalaaapeno/references/commands.md) for PREP, SWARM, BOSS, LOOP, CRITIC and the individual art, gameplay and performance checks.
 
-## Play Low Water
+## Play the browser sample
 
-[![BRAD and Low Water, two games made with jalAAApeno](previews/jalaaapeno-trailer.gif)](previews/jalaaapeno-trailer.mp4)
+[![Two examples from the included kits](previews/jalaaapeno-trailer.gif)](previews/jalaaapeno-trailer.mp4)
 
-[Watch the earlier 32-second showcase with sound](previews/jalaaapeno-trailer.mp4). It shows BRAD and a previous build of Low Water. Run the current [capture example](tests/README.md#game-and-capture) to see the revised route.
+[Watch the earlier 32-second showcase with sound](previews/jalaaapeno-trailer.mp4). Run the current [capture example](tests/README.md#game-and-capture) to see the revised route.
 
 The included browser game features a flooded valley, two interiors, modular characters, combat, loot, dialogue, a quest and saves.
 
@@ -207,7 +227,7 @@ Use WASD to move, F to attack, Space to jump, C to dodge, E to interact and F2 f
 
 ![Dialogue, interior, combat and bodycam](previews/game.jpg)
 
-![Low Water shots with the new caption placement](previews/shorts.jpg)
+![Sample shots with the new caption placement](previews/shorts.jpg)
 
 [Original sample trailer with sound](previews/trailer.mp4) · [Original making-of frames](previews/making-of.jpg). These archived previews predate the updated Shorts layout.
 
@@ -215,7 +235,7 @@ Use WASD to move, F to attack, Space to jump, C to dodge, E to interact and F2 f
 
 The browser adventure is ready to run. The native targets include starter code and integration instructions. They still require their engines, projects, scene setup and platform tests. Asset Forge and Blender are optional external tools. Material packing uses Python with NumPy and Pillow. The AI or an artist creates the input maps. The packer converts and checks them. A generated volume needs inspection for hidden cavities and alignment. The Blender fixture exercises a small rig. Test each production character and clip in the target game. Real GPU and phone performance are unmeasured.
 
-To rebuild the offline viewer and upload, run `python3 tools/package.py` from the repository root. Use `python3 tools/package.py --check` to verify the viewer and ZIP against their sources. The packaging allowlist excludes generated media, research inputs, tests and repository previews.
+To rebuild the offline viewers and upload, run `python3 tools/package.py` from the repository root. Use `python3 tools/package.py --check` to verify both viewers and the ZIP against their sources. The allowlist includes one original reference sheet with a checked digest. Private inputs, test files and preview media stay outside the ZIP.
 
 ## License
 

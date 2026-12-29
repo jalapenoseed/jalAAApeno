@@ -2,6 +2,7 @@
 // The generated board reflects targets only. Evidence belongs to the finished run.
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {dirname, join, resolve} from 'node:path'
+import {studyFields} from './techniques.mjs'
 
 export const areas = ['subjects','spaces','parts','motion','materials','interface','effects']
 const stages = ['planned','referenced','built','integrated','verified']
@@ -120,6 +121,9 @@ export function renderBoard(board,plan) {
     row('repeat and adapt',JSON.stringify(plan.trials?.signature?.expected))
     if (plan.trials?.connection) row('connection',plan.trials.connection.question)
     for (const name of ['intent','engine','renderer','simulation','reason','probe']) row(name,g.route?.[name])
+    lines.push('','## Reference study','')
+    for (const name of studyFields) row(name,g.study?.[name])
+    if (g.study?.technique==='custom') row('term',g.study.term)
     lines.push('','## Required interactions','')
     for (const [name,r] of Object.entries(plan.requirements ?? {})) {
       lines.push('### '+clean(name),'')

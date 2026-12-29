@@ -1,0 +1,2215 @@
+{
+  "benchmarks": {
+    "platformer": {
+      "compare": "Compare an edge jump taken just before landing with the same input after a late step.",
+      "picks": [
+        "jump-buffer",
+        "stride-phase"
+      ]
+    },
+    "adventure": {
+      "compare": "Compare finding a way back by silhouette with returning after a doorway has changed.",
+      "picks": [
+        "route-reading",
+        "contextual-affordances",
+        "sprite-pivot"
+      ]
+    },
+    "metroidvania": {
+      "compare": "Revisit a familiar fork after earning a move. Check whether an old shortcut gains a second use.",
+      "picks": [
+        "route-validity",
+        "route-reading"
+      ]
+    },
+    "racing": {
+      "compare": "Contrast a late apex with a fast entry and follow both through the next straight.",
+      "picks": [
+        "drift",
+        "split-comparison"
+      ]
+    },
+    "sport": {
+      "compare": "Compare two executions of the same opportunity through the opponent’s reply.",
+      "picks": [
+        "bat-contact",
+        "racket-return",
+        "match-resolution"
+      ]
+    },
+    "fishing": {
+      "compare": "Contrast an open retrieve with the same presentation beside a submerged obstruction.",
+      "picks": [
+        "line-load",
+        "strike-window",
+        "current"
+      ]
+    },
+    "golf": {
+      "compare": "Compare an aerial approach and a running approach through the stroke after the miss.",
+      "picks": [
+        "shot-shape",
+        "landing-corridor"
+      ]
+    },
+    "fighter": {
+      "compare": "Compare blocking a visible windup with punishing its recovery. Include a failed read.",
+      "picks": [
+        "attack-telegraph",
+        "hit-confirm",
+        "input-edges"
+      ]
+    },
+    "stealth": {
+      "compare": "Compare passing behind cover with creating a deliberate distraction behind it.",
+      "picks": [
+        "search-memory",
+        "route-reading"
+      ]
+    },
+    "horror": {
+      "compare": "Study the warning before a pursuit and the first safe action after breaking contact.",
+      "picks": [
+        "search-memory",
+        "selective-mix",
+        "safe-return"
+      ]
+    },
+    "arena-fps": {
+      "compare": "Follow a contested lane from a thrown threat through cover, recovery and the next objective.",
+      "picks": [
+        "blast-cover",
+        "reload",
+        "counterplay",
+        "instant-replay"
+      ]
+    },
+    "action-rpg": {
+      "compare": "Compare the cost of committing to a strike with holding an interrupt for the second attacker.",
+      "picks": [
+        "target-lock",
+        "tool-contact",
+        "safe-return"
+      ]
+    },
+    "party-rpg": {
+      "compare": "Compare two action orders after a party member spends a resource needed by another.",
+      "picks": [
+        "turn-state-machine",
+        "paired-evidence"
+      ]
+    },
+    "survival-craft": {
+      "compare": "Compare using the last resource on shelter with keeping enough for a return route.",
+      "picks": [
+        "reserve-transfer",
+        "safe-return"
+      ]
+    },
+    "farm": {
+      "compare": "Compare two crop cycles with a single changed care decision and the same weather.",
+      "picks": [
+        "paired-simulation",
+        "batch-scheduling"
+      ]
+    },
+    "life-sim": {
+      "compare": "Follow a missed appointment until the same resident is encountered elsewhere.",
+      "picks": [
+        "resident-schedules",
+        "witness"
+      ]
+    },
+    "city": {
+      "compare": "Compare neighborhood access before and after a transport bottleneck moves.",
+      "picks": [
+        "trade-spread",
+        "batch-scheduling"
+      ]
+    },
+    "factory": {
+      "compare": "Trace a rush order through queues, shortages and the next delivery.",
+      "picks": [
+        "batch-scheduling",
+        "trade-spread"
+      ]
+    },
+    "sandbox": {
+      "compare": "Compare two creations made with the same tools and revise each after reopening.",
+      "picks": [
+        "continuous-brush",
+        "puzzle-search"
+      ]
+    },
+    "puzzle": {
+      "compare": "Study the first inference that makes a second move possible and a tempting false lead.",
+      "picks": [
+        "linked-puzzles",
+        "puzzle-search"
+      ]
+    },
+    "mystery": {
+      "compare": "Present clues in opposite orders and revisit the claim they support.",
+      "picks": [
+        "paired-evidence",
+        "contextual-affordances"
+      ]
+    },
+    "visual-novel": {
+      "compare": "Compare two promises at a shared later scene and inspect what the listener remembers.",
+      "picks": [
+        "paired-evidence",
+        "resident-schedules"
+      ]
+    },
+    "rts": {
+      "compare": "Reissue an order as a formation enters a choke point and account for separated units.",
+      "picks": [
+        "local-steering",
+        "territorial-control",
+        "voice-priority"
+      ]
+    },
+    "tactics": {
+      "compare": "Compare immediate capture with reserving an action for the opponent’s reply.",
+      "picks": [
+        "territorial-control",
+        "turn-state-machine"
+      ]
+    },
+    "tower-defense": {
+      "compare": "Close a lane during an approach. Inspect the next breach and the cost of repair.",
+      "picks": [
+        "pressure-budget",
+        "local-steering"
+      ]
+    },
+    "deckbuilder": {
+      "compare": "Trace a card through play, discard, redraw and a triggered effect at the turn boundary.",
+      "picks": [
+        "turn-state-machine",
+        "atomic-settlement"
+      ]
+    },
+    "tabletop": {
+      "compare": "Pass control with a pending action and verify hidden choices stay hidden.",
+      "picks": [
+        "turn-state-machine",
+        "atomic-settlement"
+      ]
+    },
+    "roguelike": {
+      "compare": "Replay a fork with a resource spent early. Compare the recovery paths in a fresh run.",
+      "picks": [
+        "route-validity",
+        "safe-return"
+      ]
+    },
+    "rhythm": {
+      "compare": "Compare early, late and calibrated taps on the same phrase after pausing.",
+      "picks": [
+        "input-edges",
+        "prefix-feedback"
+      ]
+    },
+    "party-game": {
+      "compare": "Swap sides and repeat a simultaneous contest with the other controller.",
+      "picks": [
+        "racket-return",
+        "seat-transfer",
+        "input-edges"
+      ]
+    },
+    "idle": {
+      "compare": "Compare a full store with an empty one over the same absence and reopen twice.",
+      "picks": [
+        "offline-accrual",
+        "interruptible-automation"
+      ]
+    },
+    "educational": {
+      "compare": "Repeat a missed rule on an unfamiliar example after removing a hint.",
+      "picks": [
+        "spaced-retrieval",
+        "prefix-feedback"
+      ]
+    },
+    "physics-toy": {
+      "compare": "Create two stable arrangements by changing only release phase, then disturb each.",
+      "picks": [
+        "moving-shelf",
+        "catch-volume"
+      ]
+    },
+    "flight-sim": {
+      "compare": "Compare the same pull at two airspeeds and inspect the recovery margin.",
+      "picks": [
+        "dynamic-pressure",
+        "platform-velocity",
+        "touchdown"
+      ]
+    },
+    "downhill": {
+      "compare": "Compare the entry brake and the exit line on loose and packed surfaces.",
+      "picks": [
+        "carving",
+        "surface-history",
+        "sound-surface",
+        "motion-blend"
+      ]
+    },
+    "time-trial": {
+      "compare": "Compare a safe route and a risky shortcut through the split after a mistake.",
+      "picks": [
+        "split-comparison",
+        "replay-seek"
+      ]
+    },
+    "grappling": {
+      "compare": "Let go before and after the low point of an arc. Compare reachable ledges.",
+      "picks": [
+        "line-load",
+        "platform-velocity"
+      ]
+    },
+    "team-sport": {
+      "compare": "Read a closing lane and compare passing early with waiting for support.",
+      "picks": [
+        "contested-pass",
+        "match-resolution"
+      ]
+    },
+    "baseball": {
+      "compare": "Compare an early swing and a delayed swing through the next legal advance.",
+      "picks": [
+        "bat-contact",
+        "match-resolution"
+      ]
+    },
+    "pinball": {
+      "compare": "Compare trapping a moving ball with returning it on first contact.",
+      "picks": [
+        "flipper",
+        "moving-shelf"
+      ]
+    },
+    "marble-run": {
+      "compare": "Compare a controlled roll with a late brake through a seam and an open edge.",
+      "picks": [
+        "sound-surface",
+        "safe-return"
+      ]
+    },
+    "beat-em-up": {
+      "compare": "Challenge a repeated strike with a counter and verify a readable exit from the crowd.",
+      "picks": [
+        "hit-confirm",
+        "attack-telegraph",
+        "input-edges"
+      ]
+    },
+    "base-defense": {
+      "compare": "Compare investing in a barrier before a wave with reserving resources for repairs.",
+      "picks": [
+        "pressure-budget",
+        "cutaway",
+        "contact-wear"
+      ]
+    },
+    "swarm-tactics": {
+      "compare": "Compare a wide formation and a narrow one through the same crossing under load.",
+      "picks": [
+        "local-steering",
+        "frame-budget"
+      ]
+    },
+    "social-rpg": {
+      "compare": "Return to the same witness after a helpful action and after a harmful one.",
+      "picks": [
+        "witness",
+        "resident-schedules"
+      ]
+    },
+    "card-table": {
+      "compare": "Contrast keeping a hand with selecting specific discards. Stand up during the next hand.",
+      "picks": [
+        "turn-state-machine",
+        "atomic-settlement"
+      ]
+    },
+    "time-management": {
+      "compare": "Interrupt a batch to turn one item just before its surface changes.",
+      "picks": [
+        "batch-scheduling",
+        "surface-browning",
+        "dialogue-ducking"
+      ]
+    },
+    "precision-puzzle": {
+      "compare": "Rotate one part by a small angle and follow the change to a downstream receiver.",
+      "picks": [
+        "beam-acceptance",
+        "puzzle-search"
+      ]
+    },
+    "escort": {
+      "compare": "Compare chasing a decoy with protecting the convoy through the next attack.",
+      "picks": [
+        "target-lock",
+        "seat-transfer",
+        "counterplay"
+      ]
+    },
+    "delivery": {
+      "compare": "Take a heavier load over a shorter path and compare the reserve needed for the return.",
+      "picks": [
+        "payload",
+        "split-comparison"
+      ]
+    }
+  },
+  "plates": [
+    {
+      "title": "Contact patch",
+      "note": "Look for the origin of the spray. Stop emitting the moment the wheel loses load.",
+      "picks": [
+        "drift",
+        "carving",
+        "sound-surface",
+        "touchdown"
+      ]
+    },
+    {
+      "title": "Release",
+      "note": "Track fingertip separation. Verify control transfers once and the ball travels independently.",
+      "picks": [
+        "contested-pass",
+        "catch-volume",
+        "bat-contact",
+        "flip-landing"
+      ]
+    },
+    {
+      "title": "Tension",
+      "note": "Trace the line around the support. Separate slack from the load carried by a taut span.",
+      "picks": [
+        "line-load",
+        "companion-catch",
+        "tool-contact"
+      ]
+    },
+    {
+      "title": "Flow",
+      "note": "Compare the upstream surface with the disturbed region behind the obstacle. Test drift in the same field.",
+      "picks": [
+        "current",
+        "strike-window"
+      ]
+    },
+    {
+      "title": "Wear",
+      "note": "Follow the edge highlight across coating and substrate. Rotate the light before accepting the material.",
+      "picks": [
+        "contact-wear",
+        "surface-browning"
+      ]
+    },
+    {
+      "title": "Route",
+      "note": "Find the destination at thumbnail size, then mark the last fork visible before commitment.",
+      "picks": [
+        "route-reading",
+        "camera-boom",
+        "route-validity",
+        "pressure-budget"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "carving",
+      "title": "Edge control",
+      "modules": [
+        "traversal",
+        "sport",
+        "physics",
+        "terrain"
+      ],
+      "terms": [
+        "fall line",
+        "lateral acceleration",
+        "turn radius",
+        "edge angle"
+      ],
+      "cue": "Can the rider hold this downhill line at speed or should they brake before the gate?",
+      "rule": "Project gravity onto the slope and subtract braking losses. Limit turn rate to the smaller of the steering cap and available lateral acceleration divided by speed, with a low speed floor.",
+      "feel": "Lean into the loaded edge. Throw coarse grains outward on a hard turn, let fine mist lag behind and cut fresh spray when airborne.",
+      "study": "Find a downhill turn filmed from behind and above. Trace the path of the hips and both tracks, then mark where the plume starts and peaks.",
+      "test": "Enter a bend at two high speeds with the same steering. Fail if the faster path turns just as tightly above the grip limit or early braking cannot recover the line."
+    },
+    {
+      "id": "dynamic-pressure",
+      "title": "Dynamic pressure",
+      "modules": [
+        "physics",
+        "vehicles",
+        "simulation",
+        "flight"
+      ],
+      "terms": [
+        "airspeed",
+        "drag area",
+        "control authority",
+        "buffeting"
+      ],
+      "cue": "Is there enough air moving over the controls to correct a dive before the next opening?",
+      "rule": "Multiply half the air density by squared airspeed to get dynamic pressure. Apply drag opposite the vehicle’s velocity relative to the air. Limit steering authority at high pressure.",
+      "feel": "Drive wind loudness from pressure with a ceiling and hiss pitch from airspeed. Keep equipment creaks audible as the air thins.",
+      "study": "Compare side views of tucked and spread flight against fixed ground features. Measure the silhouette width and time to cross the same interval.",
+      "test": "Repeat a turn at equal initial airspeed in thin and dense air below steering saturation. Fail if the thin air gives the same initial turn response or a louder wind bed."
+    },
+    {
+      "id": "platform-velocity",
+      "title": "Velocity inheritance",
+      "modules": [
+        "traversal",
+        "vehicles",
+        "physics",
+        "flight"
+      ],
+      "terms": [
+        "moving reference frame",
+        "angular velocity",
+        "tangential velocity",
+        "separation impulse"
+      ],
+      "cue": "Where will a jump from a turning vehicle or moving platform carry the player?",
+      "rule": "At detachment add the launch velocity to the support velocity at the contact point, including angular velocity crossed with the offset from the pivot. Stop applying support motion on the next step.",
+      "feel": "Plant the feet in local space until release. Keep the exit clear in the camera and delay unfolding loose equipment until it clears the opening.",
+      "study": "Use an overhead view of an object rolling off a rotating disc. Mark the pivot, release point and first three positions in the stationary frame.",
+      "test": "Launch from opposite ends of the same rotating platform with identical local input. Fail if both inherit the same lateral velocity, remain attached or receive a second push."
+    },
+    {
+      "id": "camera-boom",
+      "title": "Camera collision",
+      "modules": [
+        "vehicles",
+        "exploration",
+        "racing"
+      ],
+      "terms": [
+        "spring arm",
+        "sphere sweep",
+        "near clipping plane",
+        "look ahead"
+      ],
+      "cue": "Can the player see the exit of a bend when the chase camera passes a wall?",
+      "rule": "Sweep a volume sized for the near plane from the follow pivot to the desired camera. Shorten the arm immediately on obstruction and damp only the return toward the safe length.",
+      "feel": "Aim slightly down the route as speed rises. Tune return time so a row of posts does not make the view pulse or hide the next steering cue.",
+      "study": "Compare a chase shot through a narrow arch with one on open ground. Measure subject height in frame, clear road ahead and recovery time after the arch.",
+      "test": "Drive the same line in open space and beside a wall. Fail on a frame inside the wall, an obscured apex, repeated zoom pulses or a change to the simulated steering."
+    },
+    {
+      "id": "drift",
+      "title": "Slip angle",
+      "modules": [
+        "racing",
+        "vehicles",
+        "physics",
+        "terrain"
+      ],
+      "terms": [
+        "yaw rate",
+        "lateral grip",
+        "countersteering",
+        "exit speed"
+      ],
+      "cue": "Slide around a tight corner or stay planted to carry speed onto the straight?",
+      "rule": "Track heading separately from velocity. During a drift, change yaw response and reduce lateral grip. Restore grip progressively as the driver countersteers. Use a timed boost only when the rules reward stylized drifting.",
+      "feel": "Scale skid noise and marks with actual sideways motion under load. Let the rear settle as grip returns and keep the exit visible beyond the vehicle.",
+      "study": "Use an overhead corner sequence. Draw heading and velocity arrows at entry, apex and exit and measure their angular separation against the tire tracks.",
+      "test": "Repeat the turn with a clean line and a sustained slide. Fail if only the vehicle mesh rotates, the exit speeds match despite sustained slip or skid marks continue in the air."
+    },
+    {
+      "id": "payload",
+      "title": "Payload and range",
+      "modules": [
+        "vehicles",
+        "logistics",
+        "simulation"
+      ],
+      "terms": [
+        "inertia",
+        "stopping distance",
+        "specific energy consumption",
+        "reserve energy"
+      ],
+      "cue": "Is taking one more package worth the longer stop and tighter return margin?",
+      "rule": "Use total mass in acceleration and braking. On pickup or drop, estimate return cost from the same route lengths, surface costs and loaded consumption used by the simulation.",
+      "feel": "Show projected range changing at load time. Let the heavier vehicle compress its suspension or settle more slowly in a hover before the trip begins.",
+      "study": "Compare loaded and unloaded stops from the side at matching entry speed. Mark brake onset, body pitch and distance to rest using fixed lane markings.",
+      "test": "Brake at the same speed and marker with and without cargo. Fail if full load has no stopping penalty or the range preview promises a return that the identical route cannot deliver."
+    },
+    {
+      "id": "current",
+      "title": "Flow field",
+      "modules": [
+        "traversal",
+        "vehicles",
+        "retrieve",
+        "environment",
+        "terrain"
+      ],
+      "terms": [
+        "advection",
+        "velocity field",
+        "eddy",
+        "relative velocity"
+      ],
+      "cue": "Can a swimmer or boat cut straight across the channel or should they enter farther upstream?",
+      "rule": "Sample local depth and current at the contact point to drive both foam and floating objects. Add current to swimming velocity relative to the water, or apply hull drag from relative flow.",
+      "feel": "Stretch foam streaks in fast water, soften the wash near sheltered banks and let the hull continue downstream after paddling stops.",
+      "study": "Track floating leaves from a fixed bridge view. Compare travel per second in the channel, near the bank and behind a rock.",
+      "test": "Release identical floats near the bank and in the fast channel, then coast a craft through both. Fail if the floats ignore the difference or the craft drifts against the surface cues after settling."
+    },
+    {
+      "id": "tool-contact",
+      "title": "Tool contact",
+      "modules": [
+        "crafting",
+        "equipment",
+        "environment",
+        "combat"
+      ],
+      "terms": [
+        "inverse kinematics",
+        "grip socket",
+        "contact frame",
+        "reach constraint"
+      ],
+      "cue": "Can the player judge where the tool will land and still move out of range during the windup?",
+      "rule": "Drive the tool arc first and solve the hands onto grip sockets. When the simulation crosses the contact time, check reach and aim again and apply at most one result per swing.",
+      "feel": "Keep the thumb wrapped and distribute twist through the forearm. Put the material sound, chip and recoil on confirmed impact and play only the swing on a miss.",
+      "study": "Freeze a side view and an over-the-shoulder view of a mallet stroke at lift, contact and rebound. Mark wrist angle, grip spacing and the gap to the work surface.",
+      "test": "Hold position on the first swing and step away during the second. Fail on a floating grip, a hit after leaving reach or two results from repeated presses during one stroke."
+    },
+    {
+      "id": "landing-corridor",
+      "title": "Directional tolerance",
+      "modules": [
+        "sport",
+        "physics",
+        "stroke"
+      ],
+      "terms": [
+        "cross-track error",
+        "dot product",
+        "angular wraparound",
+        "finite line segment"
+      ],
+      "cue": "How much correction will still keep a long object inside the marked landing lane?",
+      "rule": "Measure lateral miss as reach times the absolute sine of the heading error and require positive forward projection. Check obstacles against the finite segment from pivot to tip.",
+      "feel": "Keep the chosen direction visible while a separate dotted prediction reacts to changing forces. Mark the actual first obstruction and final tip position.",
+      "study": "Use a top view of a hinged beam sweeping over a marked floor. Measure the gap from its tip to the lane edge and mark obstacles just beyond either endpoint.",
+      "test": "Compare a near-perfect forward heading across the angle wrap with the opposite heading on the same axis. Fail if both score, or a marker behind the pivot is counted as a hit."
+    },
+    {
+      "id": "replay-seek",
+      "title": "Replay scrubbing",
+      "modules": [
+        "replay",
+        "sport",
+        "racing"
+      ],
+      "terms": [
+        "event log",
+        "keyframe interpolation",
+        "idempotence",
+        "timeline scrubbing"
+      ],
+      "cue": "Can a player inspect the exact contact that cost points and try again without changing the score during review?",
+      "rule": "Store the attempt result separately from timed poses and events so a retry replaces the result once. Reconstruct pose, debris and camera from the requested time without writing scores.",
+      "feel": "Keep the contact visible from a second angle. Restore displaced objects when rewinding before impact and suppress repeated impact sounds while dragging.",
+      "study": "Find two synchronized views of the same collision. Align first contact, peak displacement and settling frames and measure how long the cause remains visible.",
+      "test": "Compare a straight playback with a backward and forward seek across impact. Fail if the same time shows a different pose, a displaced object stays behind or the total changes."
+    },
+    {
+      "id": "stride-phase",
+      "title": "Distance matching",
+      "modules": [
+        "traversal",
+        "exploration"
+      ],
+      "terms": [
+        "stride length",
+        "gait cycle",
+        "foot planting",
+        "sprite pivot"
+      ],
+      "cue": "Does a change of pace read as heavier steps or as a character sliding across the ground?",
+      "rule": "Accumulate ground distance relative to the supporting surface after collision resolution. Advance walk phase by distance divided by stride length and keep the foot anchor stable across frames.",
+      "feel": "Trigger surface sounds when each foot plants. Let the torso settle on stopping and keep idle breathing on a separate clock.",
+      "study": "Use a profile walk sequence over floor tiles. Measure distance between successive plants of the same heel and track the planted heel against one tile seam.",
+      "test": "Cross an equal distance slowly and quickly in the same gait, then push against a wall. Fail if step counts differ beyond a boundary step or footsteps continue while blocked."
+    },
+    {
+      "id": "jump-buffer",
+      "title": "Jump buffering",
+      "modules": [
+        "traversal",
+        "physics",
+        "recovery"
+      ],
+      "terms": [
+        "input buffer",
+        "coyote time",
+        "ground contact",
+        "fixed timestep"
+      ],
+      "cue": "Why did a jump pressed just before landing or just after leaving a ledge vanish?",
+      "rule": "Timestamp the latest press and last supported step in simulation time. Fire once when both windows overlap and the jump is armed, consume the press and rearm only on a fresh landing.",
+      "feel": "Launch on the first eligible step. Compress the legs on contact without delaying the impulse and separate the takeoff sound from a hard landing.",
+      "study": "Review a profile sequence of a running jump. Mark final toe contact, first unsupported frame, apex and next foot plant relative to the ledge.",
+      "test": "Sweep presses one simulation step inside and outside each window at two render rates. Fail if late inputs leak through, a held press creates a second jump or the accepted window changes with rendering."
+    },
+    {
+      "id": "touchdown",
+      "title": "Impact velocity",
+      "modules": [
+        "traversal",
+        "physics",
+        "sport",
+        "vehicles",
+        "recovery"
+      ],
+      "terms": [
+        "relative velocity",
+        "contact normal",
+        "tangential speed",
+        "impact attenuation"
+      ],
+      "cue": "Does slowing down before touchdown earn a softer landing?",
+      "rule": "Before snapping to a target or zeroing motion, subtract the surface velocity and capture the inward normal speed. Use that sample for landing quality and the tangential component for skid distance.",
+      "feel": "Scale compression and the low impact sound with inward speed. Use a separate scrape for lateral travel and leave a gentle landing almost quiet.",
+      "study": "Compare side views of a soft and hard landing on the same surface. Measure descent in the last few frames, maximum compression and motion after first contact.",
+      "test": "Touch the same target at two descent speeds on opposite sides of the soft landing threshold. Fail if both get the same rating or the score reads a velocity already reset by attachment."
+    },
+    {
+      "id": "territorial-control",
+      "title": "Territorial control",
+      "modules": [
+        "strategy",
+        "exploration",
+        "async",
+        "economy"
+      ],
+      "terms": [
+        "influence decay",
+        "control threshold",
+        "contested territory",
+        "tie breaking"
+      ],
+      "cue": "Protect a weakening route or spend the next action contesting a new district?",
+      "rule": "Resolve each contested action once per region, decay group influence for elapsed periods and apply a declared tie rule. Derive map ownership, defenders and periodic rewards from the same result.",
+      "feel": "Show a contested boundary with hatching and a margin value. Change the local marker and available defender together when control flips.",
+      "study": "Compare successive overhead maps of a territory exercise. Remove color and measure the smallest boundary and margin label that remain distinct at play scale.",
+      "test": "Replay a rival attack with and without enough reinforcement to retain control. Fail if both cases keep the same owner, the defenders disagree with the map or reopening it pays twice."
+    },
+    {
+      "id": "surface-browning",
+      "title": "Contact heating",
+      "modules": [
+        "simulation",
+        "crafting",
+        "physics",
+        "service"
+      ],
+      "terms": [
+        "thermal lag",
+        "adhesion",
+        "contact time",
+        "surface browning"
+      ],
+      "cue": "A food item still sticks to the pan. Can the player turn it before one face burns?",
+      "rule": "Accumulate heat exposure separately for each face during contact. Reduce adhesion as the underside sets, lag the core behind surface heat and stop direct heating during flight.",
+      "feel": "Show the edge turning opaque before it curls. A small tilt should wrinkle a stuck edge and slide a released one, with a scrape at separation.",
+      "study": "Get a locked overhead cooking sequence and a grazing side view. Mark the first opaque rim, the first free slide and the first dark edge in seconds.",
+      "test": "Tilt at the same angle before and after release. Fail if both items slide equally or the airborne face browns at the contact rate."
+    },
+    {
+      "id": "flip-landing",
+      "title": "Angular error at impact",
+      "modules": [
+        "physics",
+        "sport",
+        "learning"
+      ],
+      "terms": [
+        "angular velocity",
+        "ballistic trajectory",
+        "impact velocity",
+        "damped oscillation"
+      ],
+      "cue": "Can a higher toss earn an extra turn without ruining a soft landing?",
+      "rule": "Integrate spin during flight. At contact, measure error from the intended half-turn, distance from center and velocity relative to the catcher before snapping to rest. Award style only for a retained landing.",
+      "feel": "Frame the predicted apex while keeping the catch surface visible. Scale compression by normal speed and give rim strikes a distinct hard click.",
+      "study": "Compare side and overhead slow motion of a flat object flipping onto a tray. Track turn count, time aloft and the first contact point.",
+      "test": "Match landing position and vary only the spin. Fail if a folded landing scores as clean or a missed catch wins on height alone."
+    },
+    {
+      "id": "batch-scheduling",
+      "title": "Batch scheduling",
+      "modules": [
+        "logistics",
+        "crafting",
+        "economy",
+        "simulation",
+        "service"
+      ],
+      "terms": [
+        "batch size",
+        "work in progress",
+        "queue discipline",
+        "deadline scheduling"
+      ],
+      "cue": "Should a station combine similar orders for throughput or clear an urgent small order first?",
+      "rule": "Admit compatible jobs up to station capacity and track quantities and deadlines per order. When one expires, release its reservation and let compatible work transfer once while its quality still holds.",
+      "feel": "Group tickets over their station with a quantity tally. Mark the first deadline to expire with a moving tab and one audible warning.",
+      "study": "Watch an overhead service counter through a rush. Count overlapping tickets, station capacity and time between the last two handoffs.",
+      "test": "Run one queue twice with different deadlines. Fail if the same batching order always avoids loss or an expired ticket deletes the rest of the batch."
+    },
+    {
+      "id": "dialogue-ducking",
+      "title": "Dialogue ducking",
+      "modules": [
+        "story",
+        "coop",
+        "simulation"
+      ],
+      "terms": [
+        "sidechain ducking",
+        "gain envelope",
+        "attack time",
+        "release time"
+      ],
+      "cue": "A short instruction overlaps room noise, music and an action warning. Which sounds must remain intelligible?",
+      "rule": "Use a separate gain stage after each user volume control. Attenuate the music first, preserve critical cues and release the gain envelope only after the last active speech event ends or is cancelled.",
+      "feel": "Start with a faster attack than release. Bring the room back between phrases only if the level change stays unobtrusive.",
+      "study": "Capture a waveform and mixer meters during a spoken cue over steady ambience. Measure the dip in decibels and recovery time after the final syllable.",
+      "test": "Compare one line with two overlapping lines and interrupt the first. Fail if the background surges mid-word, stays suppressed afterward or a muted bus comes back."
+    },
+    {
+      "id": "catch-volume",
+      "title": "Moving contact constraints",
+      "modules": [
+        "physics",
+        "replay",
+        "sport",
+        "tether"
+      ],
+      "terms": [
+        "relative velocity",
+        "contact manifold",
+        "swept collision",
+        "fixed timestep"
+      ],
+      "cue": "Did the object land in the hand before the fingers closed or pass over the knuckles?",
+      "rule": "Sample the hand pose at fixed physics steps. Resolve crossings against the moving palm and closing fingers, then count only objects with prior interior contact, retained position and low relative speed.",
+      "feel": "Place the tap at first contact. In slow replay mark the release and closure poses so a late arrival can be distinguished from a lateral miss.",
+      "study": "Obtain side and palm-facing footage of a catch against a ruled backdrop. Mark first touch, finger closure and rebound height relative to the palm.",
+      "test": "Repeat a centered trajectory with closure just before and just after entry. Fail if an outside object snaps inward or an enclosed, settled object receives no credit."
+    },
+    {
+      "id": "moving-shelf",
+      "title": "Kinematic contact",
+      "modules": [
+        "physics",
+        "simulation",
+        "economy"
+      ],
+      "terms": [
+        "kinematic body",
+        "phase offset",
+        "linear momentum",
+        "contact impulse"
+      ],
+      "cue": "When should the player release a token to land it on a moving shelf instead of the lower bed?",
+      "rule": "Drive shelf position from cycle phase on the physics clock. Preserve downward velocity as the guide releases the token. Award its value once on confirmed tray contact, including contact with settled winnings.",
+      "feel": "Keep outlet, shelf lip and landing spot in frame. Pan the first impact to its position and reserve the payout chime for collection.",
+      "study": "Track a side view of a reciprocating platform through one cycle. Measure travel distance, dwell at each end and fall time from the chute.",
+      "test": "Drop in the same lane at two phases that place different surfaces underneath. Fail if first contact ignores phase or a bouncing token pays twice."
+    },
+    {
+      "id": "bat-contact",
+      "title": "Bat and ball collision",
+      "modules": [
+        "sport",
+        "physics",
+        "opponents"
+      ],
+      "terms": [
+        "swing plane",
+        "contact point",
+        "exit velocity",
+        "spray angle"
+      ],
+      "cue": "The pitch breaks away late. Should the batter adjust the swing, wait or let it go?",
+      "rule": "Sweep the bat through the ball path once per swing. Use signed timing error and contact offset to shape direction and exit speed. Resolve an untouched pitch from its crossing of the strike zone.",
+      "feel": "Match the audible crack to the contact frame. Contrast a glancing tip with a centered strike and show the resulting count before the next release.",
+      "study": "Use overhead batting footage and a side view aligned on plate crossing. Measure bat direction at early, square and late contact for one handedness.",
+      "test": "Replay one pitch with equally early and late swings, then take it. Fail if timing has no directional effect or a checked attempt produces two decisions."
+    },
+    {
+      "id": "racket-return",
+      "title": "Racket interception",
+      "modules": [
+        "sport",
+        "physics",
+        "local",
+        "possession"
+      ],
+      "terms": [
+        "input buffering",
+        "reach envelope",
+        "contact offset",
+        "recovery time"
+      ],
+      "cue": "Can the receiver step wide enough to angle a return before the next shot?",
+      "rule": "Buffer a swing briefly and consume it once when the ball intersects the active reach envelope. Combine signed contact offset with stroke direction to set the return angle, then require recovery.",
+      "feel": "Lead the racket with the shoulder and finish in the chosen direction. Keep the far sideline visible until the bounce resolves.",
+      "study": "Study an end-court rally from a fixed lens. Mark split step, lateral reach, strike and the time needed to recover toward center.",
+      "test": "Repeat an identical serve with centered and stretched contact, then swing out of reach. Fail if both returns follow the same line or the distant swing connects."
+    },
+    {
+      "id": "match-resolution",
+      "title": "Match scoring",
+      "modules": [
+        "sport",
+        "tournament",
+        "turns"
+      ],
+      "terms": [
+        "finite state machine",
+        "win margin",
+        "tiebreak",
+        "overtime"
+      ],
+      "cue": "Does this point end the match, change serve or force another deciding play?",
+      "rule": "Resolve the point once, apply the format's minimum score and lead, then advance the game, set or period. Reset only counters owned by the completed interval and preserve the next legal server.",
+      "feel": "Change the point display before the set tally. Delay the celebration until the terminal decision and leave the deciding score visible on review.",
+      "study": "Find a scoreboard sequence through a tied finish. Transcribe the serve indicator, point tally, set tally and reset order on each change.",
+      "test": "From deuce, split two points in one run and win both in another. Under a two-point margin, fail if both runs finish or both return to deuce."
+    },
+    {
+      "id": "beam-acceptance",
+      "title": "Optical acceptance angle",
+      "modules": [
+        "puzzles",
+        "simulation",
+        "building"
+      ],
+      "terms": [
+        "ray tracing",
+        "beam splitting",
+        "angle of incidence",
+        "irradiance"
+      ],
+      "cue": "The beam touches the receiver but the outer cells stay dark. Should the player rotate the sensor or spread the beam?",
+      "rule": "Give each ray a share of source power and divide it at splitters. At the receiver, accumulate only in-range incidence angles by surface segment. Require both total power and minimum coverage.",
+      "feel": "Light each receiving segment from accepted power. Animate the pulse by traveled distance and mark rejected rays at the edge with a distinct shape.",
+      "study": "Use a top-down optical bench diagram with a gridded receiver and a side view of the beam footprint. Measure incidence angle and illuminated width.",
+      "test": "Compare a tight spot and a broad beam with equal total power. Fail if both pass a full-width target or doubling the sample count doubles the score."
+    },
+    {
+      "id": "puzzle-search",
+      "title": "Iterative deepening",
+      "modules": [
+        "puzzles",
+        "creation",
+        "building"
+      ],
+      "terms": [
+        "search depth",
+        "branching factor",
+        "symmetry reduction",
+        "solution path"
+      ],
+      "cue": "A player has edited a puzzle. Can they still solve it with the pieces provided?",
+      "rule": "Run the play rules at increasing move limits and preserve the first solution path. Prune only equivalent states, track the deepest completed limit and mark a budget timeout as unknown.",
+      "feel": "Show the number of moves checked. Reveal the first useful placement on request and leave an undo step before demonstrating the next one.",
+      "study": "Capture a small board before and after a single useful placement. Mark the affected cells and compare equivalent rotations of a symmetric piece.",
+      "test": "Replay a known solution with enough search time, then stop one depth early. Fail if the shorter search declares the board impossible or the recorded solution fails in play."
+    },
+    {
+      "id": "linked-puzzles",
+      "title": "Constraint propagation",
+      "modules": [
+        "puzzles",
+        "deduction",
+        "learning"
+      ],
+      "terms": [
+        "constraint propagation",
+        "flood fill",
+        "dependency graph",
+        "fixed point"
+      ],
+      "cue": "Can solving a word reveal a safe move on a second board without giving away the entire answer?",
+      "rule": "Map each new solution to one unused safe reveal. Propagate forced moves until no new facts follow, and reject generated layouts that require guessing when the intended rules promise deduction.",
+      "feel": "Carry a matching symbol from the solved clue to the newly opened region. Stop the reveal animation at the next decision and keep both panels legible.",
+      "study": "Annotate a two-panel puzzle sheet before and after a clue. Count newly forced cells and mark the first point where a player must choose again.",
+      "test": "Submit a fresh and a repeated answer on the same board. Fail if the repeat grants progress, a reveal exposes danger or both panels wait on each other at the start."
+    },
+    {
+      "id": "paired-evidence",
+      "title": "Evidence corroboration",
+      "modules": [
+        "deduction",
+        "story",
+        "branching",
+        "persistence"
+      ],
+      "terms": [
+        "source attribution",
+        "prerequisite graph",
+        "dialogue state",
+        "delayed consequence"
+      ],
+      "cue": "Two accounts describe the same event differently. What can the player safely conclude from both?",
+      "rule": "Store each observation with its speaker, audience and time. Unlock a comparison when both are known, track the chosen inference separately and let it change a later response or available action.",
+      "feel": "Place the conflicting details side by side in the journal. On a weak inference, point to the overlooked detail while leaving the decision open.",
+      "study": "Compare two dated notes addressed to different readers. Locate the salutation, shared event and divergent request, then verify those areas remain readable at play size.",
+      "test": "Acquire the accounts in opposite orders and save after the first. Fail if order changes the valid inference, reload grants a missing clue or the later response ignores the decision."
+    },
+    {
+      "id": "split-comparison",
+      "title": "Ghost racing",
+      "modules": [
+        "racing",
+        "replay",
+        "traversal"
+      ],
+      "terms": [
+        "split time",
+        "trajectory sampling",
+        "interpolation",
+        "time penalty"
+      ],
+      "cue": "Was the shortcut still faster after the missed landing and recovery?",
+      "rule": "Sample position against official elapsed time, including penalties. Mark a split only on completing its objective and compare runs with the same course revision and rules. Break interpolation across respawns.",
+      "feel": "Draw a faint rival outside collision and show a signed delta at the gate. Let the result view isolate the sector where the lead changed.",
+      "study": "Overlay two runs from a fixed course camera. Align gate crossings and count frames lost between leaving the route and returning to speed.",
+      "test": "Replay a clean line and a faster line with a known penalty. Fail if the ghost omits the lost time, a skipped gate earns a split or playback affects live collisions."
+    },
+    {
+      "id": "prefix-feedback",
+      "title": "Incremental feedback",
+      "modules": [
+        "learning",
+        "rhythm",
+        "puzzles"
+      ],
+      "terms": [
+        "prefix matching",
+        "error localization",
+        "prompt fading",
+        "transfer of learning"
+      ],
+      "cue": "A learner is midway through a pattern. Is the current sequence still a valid start?",
+      "rule": "Separate incomplete, incorrect and complete input against the target. Preserve completed units after an error, fade hints after independent success and check for the end of the exercise before reading another target.",
+      "feel": "Pair each short or long input with a matching visual duration. Mark the first mismatch by shape and keep prior correct units visible through retry.",
+      "study": "Inspect a timing strip and synchronized control footage. Compare short and long mark widths, gaps and the delay from press to visible acknowledgment.",
+      "test": "Try a valid prefix, a wrong continuation and a correct final item. Fail if the prefix is punished, the last input requests a nonexistent item or the next drill depends on visible answers."
+    },
+    {
+      "id": "continuous-brush",
+      "title": "Stroke rasterization",
+      "modules": [
+        "creation",
+        "building"
+      ],
+      "terms": [
+        "line rasterization",
+        "four-connectivity",
+        "alpha channel",
+        "undo history"
+      ],
+      "cue": "Can the player close a thin contour quickly and fill it without leaking into the background?",
+      "rule": "Convert pointer samples to grid space and rasterize every segment between them. Fill four-connected cells from the seed color and alpha, ignore unchanged writes and group a full stroke into one undo action.",
+      "feel": "Show a pixel-aligned brush footprint at the current zoom. Preserve the endpoint on release and preview the selected region against a transparency grid.",
+      "study": "Capture the same steep diagonal at native resolution and high zoom. Count skipped pixels and inspect how a fill behaves at diagonal corners.",
+      "test": "Draw the same closed contour with dense and sparse samples along identical straight edges. Fail if either leaks, the tip misses its endpoint or undo removes only part of a stroke."
+    },
+    {
+      "id": "target-lock",
+      "title": "Threat and target locking",
+      "modules": [
+        "roles",
+        "coop",
+        "combat",
+        "opponents",
+        "perception"
+      ],
+      "terms": [
+        "threat table",
+        "hysteresis",
+        "windup",
+        "interception"
+      ],
+      "cue": "Can a defender draw an attack away from a retreating ally, and when is it too late?",
+      "rule": "Score reachable targets by threat and distance. Switch only above a margin, commit the swing direction at windup and rescore after recovery.",
+      "feel": "Turn the shoulders toward the intended target before the feet plant. Keep the weapon on that line even if a guard steps across it.",
+      "study": "Find overhead footage of a two-on-one fencing drill. Trace the lead foot, shoulder line and interception point from commitment to contact.",
+      "test": "Move the guard in before commitment, then just after it. Fail if both strikes turn in midair, the next attack ignores the guard or retreat causes rapid target flicker."
+    },
+    {
+      "id": "attack-telegraph",
+      "title": "Attack telegraphs",
+      "modules": [
+        "combat",
+        "arenas",
+        "opponents",
+        "waves"
+      ],
+      "terms": [
+        "area of effect",
+        "active frames",
+        "recovery window",
+        "time to impact"
+      ],
+      "cue": "Should the player cross an expanding ring, duck into the center or wait for a gap?",
+      "rule": "Drive warning and hit detection from the same origin, inner and outer radii, arc and strike time. Check that a reachable safe region remains when patterns overlap.",
+      "feel": "Hold a clear boundary through the attack, close an interior tick toward impact and leave a distinct recovery pose. Keep the warning legible with particles disabled.",
+      "study": "Collect consecutive overhead frames of a rotating sprinkler crossing pavement seams. Estimate sweep angle per frame and the time available to cross the wetted arc.",
+      "test": "Place the same hurtbox just clear of the inner edge and then slightly across it at the strike tick. Fail if the safe position takes damage, the overlap misses or one swing applies damage twice."
+    },
+    {
+      "id": "authoritative-feedback",
+      "title": "Server reconciliation",
+      "modules": [
+        "online",
+        "async",
+        "coop"
+      ],
+      "terms": [
+        "client prediction",
+        "server authority",
+        "event deduplication",
+        "reconciliation"
+      ],
+      "cue": "Two players reach for the last item. How can each see that their input registered and tell who got it?",
+      "rule": "Tag each attempt with an action identifier and object revision. Predict the reach locally, then validate range and availability on the server and apply the accepted inventory change once.",
+      "feel": "Start a soft reach cue on press. Reserve the pickup snap and inventory count for confirmation, and ease a denied hand back without moving the collision body.",
+      "study": "Capture two synchronized views of a contested pickup with input markers. Count frames to first motion, confirmation and agreement on ownership.",
+      "test": "Repeat the race with delay, a duplicated request and a reconnect. Fail if the pickup exists in two packs, the loser hears success or either client retains an obsolete marker."
+    },
+    {
+      "id": "resident-schedules",
+      "title": "Agent scheduling",
+      "modules": [
+        "relationships",
+        "quests",
+        "environment",
+        "simulation",
+        "story"
+      ],
+      "terms": [
+        "activity schedule",
+        "waypoint",
+        "object permanence",
+        "state transition"
+      ],
+      "cue": "Can a player locate a resident by following their work routine after the usual meeting place closes?",
+      "rule": "Track one resident identity across work, travel and indoor states. Bind the active destination, hand prop and available services to the current task, then preserve quest state across unloading.",
+      "feel": "Let a worker put down a tool, face the exit and close the door. Keep a legible clue at the empty position until the next shift.",
+      "study": "Use a market opening and closing time lapse. Mark where props accumulate, how long packing takes and which paths stay clear.",
+      "test": "Follow the resident through a shift change, then reload out of sight and return at the same time. Fail on duplicate bodies, inconsistent services or a lost quest."
+    },
+    {
+      "id": "turn-state-machine",
+      "title": "Turn state machine",
+      "modules": [
+        "cards",
+        "turns",
+        "local",
+        "async"
+      ],
+      "terms": [
+        "legal move generation",
+        "input focus",
+        "transition guard",
+        "discard pile"
+      ],
+      "cue": "Can the player hold every card or select exactly which cards to replace when the draw begins?",
+      "rule": "Derive legal actions from phase and active seat. Keep selection by card identity, validate it on commit, move each card once and advance even for a legal empty selection.",
+      "feel": "Lift selected cards without moving their touch targets. Show the count on the commit button, name the zero-card action and return focus to the next legal control.",
+      "study": "Record an overhead card exchange and a touch capture of a virtual hand. Compare fan overlap, fingertip occlusion and the smallest exposed hit area.",
+      "test": "Use actual controls to keep all cards, then swap nonadjacent cards with animations skipped and enabled. Fail if a kept card moves zones, the next seat cannot act or leaving hides the player."
+    },
+    {
+      "id": "atomic-settlement",
+      "title": "Atomic settlement",
+      "modules": [
+        "cards",
+        "economy",
+        "persistence",
+        "turns"
+      ],
+      "terms": [
+        "double-entry bookkeeping",
+        "idempotency",
+        "rollback",
+        "state migration"
+      ],
+      "cue": "After a split award or interrupted exchange, can the player account for every token?",
+      "rule": "Validate all contributions before debiting anyone. Record each transfer as equal debit and credit, settle against a unique round identifier and persist balances with the settlement marker.",
+      "feel": "Move tokens from contributors to the shared pool, then to recipients. Reconcile the displayed total at each stage and let skip finish the display immediately.",
+      "study": "Capture a tabletop split with uneven stacks. Annotate all source and destination piles and how leftover tokens are assigned.",
+      "test": "Resolve normally, then repeat from a save made during payout and submit the same action twice. Fail on a second reward, a changed total including the pool or a partial debit after rejection."
+    },
+    {
+      "id": "local-steering",
+      "title": "Formation steering",
+      "modules": [
+        "command",
+        "strategy",
+        "simulation"
+      ],
+      "terms": [
+        "spatial hashing",
+        "nearest neighbors",
+        "separation",
+        "cohesion"
+      ],
+      "cue": "Will a wide formation stay together through a bend, or should the player narrow it first?",
+      "rule": "Assign stable slots and query neighbors from a frozen position snapshot. Blend slot attraction with short-range separation, cap acceleration and narrow the desired spacing only down to physical clearance.",
+      "feel": "Preview the occupied footprint at the destination. Let outside units visibly arc into position and mark stragglers until they rejoin.",
+      "study": "Trace a marching group turning a corner from overhead. Measure inside and outside path lengths, minimum gap and settling time.",
+      "test": "Send wide and narrow orders through the same choke. Fail if bodies pass through one another, units swap slots repeatedly or the spatial query omits a closer neighbor found by exhaustive search."
+    },
+    {
+      "id": "instant-replay",
+      "title": "Snapshot replay",
+      "modules": [
+        "replay",
+        "sport",
+        "command"
+      ],
+      "terms": [
+        "ring buffer",
+        "pose interpolation",
+        "event timeline",
+        "pre-roll"
+      ],
+      "cue": "Can the player see which earlier input caused a close finish and return to the next decision?",
+      "rule": "Keep bounded timestamped poses plus discrete events and the permitted view of each participant. Save lead-in and aftermath, interpolate continuous poses and step ownership changes at event time.",
+      "feel": "Start wide enough to see both approaches. Cut close at commitment, land the sound on contact and restore the live view smoothly on skip.",
+      "study": "Compare wide and close takes of a finish-line crossing. Count frames from the last useful correction to the decisive contact.",
+      "test": "Play a full replay and skip another at contact. Fail if a sound fires twice, the winner differs, hidden information appears or playback itself advances the live score."
+    },
+    {
+      "id": "voice-priority",
+      "title": "Audio voice management",
+      "modules": [
+        "command",
+        "vehicles",
+        "arenas",
+        "simulation"
+      ],
+      "terms": [
+        "voice stealing",
+        "distance attenuation",
+        "bus compression",
+        "gain smoothing"
+      ],
+      "cue": "Can a player locate a nearby warning while a crowd of moving sources fills the scene?",
+      "rule": "Rank loops by distance, on-screen relevance and player ownership. Reserve voices for warnings, fade out displaced loops and group distant sources into a quieter bed.",
+      "feel": "Pan against the listener's right axis and smooth gain as sources cross the cutoff. Give critical events a short visual pulse that survives muting.",
+      "study": "Use a fixed-camera recording of a busy junction. Compare the visible nearest vehicle, its loudest moment and how quickly it falls into background noise.",
+      "test": "Trigger the same warning in an empty and a saturated scene, then rotate and exit. Fail on a missing warning, abrupt loop cuts, reversed direction or any engine sound left behind."
+    },
+    {
+      "id": "trade-spread",
+      "title": "Spatial arbitrage",
+      "modules": [
+        "economy",
+        "logistics",
+        "strategy"
+      ],
+      "terms": [
+        "bid-ask spread",
+        "opportunity cost",
+        "carrying capacity",
+        "price discovery"
+      ],
+      "cue": "Is the distant high price worth the carrying cost and the chance of a price change?",
+      "rule": "Compute each location's buy and sell quotes from its demand and current market cycle. Limit cargo by capacity and subtract travel costs from the projected margin, marking old quotes with their age.",
+      "feel": "Show available space filling by lot. Keep paid price beside the latest quote and break out the realized travel cost on arrival.",
+      "study": "Study a market quotation board and a loaded handcart. Record how prices, units, timestamps and remaining capacity can be read at a glance.",
+      "test": "Compare an immediate local resale with a delivery after one quote update. Fail if a free local loop generates profit, cargo duplicates or stale prices are presented as guaranteed."
+    },
+    {
+      "id": "offline-accrual",
+      "title": "Offline progression",
+      "modules": [
+        "idle",
+        "persistence",
+        "economy"
+      ],
+      "terms": [
+        "elapsed time",
+        "accrual cap",
+        "fractional carry",
+        "checkpoint"
+      ],
+      "cue": "Should the player improve production or expand storage before leaving?",
+      "rule": "Multiply the saved rate by nonnegative time since the last checkpoint up to a disclosed limit. Preserve fractional progress, cap at available space and persist a nondecreasing checkpoint with the award.",
+      "feel": "Show elapsed time, goods earned and time spent full separately. Let the player skip the count-up and act on the bottleneck.",
+      "study": "Compare time-lapse frames of a conveyor feeding a bin. Mark the first frame at capacity and the interval with no further gain.",
+      "test": "Compare a fixed-rate active interval to reopening after the same interval below the cap. Fail if totals diverge, a repeated open grants more or rolling the clock back creates time."
+    },
+    {
+      "id": "reserve-transfer",
+      "title": "Resource allocation",
+      "modules": [
+        "survival",
+        "logistics",
+        "crafting",
+        "vehicles"
+      ],
+      "terms": [
+        "resource sink",
+        "transfer rate",
+        "reserve capacity",
+        "soft lock"
+      ],
+      "cue": "Should the player refill now for faster travel or keep a reserve to open the next route?",
+      "rule": "Transfer the minimum of available stock above the chosen reserve, free capacity and rate times elapsed time. Calculate gate eligibility from current stock and leave a slow way back to supply.",
+      "feel": "Animate the same quantity draining and filling both gauges. Mark the required reserve with a notch and stop the transfer sound at zero flow.",
+      "study": "Find a paired tank transfer with visible levels. Track the lag between opening the valve, level change and shutoff.",
+      "test": "Approach the gate with the reserve protected and again after spending below it. Fail on a stale open cue, created stock or a stranded player with no recovery."
+    },
+    {
+      "id": "paired-simulation",
+      "title": "Controlled simulation experiments",
+      "modules": [
+        "farming",
+        "ecology",
+        "simulation",
+        "branching"
+      ],
+      "terms": [
+        "common random numbers",
+        "counterfactual",
+        "population variance",
+        "selection pressure"
+      ],
+      "cue": "Did the player's selection change the next generation or was one exceptional outcome just luck?",
+      "rule": "Fork a common starting population. Keep weather draws tied to the same cycle and seed in each branch, vary one selection rule and record distributions over several cycles and seeds.",
+      "feel": "Align comparison views at a shared scale. Mark the chosen examples, the population median and the spread so that a single outlier cannot dominate the display.",
+      "study": "Collect top-down time-lapse frames of matched plots with a ruler in view. Measure both typical size and variation at the same age.",
+      "test": "Compare two selection rules under matched conditions, then reverse branch execution order. Fail if order changes a branch, a later edit rewrites its ancestor or a claimed effect disappears across repeated seeds."
+    },
+    {
+      "id": "contextual-affordances",
+      "title": "Contextual affordances",
+      "modules": [
+        "exploration",
+        "story",
+        "deduction",
+        "quests"
+      ],
+      "terms": [
+        "environmental storytelling",
+        "verb affordance",
+        "state flag",
+        "command parser"
+      ],
+      "cue": "Can the player infer what to inspect or use here without testing every possible command?",
+      "rule": "Resolve descriptions, sensory clues and valid actions from the same location and object state. Route typed verbs and buttons through one handler and mark unique rewards as consumed.",
+      "feel": "Lead with what changed on a return visit. Pair a sound or movement cue with a short descriptive alternative and keep repeat inspection useful.",
+      "study": "Compare two photos of a workbench before and after use. Identify the moved tool, fresh residue and empty space that imply the next action.",
+      "test": "Take a clue by typing, then revisit through the visual control in reverse order. Fail on contradictory descriptions, duplicate rewards or a clue that depends on a single sensory channel."
+    },
+    {
+      "id": "spaced-retrieval",
+      "title": "Spaced retrieval",
+      "modules": [
+        "learning",
+        "progression",
+        "puzzles"
+      ],
+      "terms": [
+        "retrieval practice",
+        "interleaving",
+        "scaffolding",
+        "transfer of learning"
+      ],
+      "cue": "Can the player apply a rule in a new setting after relying on a hint?",
+      "rule": "Store assisted and independent successes separately. Mix overdue reviews with new tasks, delay retries after feedback and bound consecutive misses before showing a worked example.",
+      "feel": "Keep the player's attempt visible beside a concise correction. Preserve input focus with the keyboard open and remove the hint on the later transfer task.",
+      "study": "Record a learner correcting a worked example on a small display. Note how much of the prompt and previous attempt remains visible while typing.",
+      "test": "Compare a hinted repeat with an unfamiliar unaided example, then reload after submission. Fail if both receive independent credit, a response scores twice or repeated misses trap the player."
+    },
+    {
+      "id": "interruptible-automation",
+      "title": "Interruptible behavior trees",
+      "modules": [
+        "idle",
+        "survival",
+        "roles",
+        "command"
+      ],
+      "terms": [
+        "priority selector",
+        "interrupt",
+        "retry budget",
+        "fallback behavior"
+      ],
+      "cue": "When should a helper finish its job, defend itself, retreat or return for lost goods?",
+      "rule": "Recheck danger during every task using threat count, usable equipment, health and escape cost. Save the interrupted goal, resume below a safer threshold and stop after a bounded number of failed recoveries.",
+      "feel": "Display the current intent and a brief reason when it changes. Mark the return destination and let a direct order cancel the pending retry.",
+      "study": "Sketch a courier's route before and after a temporary closure. Measure delay to reroute, extra travel and the point where the original route becomes viable again.",
+      "test": "Repeat a delivery under a weak threat and an overwhelming one, then block the return path. Fail on identical responses, rapid oscillation, endless retries or a canceled order resuming."
+    },
+    {
+      "id": "line-load",
+      "title": "Slack and tension",
+      "modules": [
+        "casting",
+        "landing",
+        "tether",
+        "physics"
+      ],
+      "terms": [
+        "slack",
+        "unilateral constraint",
+        "payout"
+      ],
+      "cue": "Should the player reel, give line or walk around an obstruction?",
+      "rule": "Track paid-out length and the path through confirmed contacts. Apply tension only when the path uses up the slack. Clamp reel drag and allow payout before the line breaks.",
+      "feel": "Let the bend, vibration and reel chatter follow load. Relax all three when the target turns back.",
+      "study": "Study a taut cord over a post from above and at eye level. Mark each tangent and how the free span sags.",
+      "test": "Reach the same point from either side of a post. Compare free length, peak load and the first safe move. Fail if the line passes through the post."
+    },
+    {
+      "id": "strike-window",
+      "title": "Pursuit and refusal",
+      "modules": [
+        "fish",
+        "retrieve",
+        "casting",
+        "ecology"
+      ],
+      "terms": [
+        "interception",
+        "dwell time",
+        "habituation"
+      ],
+      "cue": "Does the lure pass close enough, slowly enough and in view long enough to merit a chase?",
+      "rule": "Keep a fish position, facing, alertness and energy. Integrate visible time in reach, reduce interest with disturbance and resolve a strike only at intercept.",
+      "feel": "A following turn, wake or line twitch identifies the change of intent. Keep hidden fish plausible under cover.",
+      "study": "Trace the head, tail and lure on a sequence of shallow water views. Compare the wake with a stationary reflection.",
+      "test": "Repeat one cast with a pause on either side of cover. Log follow, refusal and contact before any award. Reject a bite guaranteed at release."
+    },
+    {
+      "id": "shot-shape",
+      "title": "Launch and rollout",
+      "modules": [
+        "stroke",
+        "lie",
+        "putting",
+        "sport"
+      ],
+      "terms": [
+        "lie",
+        "green break",
+        "rolling resistance"
+      ],
+      "cue": "Is it better to carry the front edge or arrive low and let the slope do the work?",
+      "rule": "Derive launch velocity and spin from signed contact error and swing speed. On landing, resolve bounce and rolling resistance against the sampled lie. Retain the actual rest position for the next stroke.",
+      "feel": "Show the strike plane and first bounce, then follow the final roll until the next lie can be read. Let the player skip travel without changing the result.",
+      "study": "Compare a side view at first impact with a low view along the slope. Mark carry, first deflection, break and stop.",
+      "test": "Change only contact offset with the same club and wind. Play out each miss. Then vary only pace on a side slope and compare the return putt."
+    },
+    {
+      "id": "search-memory",
+      "title": "Last known position",
+      "modules": [
+        "stealth",
+        "perception",
+        "horror",
+        "opponents"
+      ],
+      "terms": [
+        "occlusion",
+        "stimulus",
+        "confidence decay"
+      ],
+      "cue": "Will a distraction buy enough time to cross unseen?",
+      "rule": "Store the position and time of the last sensed event. Test occlusion separately for vision and sound. Widen the search as confidence decays and return to patrol after the search budget expires.",
+      "feel": "Turn the head before the body. Use a searching pose and a directional cue that survives muted play.",
+      "study": "Trace the sightline around a doorway and mark the last frame in which either actor can see the other.",
+      "test": "Break sight and move silently left or right. Reject tracking of the hidden route. Repeat with a loud step and check the new search center."
+    },
+    {
+      "id": "reload",
+      "title": "Reload interruption",
+      "modules": [
+        "arsenal",
+        "combat",
+        "equipment"
+      ],
+      "terms": [
+        "animation event",
+        "cancel window",
+        "ammunition accounting"
+      ],
+      "cue": "Can the player switch tools after ejecting the magazine and still finish the reload later?",
+      "rule": "Model chamber, magazine and reserve separately if the design needs them. Commit changes at named animation events. Interruptions retain only completed transfers.",
+      "feel": "Use distinct removal and seating sounds. Return the aiming pose only when the next action is legal.",
+      "study": "Mark tool contact, separation, reseating and return to aim on a side-view handling sequence.",
+      "test": "Swap a tick before and after seating. Check the next legal action and reconcile total rounds including spent or discarded ones."
+    },
+    {
+      "id": "blast-cover",
+      "title": "Cover and propagation",
+      "modules": [
+        "grenades",
+        "environment",
+        "arenas",
+        "opponents"
+      ],
+      "terms": [
+        "falloff",
+        "exposure fraction",
+        "fuse time"
+      ],
+      "cue": "Should the player take a short route behind a barrier or flee the radius?",
+      "rule": "Resolve travel, bounces and fuse on the game clock. Sample line of sight to multiple points on each target at detonation. Apply a single result per target and event.",
+      "feel": "Tie the tick rate and warning shape to time remaining. Place dust and fragments against the actual obstructing surface.",
+      "study": "Use an overhead plan of a corner and a low eye-level view to distinguish full, partial and false cover.",
+      "test": "Repeat the same throw with a solid and an open gate. Compare exposure and the opponent’s escape route. Fail if cover affects only particles."
+    },
+    {
+      "id": "counterplay",
+      "title": "Reward counterplay",
+      "modules": [
+        "streaks",
+        "roles",
+        "arenas",
+        "waves"
+      ],
+      "terms": [
+        "counterplay",
+        "telegraph duration",
+        "cooldown"
+      ],
+      "cue": "Can a defender identify a threatened area early enough to respond?",
+      "rule": "Grant each threshold crossing once. Reserve the charge on activation and define what interruption refunds. Separate warning, commitment, resolution and cleanup.",
+      "feel": "Show the footprint and direction before impact. Preserve a quiet interval for a response even under overlapping effects.",
+      "study": "Trace the slowest exposed actor’s escape distance and the nearest shelter on a plan view.",
+      "test": "Spend the same charge before and after the defender leaves cover. Compare escape opportunities and resource totals through respawn. Reject repeat grants."
+    },
+    {
+      "id": "witness",
+      "title": "Witness memory",
+      "modules": [
+        "social",
+        "relationships",
+        "quests",
+        "environment"
+      ],
+      "terms": [
+        "attribution",
+        "persistent identity",
+        "half life"
+      ],
+      "cue": "Who saw the incident, and will they still help on a return visit?",
+      "rule": "Separate reacting to a nearby event from attributing it to an actor. Track recent sentiment and long-term trust by stable identity. Limit which events can change either.",
+      "feel": "Use a shared startle reaction, then a distinct greeting, refusal or offer on the next approach.",
+      "study": "Sketch sightlines, facing and hearing range for three bystanders. Pair a neutral pose with a recognizing glance.",
+      "test": "Repeat the incident with a different responsible actor, then reload. Bystanders can flee in both runs. Reject blame assigned to an unseen or uninvolved player."
+    },
+    {
+      "id": "route-validity",
+      "title": "Reachability under generation",
+      "modules": [
+        "runs",
+        "puzzles",
+        "progression",
+        "exploration"
+      ],
+      "terms": [
+        "reachability",
+        "soft lock",
+        "random stream"
+      ],
+      "cue": "Can the player still recover after spending the only key on an optional branch?",
+      "rule": "Search over position, inventory and unlocked edges together. Reject impossible seeds or repair the earliest missing dependency. Keep generation and cosmetic random draws independent.",
+      "feel": "Repeat landmark shapes near equivalent gates and clearly signal irreversible exits.",
+      "study": "Draw the room graph, then overlay each key location and the last branch where the player can turn back.",
+      "test": "Replay the same seed after changing cosmetic density. Compare legal paths. Try spending a key early and prove the intended fallback or clearly warned failure."
+    },
+    {
+      "id": "contested-pass",
+      "title": "Pass interception",
+      "modules": [
+        "possession",
+        "sport",
+        "coop",
+        "opponents"
+      ],
+      "terms": [
+        "passing lane",
+        "possession",
+        "deflection"
+      ],
+      "cue": "Does the open teammate have time to receive before the defender closes the lane?",
+      "rule": "Test a swept ball path against reachable hands and a legal catch window. Resolve ties deterministically and transfer ownership once. Leave deflections loose.",
+      "feel": "Turn shoulders toward the receiver, release at finger separation and delay the possession cue until control.",
+      "study": "Trace the wrist at release and plot the flight against a defender’s reach on a court diagram.",
+      "test": "Replay the same pass with an early and a late cut. Compare first touch, ownership and next legal shot. Reject a ball homing through a blocker."
+    },
+    {
+      "id": "safe-return",
+      "title": "Checkpoint recovery",
+      "modules": [
+        "recovery",
+        "persistence",
+        "coop",
+        "survival",
+        "runs"
+      ],
+      "terms": [
+        "checkpoint",
+        "rollback scope",
+        "idempotence"
+      ],
+      "cue": "What effort survives a fall or missed rescue, and where is it safe to resume?",
+      "rule": "Store the last verified reachable start, committed rewards and encounter state separately. Restore only the intended scope and clear transient forces and queued triggers.",
+      "feel": "Show the return anchor before the hazard. Reorient toward the next legal move with the retained cost visible.",
+      "study": "Frame the last safe ledge and the first post-return input from the live camera. Include a route that closes during play.",
+      "test": "Fail twice while the exit closes. Compare inventory, objective progress, companion location and ability to act. Reject duplicated rewards or a stranded player."
+    },
+    {
+      "id": "pressure-budget",
+      "title": "Wave scheduling",
+      "modules": [
+        "waves",
+        "strategy",
+        "building",
+        "opponents"
+      ],
+      "terms": [
+        "threat budget",
+        "bottleneck",
+        "path cost"
+      ],
+      "cue": "Should the player repair a breach or leave it open to concentrate the next wave?",
+      "rule": "Allocate a threat budget by path travel time, attack overlap and living enemies. Recompute available lanes when a wall changes. Preserve a fallback action when all lanes close.",
+      "feel": "Announce the lane in world space. Delay secondary flashes until the last warning can be read.",
+      "study": "Sketch two routes entering a choke point and chart the overlap between warnings and arrivals.",
+      "test": "Change one barricade at the same spawn time. Compare route, arrival and repair window. Reject spawns inside walls and attacks with no viable response."
+    },
+    {
+      "id": "contact-wear",
+      "title": "Material wear",
+      "modules": [
+        "terrain",
+        "environment",
+        "equipment",
+        "creation",
+        "building"
+      ],
+      "terms": [
+        "roughness",
+        "metalness",
+        "bevel"
+      ],
+      "cue": "Can the player read which edge takes contact and which surface is safe?",
+      "rule": "Separate the substrate from the coating. Mask exposed metal by plausible handling, impact and abrasion. Vary roughness independently of color. Use geometry where a chip changes the silhouette.",
+      "feel": "Reserve the tightest moving highlights for exposed edges. Preserve the interaction cue in flat light and at the lowest texture resolution.",
+      "study": "Compare the painted corner under grazing and diffuse light. Measure the ratio of worn strip width to bevel width, then inspect at play size.",
+      "test": "Rotate the key light with identical geometry and compare intact and worn regions. Reject permanent painted highlights, sparkle at distance or wear that falsely implies damage."
+    },
+    {
+      "id": "route-reading",
+      "title": "Landmark navigation",
+      "modules": [
+        "exploration",
+        "traversal",
+        "vehicles",
+        "stealth"
+      ],
+      "terms": [
+        "sightline",
+        "visual hierarchy",
+        "atmospheric perspective"
+      ],
+      "cue": "Can the player choose a route and regain their bearings without staring at a map?",
+      "rule": "Place a recognizable destination above overlapping terrain. Reveal one intermediate marker before each fork and make the branches differ in exposure, access or cost.",
+      "feel": "Use silhouette and value separation for distant recognition. Trim foreground clutter at the commitment point.",
+      "study": "Study a ridgeline path in three crops. Mark where the destination disappears and the last point from which a route can be changed.",
+      "test": "Traverse both directions with markers disabled and reduced draw distance. Record the first wrong turn and the cue that allows recovery."
+    },
+    {
+      "id": "input-edges",
+      "title": "Input event buffering",
+      "modules": [
+        "traversal",
+        "combat",
+        "rhythm",
+        "local"
+      ],
+      "terms": [
+        "edge detection",
+        "input latency",
+        "timestamp"
+      ],
+      "cue": "Will a quick tap between updates trigger once, even when another control is held?",
+      "rule": "Queue press and release edges with timestamps per device. Consume each eligible press once inside its action window, expire stale events and clear held inputs on focus loss.",
+      "feel": "Acknowledge receipt immediately and distinguish that cue from the committed action. Preserve a low-motion cue for success.",
+      "study": "Compare a control trace with the simulation ticks and first responsive pose. Mark a tap shorter than a single display interval.",
+      "test": "Replay taps between ticks at two display rates, then hold and change focus. Reject missed taps, unintended repeats and actions after resume."
+    },
+    {
+      "id": "companion-catch",
+      "title": "Rendezvous timing",
+      "modules": [
+        "coop",
+        "traversal",
+        "recovery",
+        "roles"
+      ],
+      "terms": [
+        "relative motion",
+        "contact volume",
+        "follow through"
+      ],
+      "cue": "Can the partner catch a falling actor now or should the player wait for a better approach?",
+      "rule": "Predict a reachable meeting point from relative motion and limits on acceleration. Accept the catch only inside a shared contact volume. Transfer velocity on success and keep committed progress on a miss.",
+      "feel": "Lead the catch with gaze and a reaching pose. Compress at contact, then separate the rebound from the approach sound.",
+      "study": "Track both centers, the approaching hand and the load-bearing point through anticipation, contact and recovery.",
+      "test": "Request help early, on time and too late from one falling path. Compare closest approach, retained progress and the next reachable platform."
+    },
+    {
+      "id": "frame-budget",
+      "title": "Frame pacing",
+      "modules": [
+        "simulation",
+        "command",
+        "racing",
+        "arenas"
+      ],
+      "terms": [
+        "frame pacing",
+        "percentile",
+        "instancing"
+      ],
+      "cue": "Can the player still act on a warning when many entities and effects arrive together?",
+      "rule": "Record simulation, render and presentation times independently where possible. Cull distant cosmetic work and batch repeated meshes before reducing the frequency of gameplay decisions.",
+      "feel": "Preserve the first readable warning frame, stable aiming and contact poses under load. Use separate thresholds for dropping and restoring detail.",
+      "study": "Record a dense approach twice with the same camera. Align a frame-time trace with the first visible warning and the impact.",
+      "test": "Replay identical inputs at two quality levels on the target device. Compare p95 and p99 frame time, missed cues, and game outcomes. Reject faster averages that hide new stalls."
+    },
+    {
+      "id": "sound-surface",
+      "title": "Surface sound synthesis",
+      "modules": [
+        "physics",
+        "traversal",
+        "terrain",
+        "vehicles"
+      ],
+      "terms": [
+        "transient",
+        "crossfade",
+        "voice stealing"
+      ],
+      "cue": "Can a player hear the change from rolling contact to sliding or free motion?",
+      "rule": "Drive continuous layers from speed relative to the surface, slip and load. Trigger a separate transient on new contact. Bind looping voices to the active object and stop them on exit.",
+      "feel": "Crossfade textures across seams, leave space for short warnings and pair essential changes with a visible or tactile cue.",
+      "study": "Compare a waveform to slow footage of a rolling object crossing a seam and falling clear. Mark onset, sustain and decay.",
+      "test": "Cross at equal speed on two materials and leave mid-loop. Reject chatter at the seam, a stuck voice or changes to game state when muted."
+    },
+    {
+      "id": "flipper",
+      "title": "Rotating contact",
+      "modules": [
+        "physics",
+        "environment",
+        "runs"
+      ],
+      "terms": [
+        "lever arm",
+        "restitution",
+        "tunneling"
+      ],
+      "cue": "Should the player hold a ball in the cradle, shoot immediately or wait until it rolls toward the tip?",
+      "rule": "Sweep the rotating surface over each physics step. At contact subtract the local flipper velocity, resolve the incoming normal and tangent components, then transform back to world velocity. Stabilize resting contact separately.",
+      "feel": "Anchor the pivot visually. Separate the button click, end stop and ball impact. Scale the last sound by closing speed.",
+      "study": "Trace a hinged arm from above at rest, at mid-stroke and against its stop. Mark the contact point along the arm.",
+      "test": "Use the same feed and vary only the press time. Compare outgoing angles and lane reached. Fail on a tunneling ball or a resting ball gaining energy."
+    },
+    {
+      "id": "hit-confirm",
+      "title": "Hit confirmation",
+      "modules": [
+        "combat",
+        "opponents",
+        "online"
+      ],
+      "terms": [
+        "hitstop",
+        "hit confirm",
+        "blockstun"
+      ],
+      "cue": "Can the player tell whether to commit to a follow-up or recover after a miss?",
+      "rule": "Issue one resolved event per action, target and allowed hit index. Branch on miss, guard or hit. Apply brief pose emphasis separately from the authoritative clock and accept follow-up input in the legal window.",
+      "feel": "Lead with silhouette, accent the contact and return to a controllable pose. Cap shake and flash independently. Preserve a distinct sound and a low-motion response.",
+      "study": "Lay out anticipation, first contact and recoil at a common scale. Check which silhouette remains legible when the effect is hidden.",
+      "test": "Repeat a swing against empty space, a guard and an exposed target. Count confirmed effects. Disable impact visuals and verify identical damage and timing."
+    },
+    {
+      "id": "cutaway",
+      "title": "Selective cutaway",
+      "modules": [
+        "exploration",
+        "building",
+        "command",
+        "local"
+      ],
+      "terms": [
+        "depth buffer",
+        "cutaway",
+        "picking"
+      ],
+      "cue": "Can the player still select an actor behind a roof while a nearby rival remains concealed?",
+      "rule": "Test the view to controlled actors against occluding pieces. Fade or cut only the obstructing surfaces, restore after a clear interval and keep physical collision and opponent sight tests independent.",
+      "feel": "Retain a footprint or rim as a depth cue. Hold camera orientation and prevent flicker when the actor crosses a seam.",
+      "study": "Overlay a roof plan on the actual play view. Trace actor silhouettes through the doorway and around each corner.",
+      "test": "Move one actor behind the roof while the second stays outside. Verify selection, restored geometry and unchanged opponent visibility. Repeat with roles reversed."
+    },
+    {
+      "id": "seat-transfer",
+      "title": "Control transfer",
+      "modules": [
+        "roles",
+        "local",
+        "coop",
+        "vehicles"
+      ],
+      "terms": [
+        "input routing",
+        "possession transfer",
+        "hot plugging"
+      ],
+      "cue": "Can one participant take over steering while the other keeps aiming or issuing orders?",
+      "rule": "Map each input device to a role and controlled entity. Change assignments atomically, clear stale held commands, and give abandoned roles a declared fallback. Preserve each tool’s current cooldown.",
+      "feel": "Show a brief ownership cue on the newly controlled actor. Keep independent reticles, selection highlights or tactile signals distinguishable.",
+      "study": "Draw input routes for both roles before and after a seat change. Mark actions that can occur while a shared menu is open.",
+      "test": "Switch seats during simultaneous input, disconnect one controller and return to solo. Reject duplicated actions, invisible actors or a role that nobody can control."
+    },
+    {
+      "id": "surface-history",
+      "title": "Surface deformation",
+      "modules": [
+        "terrain",
+        "traversal",
+        "simulation",
+        "environment"
+      ],
+      "terms": [
+        "height field",
+        "compaction",
+        "deposition"
+      ],
+      "cue": "Is the packed path faster than crossing a fresh patch, and how long will that advantage last?",
+      "rule": "Keep a bounded field of depth and compaction. Deposit swept contact over distance and load, reduce available loose material and update refill by elapsed weather time. Sample the same field for resistance and appearance.",
+      "feel": "Gather loose grains along the edges, compress the center and fade airborne material faster than persistent tracks.",
+      "study": "Photograph fresh and repeated tracks at low grazing light. Compare rut width, ridge height and the point where contact stops.",
+      "test": "Take the same line twice before refill, then repeat after refill. Compare measured resistance and emission. Reject grooves under airborne actors or an instant refill at tile seams."
+    },
+    {
+      "id": "sprite-pivot",
+      "title": "Sprite registration",
+      "modules": [
+        "traversal",
+        "exploration",
+        "equipment",
+        "creation"
+      ],
+      "terms": [
+        "registration",
+        "attachment socket",
+        "depth sorting"
+      ],
+      "cue": "Can the player judge the feet and tool tip as a layered character turns behind a prop?",
+      "rule": "Store a common ground pivot and per-frame hand sockets. Align slices by world height. Sort overlaps at the correct depth and keep the collision footprint independent of transparent margins.",
+      "feel": "Preserve foot planting and consistent outline weight through direction changes. Add a contact shadow tied to the supporting plane.",
+      "study": "Request matching front, side, back and overhead views with a scale bar. Compare sole, grip and silhouette landmarks on a turn sequence.",
+      "test": "Turn in place with two different tools and pass in front of and behind a post. Reject pivot drift, detached grips and depth order changes that hide a legal action."
+    },
+    {
+      "id": "selective-mix",
+      "title": "Audio perspective",
+      "modules": [
+        "vehicles",
+        "horror",
+        "stealth",
+        "environment"
+      ],
+      "terms": [
+        "attenuation",
+        "low pass filter",
+        "spatialization"
+      ],
+      "cue": "Can the player locate an approaching object when the camera is inside, outside or behind cover?",
+      "rule": "Evaluate listener position and facing independently of the camera effect. Crossfade cabin and exterior layers by enclosure, attenuate blocked paths and keep a separate gain for warnings.",
+      "feel": "Preserve the onset that signals danger. Let distant mechanical detail recede behind nearby movement and provide a directional visual alternative.",
+      "study": "Compare matched recordings from either side of a barrier at the same source speed. Mark the change in high frequencies and first audible approach.",
+      "test": "Move the listener behind a wall on the same route, then change views twice. Reject duplicate loops, reversed direction or a lost warning in mono."
+    },
+    {
+      "id": "motion-blend",
+      "title": "Locomotion blending",
+      "modules": [
+        "traversal",
+        "vehicles",
+        "sport",
+        "recovery"
+      ],
+      "terms": [
+        "blend space",
+        "phase alignment",
+        "root motion"
+      ],
+      "cue": "Can a player feel the transition from braking to a planted turn without losing steering?",
+      "rule": "Use ground-relative velocity and signed turn rate to choose adjacent poses. Synchronize foot phases across cycles. Transition to a separate airborne state at liftoff and latch the landing contact before blending back.",
+      "feel": "Let hips settle over the loaded leg while loose equipment trails and settles. Keep input response independent of visual easing.",
+      "study": "Mark hip height and foot contact on a side-view run, stop and reverse. Check silhouettes at the first frame after each command.",
+      "test": "Reverse halfway through a stride and land while steering. Compare time to velocity change and foot slip at two frame rates. Reject input held hostage by an exit animation."
+    }
+  ],
+  "terms": {
+    "accrual cap": "A limit on the time or quantity that can count toward accumulated rewards.",
+    "active frames": "The portion of an attack animation during which contact can register a hit.",
+    "activity schedule": "A timetable that assigns characters different tasks and destinations as game time advances.",
+    "adhesion": "Resistance to separating two surfaces, such as food sticking to a pan.",
+    "advection": "The transport of floating particles or other quantities by a moving fluid.",
+    "airspeed": "How fast an object moves relative to the surrounding air.",
+    "alpha channel": "The part of a pixel's data that specifies its opacity when combined with other imagery.",
+    "ammunition accounting": "Tracking stored, loaded, fired and discarded rounds separately to prevent loss or duplication.",
+    "angle of incidence": "The angle between an incoming ray and the line perpendicular to the surface it hits.",
+    "angular velocity": "The rate and direction of rotation, measured as angle per unit time about an axis.",
+    "angular wraparound": "Treating headings a full turn apart as equivalent when measuring turns across zero.",
+    "animation event": "A named instant on an animation timeline that triggers an associated action.",
+    "area of effect": "The region in which an ability can affect eligible targets.",
+    "atmospheric perspective": "The reduction of contrast and change of color with distance through a medium.",
+    "attachment socket": "A named local transform used to mount equipment or effects on a moving part.",
+    "attack time": "How quickly an audio processor applies a gain change after its trigger.",
+    "attenuation": "Reduction of a signal’s strength with distance, obstruction or an explicit gain control.",
+    "attribution": "Assigning responsibility for an observed event to a specific actor.",
+    "ballistic trajectory": "The path a released object follows under gravity, sometimes with air resistance.",
+    "batch size": "The number of units a station handles together in one operation.",
+    "beam splitting": "Dividing an incoming beam into separate paths that share its available power.",
+    "bevel": "A narrow sloped or rounded face replacing a sharp edge to catch light.",
+    "bid-ask spread": "The gap between what a market pays for an item and what it charges to sell it.",
+    "blend space": "A set of animations mixed according to continuous inputs such as speed and turning angle.",
+    "blockstun": "The period of limited action imposed on a defender after blocking a strike.",
+    "bottleneck": "A narrow passage or limited resource that restricts the rate of flow.",
+    "branching factor": "The number of possible next moves from a position in a search tree.",
+    "buffeting": "Irregular shaking caused by fluctuating aerodynamic forces on a moving body.",
+    "bus compression": "Controlling loud peaks by reducing the combined gain of sounds routed through a shared mixer channel.",
+    "cancel window": "The interval during which another command may interrupt the current action.",
+    "carrying capacity": "The maximum load a character or vehicle can transport under the current rules.",
+    "checkpoint": "A saved point in game progress used to resume play or calculate subsequent changes.",
+    "client prediction": "Simulating the likely result of local input before the server responds.",
+    "cohesion": "A steering force that draws agents toward the center of their local group.",
+    "command parser": "Code that translates typed instructions into recognized game actions, targets and optional arguments.",
+    "common random numbers": "Using matching random draws across simulations to isolate the effect of changing one decision.",
+    "compaction": "Reduction of loose material volume under pressure, affecting subsequent contact response.",
+    "confidence decay": "A decline in the reliability assigned to an observation as it ages.",
+    "constraint propagation": "Using known facts to narrow possible moves and passing those deductions to related parts of a puzzle.",
+    "contact frame": "The animation frame when a moving tool, limb or object touches its target.",
+    "contact impulse": "The change in momentum a body receives from contact forces during a collision.",
+    "contact manifold": "A set of contact points describing how two colliding shapes touch in a physics step.",
+    "contact normal": "A unit vector perpendicular to the surface at the point of contact.",
+    "contact offset": "The distance and direction from a chosen reference point to the actual point of impact.",
+    "contact point": "The location where two surfaces meet, used to resolve impact and place effects.",
+    "contact time": "How long two surfaces remain touching during a collision or sustained interaction.",
+    "contact volume": "The region in which an overlap can register a particular interaction.",
+    "contested territory": "An area where rival groups actively compete for control or access.",
+    "control authority": "How much a control input can change motion under current conditions.",
+    "control threshold": "The required influence level or lead for a group to claim a region.",
+    "cooldown": "Time after using an ability before it becomes available again.",
+    "counterfactual": "An alternative outcome simulated from the same starting state under a different choice.",
+    "counterplay": "A meaningful choice available to someone affected by another player’s action.",
+    "countersteering": "During a drift, steering toward the slide to keep the vehicle from spinning.",
+    "coyote time": "A brief grace period after leaving a ledge when a jump still works.",
+    "cross-track error": "The perpendicular distance between the actual position and the intended path.",
+    "crossfade": "A gradual decrease in one signal while another increases to smooth a transition.",
+    "cutaway": "A selective omission of foreground structure to reveal an otherwise hidden interior.",
+    "damped oscillation": "Repeated motion around a resting position that shrinks with each swing or bounce.",
+    "deadline scheduling": "Ordering jobs by when they must finish to avoid late deliveries.",
+    "deflection": "A contact that redirects a moving object without necessarily granting control.",
+    "delayed consequence": "An outcome that appears later in play because of an earlier decision.",
+    "dependency graph": "A diagram of which game elements depend on which others to function or unlock.",
+    "deposition": "Adding material to a surface over time or at specific contact locations.",
+    "depth buffer": "Per-pixel depth values used to decide which fragments can be seen.",
+    "depth sorting": "Ordering rendered elements by distance or depth to resolve overlapping images.",
+    "dialogue state": "The remembered facts and choices that determine which lines or responses are available.",
+    "discard pile": "A card zone holding spent or rejected cards until the rules return or remove them.",
+    "distance attenuation": "Reducing a sound's level as its source moves farther from the listener.",
+    "dot product": "A scalar measuring directional alignment, equal to the cosine of the angle between unit vectors.",
+    "double-entry bookkeeping": "Recording each transfer as matching debits and credits so the game can reconcile every balance.",
+    "drag area": "The drag coefficient multiplied by the area an object presents to the airflow.",
+    "dwell time": "Time spent continuously inside a region or fulfilling a condition.",
+    "eddy": "A local swirl of fluid that can carry objects against the main current.",
+    "edge angle": "The tilt of a ski or board base relative to the local snow surface.",
+    "edge detection": "Recognizing the transition between released and pressed states independently of how long a button stays down.",
+    "elapsed time": "The interval between two game events or saved timestamps, measured on the relevant clock.",
+    "environmental storytelling": "Using the arrangement and condition of spaces and objects to suggest what happened there.",
+    "error localization": "Identifying the exact step or input where an attempt first went wrong.",
+    "event deduplication": "Recognizing repeated deliveries of the same event so its effects apply only once.",
+    "event log": "An ordered record of actions and outcomes with their simulation times.",
+    "event timeline": "A time-ordered record of discrete changes such as impacts, scores and transfers of possession.",
+    "exit speed": "The vehicle’s speed as it leaves a corner and begins the next section.",
+    "exit velocity": "The speed and direction of the ball immediately after it leaves the striking surface.",
+    "exposure fraction": "The proportion of sampled target points reachable from the source of an effect.",
+    "fall line": "The steepest downhill direction at a given point on a slope.",
+    "fallback behavior": "An alternative action an agent takes when its preferred plan cannot continue.",
+    "falloff": "The reduction in an effect’s strength as distance from its source increases.",
+    "finite line segment": "The straight path between two endpoints, excluding any extension beyond either end.",
+    "finite state machine": "A model with a limited set of states and explicit rules for moving between them.",
+    "fixed point": "A state that stays unchanged when the same update rule is applied again.",
+    "fixed timestep": "A constant interval of simulated time advanced by each physics update.",
+    "flood fill": "Expanding from a starting cell through neighboring cells that satisfy a shared condition.",
+    "follow through": "Motion that continues after the primary action stops as secondary parts settle.",
+    "foot planting": "Holding a supporting foot in place relative to the surface during a step.",
+    "four-connectivity": "A grid rule where cells sharing an edge count as neighbors and diagonal cells do not.",
+    "fractional carry": "Keeping incomplete units of earned progress so repeated rounding does not erase small gains.",
+    "frame pacing": "How evenly completed frames reach the display over time.",
+    "fuse time": "Delay on the simulation clock between arming an object and triggering its effect.",
+    "gain envelope": "A curve that controls how a sound's level changes over time.",
+    "gain smoothing": "Changing an audio level gradually to avoid clicks or abrupt shifts in loudness.",
+    "gait cycle": "One complete repeating sequence of limb motion during walking or running.",
+    "green break": "The sideways curve of a rolling ball under the influence of the slope.",
+    "grip socket": "A named attachment point and orientation on a prop that guides hand placement.",
+    "ground contact": "A collision with a supporting surface that allows grounded actions such as jumping.",
+    "habituation": "A weaker response after repeated exposure to the same stimulus.",
+    "half life": "Time required for a decaying quantity to fall to half its current value.",
+    "height field": "A surface represented by one height sample at each horizontal grid location.",
+    "hit confirm": "Recognizing a successful strike soon enough to choose a follow-up action.",
+    "hitstop": "A brief hold on movement or poses that emphasizes a confirmed impact.",
+    "hot plugging": "Connecting or removing an input device while the game continues to run.",
+    "hysteresis": "Using different thresholds to enter and leave a state so small changes cannot cause rapid switching.",
+    "idempotence": "The property that repeating the same operation leaves the same state as performing it once.",
+    "idempotency": "Processing the same request repeatedly has the same effect as processing it once.",
+    "impact attenuation": "Reduction in the strength of a collision or its feedback through damping or absorption.",
+    "impact velocity": "The velocity of an object just before it strikes another surface.",
+    "inertia": "A body’s resistance to changes in its motion under an applied force or torque.",
+    "influence decay": "The gradual loss of a group’s accumulated control points over time.",
+    "input buffer": "A short queue that preserves recent button presses until the requested action becomes available or expires.",
+    "input buffering": "Briefly remembering a button press so it can trigger when the action becomes legal.",
+    "input focus": "The control or game layer currently designated to receive player input.",
+    "input latency": "Elapsed time from issuing a command to observing its response.",
+    "input routing": "Directing actions from a device to the intended player, entity or interface.",
+    "instancing": "Drawing multiple copies of shared geometry with different transforms or attributes in one draw call.",
+    "interception": "Reaching a moving target or crossing its path at a predicted time and place.",
+    "interleaving": "Mixing different task types so players must decide which technique fits each situation.",
+    "interpolation": "Estimating values between known samples, such as a ghost's position between two recorded times.",
+    "interrupt": "An event that suspends or cancels an ongoing action before it finishes.",
+    "inverse kinematics": "Solving joint angles so a hand, foot or other endpoint reaches a target.",
+    "irradiance": "The light power arriving per unit area of a receiving surface.",
+    "keyframe interpolation": "Computing intermediate poses or values between recorded points on an animation timeline.",
+    "kinematic body": "A physics object driven along a prescribed path that can push other bodies without being pushed back.",
+    "lateral acceleration": "The sideways change in velocity per second that bends a rider’s path.",
+    "lateral grip": "The ability of tires or edges to resist sideways sliding against a surface.",
+    "legal move generation": "Computing the actions that the current player may take under the rules.",
+    "lever arm": "The perpendicular distance from the pivot to the line along which a force acts.",
+    "lie": "The ball’s resting location and surrounding conditions that constrain the next shot.",
+    "line rasterization": "Choosing the grid pixels that represent a continuous line between two points.",
+    "linear momentum": "An object's mass multiplied by its velocity, including the direction of travel.",
+    "look ahead": "A camera offset toward upcoming movement that reveals more of the route before a turn.",
+    "low pass filter": "A filter that reduces frequencies above a chosen cutoff more than lower ones.",
+    "metalness": "A material parameter distinguishing metallic reflection from the response of nonmetallic surfaces.",
+    "moving reference frame": "A coordinate system attached to a moving object, such as a vehicle or platform.",
+    "near clipping plane": "The closest boundary of the camera’s visible volume, where nearer geometry gets cut away.",
+    "nearest neighbors": "The other agents closest to a given position according to a chosen distance measure.",
+    "object permanence": "Keeping an object's identity and relevant state intact while it is outside the player's view.",
+    "occlusion": "An intervening surface blocking a view or attenuating a signal.",
+    "opportunity cost": "The value of the best alternative the player gives up by choosing an action.",
+    "overtime": "An additional period of play used to resolve a tied score after regulation.",
+    "passing lane": "The space a pass must traverse before a teammate can receive it.",
+    "path cost": "The accumulated traversal cost of a route, including distance, delay or risk.",
+    "payout": "Additional line released from the spool by the player or under load.",
+    "percentile": "A value at or below which a specified share of observations falls.",
+    "persistent identity": "An identifier that stays with the same entity through unloading, travel and reload.",
+    "phase alignment": "Synchronizing corresponding events in motion cycles so their contacts occur together during blending.",
+    "phase offset": "A timing difference between repeating motions, measured as a fraction or angle of a cycle.",
+    "picking": "Identifying the interactive object targeted by a screen coordinate or pointing ray.",
+    "population variance": "The average squared difference between each population member's measured value and the population mean.",
+    "pose interpolation": "Estimating intermediate positions and orientations between recorded poses to smooth playback.",
+    "possession": "Exclusive control that determines which participant can legally perform the next action on an object.",
+    "possession transfer": "Changing which controller owns a playable entity while preserving the entity’s state.",
+    "pre-roll": "The recorded action before a replay highlight that shows how the decisive event developed.",
+    "prefix matching": "Checking whether the inputs entered so far form the beginning of a valid answer.",
+    "prerequisite graph": "A map linking each action or clue to the conditions needed to unlock it.",
+    "price discovery": "The process by which bids, offers and trades reveal what players will pay for goods.",
+    "priority selector": "A behavior tree node that tries actions in priority order until one runs or succeeds.",
+    "prompt fading": "Gradually removing hints as the player demonstrates they can perform a skill independently.",
+    "queue discipline": "The rule deciding which waiting job a station will handle next.",
+    "random stream": "A separately advanced sequence of random choices used for one part of a simulation.",
+    "ray tracing": "Following rays through a scene to find intersections and model how light travels.",
+    "reach constraint": "A limit on how far a limb or tool can extend during an action.",
+    "reach envelope": "The region an actor or tool can reach from its current pose during an action.",
+    "reachability": "Whether a sequence of legal actions can lead from one state to another.",
+    "reconciliation": "Correcting a local prediction against confirmed game state while accounting for newer inputs.",
+    "recovery time": "The interval after an action before the actor can perform the next one.",
+    "recovery window": "The interval after an action when the character has limited options and may be vulnerable.",
+    "registration": "Aligning corresponding landmarks across successive images or layers in a common coordinate system.",
+    "relative motion": "Motion of one body measured from the position and velocity of another.",
+    "relative velocity": "The velocity of one body minus the velocity of another in the same coordinate system.",
+    "release time": "How quickly an audio processor returns toward normal gain when its trigger subsides.",
+    "reserve capacity": "The amount of storage or supply set aside to meet a future need.",
+    "reserve energy": "Energy held back to complete a return trip or handle an unexpected detour.",
+    "resource sink": "A rule that permanently removes a resource from circulation when players spend or consume it.",
+    "restitution": "The ratio of separating speed to approach speed along the contact normal in a collision.",
+    "retrieval practice": "Strengthening memory by asking players to recall a solution before showing the answer.",
+    "retry budget": "The maximum number of attempts or amount of time allowed before switching tactics.",
+    "ring buffer": "A fixed-size sequence that overwrites its oldest entries as new samples arrive.",
+    "rollback": "Restoring an earlier valid state after a failed transaction or incorrect prediction.",
+    "rollback scope": "The set of state changes reversed when restoring an earlier point in play.",
+    "rolling resistance": "Energy lost per distance rolled, often approximated by a surface-dependent opposing force.",
+    "root motion": "Translation or rotation of the character driven by movement of the animation root.",
+    "roughness": "A shading parameter describing microscopic surface variation that spreads reflected light.",
+    "scaffolding": "Temporary guidance that gradually fades as the player becomes more capable.",
+    "search depth": "The number of successive moves a solver explores from a starting position.",
+    "selection pressure": "The degree to which a selection rule favors certain traits in subsequent generations.",
+    "separation": "A steering force that pushes nearby agents apart to reduce crowding.",
+    "separation impulse": "A brief transfer of momentum that pushes two contacting bodies apart.",
+    "server authority": "The server makes the final decision about which actions succeed and how shared state changes.",
+    "sidechain ducking": "Automatically lowering one audio track when a signal on another track becomes active.",
+    "sightline": "An unobstructed line from the viewer to an object or navigational cue.",
+    "slack": "Line available beyond the length currently needed to connect the endpoints.",
+    "soft lock": "A situation where the game still runs but the player cannot progress without resetting.",
+    "solution path": "An ordered sequence of legal moves that reaches a puzzle's goal from its starting state.",
+    "source attribution": "Recording who supplied a clue so players can assess the speaker's viewpoint and reliability.",
+    "spatial hashing": "Grouping objects into buckets by position so nearby objects can be found efficiently.",
+    "spatialization": "Rendering sound with cues that convey the direction and distance of its source.",
+    "specific energy consumption": "Energy spent per unit of travel, often expressed in watt-hours per kilometer.",
+    "sphere sweep": "A collision test that moves a sphere along a path to find obstructions.",
+    "split time": "The elapsed time recorded when a racer reaches a particular checkpoint.",
+    "spray angle": "The horizontal direction of a batted ball relative to a reference line toward center field.",
+    "spring arm": "A virtual boom that holds a camera away from its target and can retract around obstacles.",
+    "sprite pivot": "The local anchor used to position, rotate and scale a sprite across frames.",
+    "state flag": "A stored true-or-false value marking whether a condition holds or an event has occurred.",
+    "state migration": "Converting older saved data into the structure expected by a newer game version.",
+    "state transition": "A change from one defined game state to another when an event or condition occurs.",
+    "stimulus": "An event an agent can detect through a particular sense.",
+    "stopping distance": "The distance a vehicle travels from brake application until it comes to rest.",
+    "stride length": "The distance between successive ground contacts of the same foot.",
+    "surface browning": "Visible darkening of a food surface as it cooks, used to signal doneness or burning.",
+    "swept collision": "Testing the path a shape travels between poses to catch impacts that individual samples miss.",
+    "swing plane": "The approximate plane traced by a bat or racket during the striking part of a swing.",
+    "symmetry reduction": "Treating positions with equivalent outcomes under rotation or reflection as a single search case.",
+    "tangential speed": "The magnitude of motion parallel to the surface at a contact point.",
+    "tangential velocity": "The velocity of a point along the tangent to its curved path.",
+    "telegraph duration": "Time between the first perceptible warning and the event it predicts.",
+    "thermal lag": "Delay between a change in heat input and the resulting temperature change inside an object.",
+    "threat budget": "A limit on simultaneous danger used to schedule opponents and hazards.",
+    "threat table": "A list of potential targets and the scores an enemy uses to prioritize them.",
+    "tie breaking": "A stated rule for resolving equal scores or influence when determining a winner.",
+    "tiebreak": "A special scoring procedure used to decide a winner after a tie.",
+    "time penalty": "Extra time added to a result for an error or rule violation.",
+    "time to impact": "The remaining time before an approaching hazard reaches a target or position.",
+    "timeline scrubbing": "Moving the playback cursor manually to inspect events in either direction.",
+    "timestamp": "A time recorded against a shared clock to order and compare events.",
+    "trajectory sampling": "Recording an object's position at selected times to reconstruct its movement for replay.",
+    "transfer of learning": "Applying a practiced skill in a new situation with different examples or conditions.",
+    "transfer rate": "The quantity of a resource that can move between stores per unit of time.",
+    "transient": "A short burst of energy at the onset of a sound, often identifying a contact.",
+    "transition guard": "A condition that must be satisfied before a state change can occur.",
+    "tunneling": "An object crossing a collider between discrete samples without registering the intervening impact.",
+    "turn radius": "The radius of the circle that best matches the current bend in a vehicle’s path.",
+    "undo history": "A record of edits that lets the player restore earlier states of a creation.",
+    "unilateral constraint": "A limit that resists motion in only one direction, such as a rope resisting extension.",
+    "velocity field": "A map giving the direction and speed of motion at each sampled position.",
+    "verb affordance": "A perceivable feature that suggests an available action, such as a handle that invites pulling.",
+    "visual hierarchy": "The order in which shapes, contrast and placement draw attention to information.",
+    "voice stealing": "Reassigning an occupied audio channel to a higher-priority sound when all channels are busy.",
+    "waypoint": "A marked position that guides an agent or player along a route.",
+    "win margin": "The lead over an opponent at victory, sometimes subject to a required minimum.",
+    "windup": "The preparation phase before an attack can connect, giving opponents time to react.",
+    "work in progress": "Materials or jobs that have entered production but still require processing before delivery.",
+    "yaw rate": "How quickly a vehicle turns about its vertical axis."
+  },
+  "modulePicks": {
+    "flight": "dynamic-pressure",
+    "terrain": "surface-history",
+    "tether": "line-load",
+    "possession": "contested-pass",
+    "waves": "pressure-budget",
+    "recovery": "safe-return",
+    "perception": "search-memory",
+    "service": "batch-scheduling",
+    "traversal": "jump-buffer",
+    "exploration": "route-reading",
+    "physics": "catch-volume",
+    "vehicles": "payload",
+    "racing": "drift",
+    "sport": "racket-return",
+    "casting": "line-load",
+    "retrieve": "strike-window",
+    "fish": "strike-window",
+    "landing": "line-load",
+    "stroke": "shot-shape",
+    "lie": "shot-shape",
+    "putting": "shot-shape",
+    "tournament": "match-resolution",
+    "combat": "hit-confirm",
+    "stealth": "search-memory",
+    "horror": "search-memory",
+    "environment": "contact-wear",
+    "roles": "target-lock",
+    "replay": "instant-replay",
+    "arsenal": "reload",
+    "grenades": "blast-cover",
+    "streaks": "counterplay",
+    "arenas": "blast-cover",
+    "opponents": "attack-telegraph",
+    "online": "authoritative-feedback",
+    "local": "seat-transfer",
+    "async": "authoritative-feedback",
+    "coop": "companion-catch",
+    "social": "witness",
+    "puzzles": "linked-puzzles",
+    "deduction": "paired-evidence",
+    "story": "contextual-affordances",
+    "branching": "paired-evidence",
+    "relationships": "witness",
+    "quests": "resident-schedules",
+    "equipment": "tool-contact",
+    "progression": "route-validity",
+    "survival": "reserve-transfer",
+    "crafting": "tool-contact",
+    "ecology": "paired-simulation",
+    "farming": "paired-simulation",
+    "building": "cutaway",
+    "creation": "continuous-brush",
+    "economy": "trade-spread",
+    "logistics": "batch-scheduling",
+    "simulation": "paired-simulation",
+    "strategy": "territorial-control",
+    "command": "local-steering",
+    "turns": "turn-state-machine",
+    "cards": "turn-state-machine",
+    "runs": "route-validity",
+    "rhythm": "input-edges",
+    "learning": "spaced-retrieval",
+    "idle": "offline-accrual",
+    "persistence": "safe-return"
+  }
+}

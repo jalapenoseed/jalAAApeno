@@ -11,6 +11,8 @@ node tests/seed.mjs
 node tests/key.mjs
 node tests/film.mjs
 node tests/movie.mjs
+node tests/techniques.mjs
+node tests/techniques-browser.mjs
 node tests/board.mjs
 node tests/gameplay.mjs
 node tests/tactics.mjs
@@ -32,6 +34,12 @@ For the material render test, set `CHROME` explicitly on machines where Chromium
 ## Seed and capture regression tests
 
 `tests/seed.mjs` uses an isolated history and the documented choices. It checks fresh draws, replay, recent exclusions, exhaustion and invalid inputs. `tests/key.mjs` runs the lock and key through a headless world with a real door, pickup and restore. `tests/film.mjs` needs FFmpeg and FFprobe. It uses a small local scene to decode and inspect frame count, overlay visibility, event audio sync and final mix replacement. It also rejects bad takes and short mixes. Run from the repo root.
+
+## Mechanics and polish
+
+Edit the source in `$S/references/techniques.json` and the viewer in `tools/techniques.template.html`. Keep one benchmark per recipe and one primary technique per system. Every term needs a definition. The six original visual studies live in a single pinned WebP. Review any new sheet and its provenance before updating the digest in `tools/package.py`. Keep private game names, files and reference paths out of the catalog and tests.
+
+Rebuild and run both technique tests. The Node test checks catalog integrity, CLI lookup, hybrids, custom studies and the board. Browser checks cover desktop and narrow views without a network. The gameplay suite also rejects missing study evidence, stale references and a copied comparison.
 
 ## Field guide
 
