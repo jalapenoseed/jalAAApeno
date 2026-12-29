@@ -11,6 +11,7 @@ node tests/seed.mjs
 node tests/key.mjs
 node tests/film.mjs
 node tests/movie.mjs
+node tests/board.mjs
 node tests/one-shot.mjs
 node tests/graphics.mjs
 node tests/feel.mjs
@@ -48,6 +49,8 @@ node tests/rig.mjs "$D/test.glb"
 ```
 
 ## One-shot and trailer checks
+
+`tests/board.mjs` exercises the required production board, modular coverage, prompt export and nonvisual play. Check a real project too. Compare the master target and each asset's acceptance test against the same action in the packaged build. Mark gaps explicitly. Synthetic fixtures establish checker behavior only.
 
 `tests/one-shot.mjs` checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
 

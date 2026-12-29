@@ -4,6 +4,7 @@ For a complete one-shot, deliver two separate 9:16 films with different scripts,
 
 ## Collect the evidence while building
 
+- For a one-shot, connect the [production board](production-board.md) to evidence from the same action. Keep the original target, a blockout, applicable rig or interaction tests and the finished gameplay take. Identify any concept shown as a concept. Use the real working transition to explain how jalAAApeno helped.
 - Save the first playable, test inputs, camera, build ID and a matched replay after each important fix. Record a design decision and a visible or audible consequence. Capture a failure while it still exists. If necessary, switch one feature off in a test build and label that comparison accurately.
 - Write a cue sheet for each film. Use the beat names below, start time in seconds (`at`), exact spoken line (`voice`) and visible evidence (`screen`). Note the take, test and game sound. Record a scratch read. Change the script or reshoot if the words promise more than the build delivers.
 - Use [trailer direction](trailer.md) for staging, performance and the uninterrupted player take. Use [capture checks](shorts.md) for framing, captions and the final mix. Preserve the score, resources or other HUD cues needed to follow the decision.

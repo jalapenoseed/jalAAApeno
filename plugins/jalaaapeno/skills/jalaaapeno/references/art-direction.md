@@ -2,6 +2,8 @@
 
 Use this for new games, one-shot handoffs and art passes. In a prompt, carry the chosen targets, asset sources, tests and fallback into the handoff. In a build, run them before duplicating characters, rooms or effects.
 
+Every one-shot starts with a [production board](production-board.md) before implementation. Use original studies where possible. Match the medium to the decision. For a card game, show a hand before selection, the legal targets and the resolved table. For an audio game, map the warning, response window and recovery in a cue and timing sequence. Keep the same asset or cue IDs through production and review.
+
 ## Choose the image worth building
 
 Pick the instant the player commits to the main action. Identify the subject, the obstacle or tool and the landmark that tells the player where to go. Give these first claim on modeling, animation and lighting time. Make a target frame from the **play camera** and a detail study for the closest intended shot. Use approved references or original [design sheets](design.md). Label concepts separately from captures.
@@ -19,6 +21,8 @@ Inspect the actual project and available tools. For each focal asset, compare vi
 Use sample bodies, primitive stand-ins and stock cycles for blocking. Replace or rework them to match the target before calling the scene finished. With limited tools, invest in one custom silhouette, articulated action and complete setting. Trim incidental variety first. Preserve the requested medium and style. If the target remains out of reach, name the missing asset or capability and mark the affected work provisional.
 
 ## Compare and repair
+
+Pair each critical board target with a real scene or playback from the build. Record the matching asset IDs, route and moment. Can a player spot the legal card at phone size or hear the warning over a busy mix in time to respond? Save the answer and the retest with the board. Mark unrun comparisons pending in a handoff.
 
 Save the approach, critical action and aftermath from one reproducible run. Inspect at play speed, then scrub the closest planned shot. Compare with the target at matched size and framing. For competing candidates, swap only the asset on the same route. Keep the strongest version that holds up in motion and fits the measured budget.
 

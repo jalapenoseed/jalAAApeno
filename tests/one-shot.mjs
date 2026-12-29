@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {check, template} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs'
 import {modules, recipes} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/modules.mjs'
+import {fixtureBoard} from './board-fixture.mjs'
 
 const cli = resolve('plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs')
 const dir = mkdtempSync(join(tmpdir(), 'one shot-'))
@@ -16,6 +17,7 @@ function run(...args) {
 }
 function fill(data) {
   data.build = 'Local fixture version 3'
+  data.board = fixtureBoard()
   data.requirements = {tide:{test:'Wait on the pier for a full tide.',observed:'The route closed and reopened.'}}
   for (const key in data.play) data.play[key] = 'Fixture result for '+key
   for (const [key,row] of Object.entries(data.modules)) row.observed = 'Recorded change in '+key
@@ -51,7 +53,14 @@ function movie(name, seconds, audio = true, size = '90x160') {
 
 try {
   for (const [id,list] of Object.entries(recipes)) {
-    const rows = template([id]).modules
+    const plan = template([id])
+    const rows = plan.modules
+    for (const gameOnly of [true,false]) {
+      const incomplete = gameOnly ? template([id],[],true) : plan
+      assert.ok(incomplete.board.master && incomplete.board.assets.length, id)
+      delete incomplete.board
+      assert.ok((await check(incomplete,dir)).some(e=>/missing board/i.test(e)),id)
+    }
     assert.deepEqual(Object.keys(rows),list.split(' '),id)
     for (const [key,row] of Object.entries(rows)) {
       assert.ok(Object.hasOwn(modules,key) && row.systems && row.test, key)
@@ -102,6 +111,24 @@ try {
   writeFileSync(join(dir,proof),JSON.stringify(hybrid))
   assert.equal(run('init',proof).status,1)
   assert.deepEqual(JSON.parse(readFileSync(join(dir,proof),'utf8')),hybrid)
+  function missingOrStale() {
+    const result = run('check',proof)
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/board/i)
+  }
+  missingOrStale()
+  const board = run('board',proof)
+  assert.equal(board.status,0,board.stderr)
+  const exportPath = join(dir,'game record.board.md')
+  const markdown = readFileSync(exportPath,'utf8')
+  writeFileSync(exportPath,markdown+'\n')
+  missingOrStale()
+  writeFileSync(exportPath,markdown)
+  hybrid.board.assets[0].prompt += ' Show both gate hinges.'
+  writeFileSync(join(dir,proof),JSON.stringify(hybrid))
+  missingOrStale()
+  const refreshed = run('board',proof)
+  assert.equal(refreshed.status,0,refreshed.stderr)
   assert.match(run('check',proof).stdout,/passed for game-only/)
   delete hybrid.modules.vehicles
   hybrid.modules.story.observed = 'TBD'

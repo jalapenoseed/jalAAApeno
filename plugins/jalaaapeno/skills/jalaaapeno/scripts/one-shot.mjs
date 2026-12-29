@@ -6,9 +6,10 @@ import {pathToFileURL} from 'node:url'
 import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
+import {makeBoard, checkBoard, exportBoard, checkExport} from './board.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const cuts = {
   commercial: {min:45, max:60, beats:['hook','rule','choice','escalation','payoff','invitation']},
@@ -32,7 +33,7 @@ function select(ids,add) {
 
 export function template(ids = [], add = [], gameOnly = false) {
   const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
-    build:'', unresolved:[], requirements:{'[name the mechanic]':{test:'',observed:''}}, play:entries(games)}
+    board:makeBoard(), build:'', unresolved:[], requirements:{'[name the mechanic]':{test:'',observed:''}}, play:entries(games)}
   data.modules = entries(select(ids,add), id => {
     const {systems,test,minimums,internet} = modules[id]
     const row = {systems,test,observed:''}
@@ -69,6 +70,7 @@ export async function check(data, directory = '.') {
   }
   if (!record(data)) return ['Expected a JSON object']
   if (!['game-only','both'].includes(data.delivery)) errors.push('Choose game-only or both')
+  errors.push(...checkBoard(data.board,true))
   need(data.build, 'build')
   if (!Array.isArray(data.unresolved) || data.unresolved.length)
     errors.push('List outstanding requirements in unresolved. Only an empty array passes.')
@@ -159,18 +161,24 @@ async function run([op,...args]) {
     return
   }
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
-    recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'}
+    recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},prompts:{type:'string'}
   }})
   if (positionals.length !== 1) throw Error(usage)
   const [file] = positionals
-  if (op === 'init') {
+  if (op === 'init' && v.prompts === undefined) {
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-    return console.log('Created '+file+'. Fill from real play and final exports. See references/one-shot.md.')
+    return console.log('Created '+file+'. Plan the production board first. See references/production-board.md and references/one-shot.md.')
   }
-  if (op !== 'check' || Object.keys(v).length) throw Error(usage)
+  const board = op === 'board'
+  if ((!board && op !== 'check') || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
   const data = JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
+  if (board) {
+    const path = exportBoard(data?.board,file,v.prompts)
+    return console.log('Production plan written to '+path+'. Verify against real play before delivery.')
+  }
   const problems = await check(data,dirname(resolve(file)))
+  problems.push(...checkExport(data?.board,file))
   if (problems.length) throw Error('Incomplete one-shot\n- '+problems.join('\n- '))
   console.log('Record checks passed for '+data.delivery+'. Verify play'+(data.delivery === 'both' ? ', speech and edit' : '')+' by hand.')
 }

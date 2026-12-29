@@ -16,7 +16,15 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.9.0
+## Version 0.10.0
+
+**Every one-shot starts with a [production board](plugins/jalaaapeno/skills/jalaaapeno/references/production-board.md).** Before building, the agent shows the key player decision at normal size, in detail and on the smallest intended output. It inventories the content and writes a standalone prompt for each distinct asset or cue. A racing game can specify a wheel, suspension travel and a braking marker. A card game can show legal moves and concealed information. An audio game can map the timing and direction of a warning. Pick only the areas the game uses and explain the rest.
+
+The board is required for custom games, hybrids and game-only builds. Prompt-only handoffs carry the board and individual prompts inline. Builds generate original studies, reuse suitable supplied artwork or document a necessary fallback. They compare actual play against the targets, record corrections and retest. The checker rejects incomplete plans, missing or stale board exports and unverified assets. It cannot judge an image or prove a playtest happened.
+
+For older projects, initialize a fresh record at a new path. Copy the new `board` section into the existing record, complete it from the project's actual design and run the export. Preserve prior observations and retest the relevant assets.
+
+### From 0.9.0
 
 **What changes when the player tries something different?** The new [gameplay QA guide](plugins/jalaaapeno/skills/jalaaapeno/references/depth.md) pairs two runs from the same starting point. Change one input or cue, predict both outcomes and compare what actually happens. If a rival ignores a warning, measure its choice of route before impact. Damage alone tells you little about its intelligence.
 
@@ -50,11 +58,13 @@ Run from your game directory with Node 22.12+ and set `S` to the installed skill
 ```sh
 node "$S/scripts/one-shot.mjs" list
 node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
-# Build, play, fill the record and review the two final movies.
+# Fill board in proof.json from the design. Export before implementation.
+node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
+# Build, compare, repair and retest. Record observations and review the films.
 node "$S/scripts/one-shot.mjs" check proof.json
 ```
 
-For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
+The export writes `proof.board.md` beside the record. Omit `--prompts` to skip the extra folder of individual text files. Keep project references private. For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
 
 ### Foundations from 0.6.0
 

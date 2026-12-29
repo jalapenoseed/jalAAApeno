@@ -19,6 +19,8 @@ node <skill>/scripts/one-shot.mjs list
 
 Use a recipe only when its full set fits. To omit unrelated defaults, list just the desired IDs with `--modules`. For a quiet habitat study, `--modules=ecology,exploration` leaves out farming, prices and crafting. Preserve every explicit requirement, including those missing from the catalog. Honor exclusions even when a familiar genre usually includes a feature.
 
+Every plan includes a [production board](production-board.md). Build the inventory from the actual interactions and content, even with a blank recipe or a hybrid. Link each player-facing element to its asset or cue ID in the design. Export the targets with `node <skill>/scripts/one-shot.mjs board proof.json` before implementation. Use an inline board and prompts for a prompt-only request.
+
 ## Turn the plan into play
 
 1. Check `recipes` and `add` against the brief. The first array contains recipe IDs, the second lists additional module IDs. Inspect each `modules[id]` entry. Make its `systems` and `test` concrete for this game. Identify what changes for the player when a choice succeeds, fails or is interrupted.
@@ -50,7 +52,7 @@ The checker counts distinct names. Test the differences yourself. A color swap c
 
 ## Verify the record
 
-Record the tested build. Fill each module's `observed` with the actual result and where to reproduce it. For any `inventory` minimum, list distinct playable items in the corresponding array. For `online`, record the verified `connection` using the [network test](full-game.md). Complete the remaining play checks and any [film evidence](launch-films.md).
+Record the tested build. Compare actual play with the board, fill each asset observation and complete the review. Re-export after target changes. Fill each module's `observed` with the actual result and where to reproduce it. For any `inventory` minimum, list distinct playable items in the corresponding array. For `online`, record the verified `connection` using the [network test](full-game.md). Complete the remaining play checks and any [film evidence](launch-films.md).
 
 ```sh
 node <skill>/scripts/one-shot.mjs check proof.json

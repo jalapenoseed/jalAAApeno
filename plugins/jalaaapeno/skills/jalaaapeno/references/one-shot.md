@@ -1,13 +1,15 @@
 # One-shot games and handoffs
 
-Apply [the starter questions and seed](start.md) once for a new design. Preserve answers, image traits, selected direction and exclusions. For **prompt only**, return the filled standalone handoff and stop. For a build, make these decisions briefly in the [design document](design.md), then implement, play, repair and package in this request. A complete game includes [two narrated films](launch-films.md) by default. Honor smaller scopes, game only, platform choices and custom delivery.
+Apply [the starter questions and seed](start.md) once for a new design. Preserve answers, image traits, selected direction and exclusions. For **prompt only**, return the filled standalone handoff with its complete board and individual prompts inline, then stop. For a build, make these decisions briefly in the [design document](design.md), then implement, play, repair and package in this request. A complete game includes [two narrated films](launch-films.md) by default. Honor smaller scopes, game only, platform choices and custom delivery.
 
 ## Plan for any type of play
 
 1. Read [full-game scope](full-game.md). Write down what a player would ask for in the next prompt after trying the obvious action. Include those essentials in the first pass. Set concrete breadth for this game, such as how many genuinely different spaces, strategies, tools, routes, compositions or endings it needs. Explain what changes between them. A single room can support many discoveries.
 2. Choose [modules](modules.md) by action and consequence. Use a recipe, combine several, select individual systems or invent the whole set. For a full competitive arcade shooter use `arena-fps` and its [specific acceptance tests](full-game.md#example-defaults-for-a-competitive-arcade-fps). A camera style alone never selects that recipe. For every genre specify what the player can actually use, what changes over time and how to verify it. Test high-risk dependencies early.
-3. At kickoff run `node <skill>/scripts/one-shot.mjs list`, then initialize one `proof.json` using the selected systems. Write bespoke tests for the original idea and explicit user requests. Plan the real gameplay take and the comparison for the technical film before the first version disappears. Keep the record and raw takes out of the shipped runtime.
+3. For builds at kickoff run `node <skill>/scripts/one-shot.mjs list`, then initialize one `proof.json` using the selected systems. Write bespoke tests for the original idea and explicit user requests. Plan the real gameplay take and the comparison for the technical film before the first version disappears. Keep the record and raw takes out of the shipped runtime.
 4. Design [matched trials](depth.md) around the first thing a curious player will try. For every applicable role, prop, tool, opponent and feedback system, predict a different decision when a relevant cue changes. Test what must stay identical too. For an arena FPS include the [class kits, reactive vehicles, grenade handling, tactical bots and killcam](depth.md#arena-shooter-acceptance) explicitly in the first handoff.
+
+5. Make the [production board](production-board.md) for every one-shot, including game-only, custom and mixed games. Start from the main player decision and account for the whole scope. Keep the same IDs in the design, asset assignments and test notes. Export the board before implementation. For prompt-only work include the filled equivalent in the handoff without requiring any tools.
 
 ## Decide what belongs
 
@@ -16,6 +18,16 @@ Write a sentence a new player can repeat without any title, lore or genre names.
 - **Separate requirements from inspiration.** Give each reference a job, such as steering feel, route design or wet metal under work lights. Pick one player role, objective, controlling rule and visual language. Preserve explicit combinations. Leave unrelated features, names, worlds and previous projects out. When the idea is open, choose the interpretation with the strongest playable decision and achievable image.
 - **Connect the systems.** Finish "because I did X, Y is different, so now I can Z." Carry a resource, position, memory or choice across transitions. Independent modes can share controls and learned rules while resetting their scores. Test the boundary in both directions. Preserve explicit combinations.
 - **Give everyone the same scene.** Share the sentence, input, state change, intended player view, asset targets and exclusions before splitting tasks. Integrate on the same replay. Let other teams propose improvements to that scene first.
+
+## Export the production board
+
+In the initialized record fill `board` using the [example and field guide](production-board.md#example-board). The planning command needs no playtest evidence, game executable, image service or films.
+
+```sh
+node <skill>/scripts/one-shot.mjs board proof.json --prompts=art-prompts
+```
+
+This validates the plan and writes `proof.board.md` beside the record. The optional flag adds one portable text file for the master and each asset in a new directory. The Markdown always includes all prompts. Use the board to generate the appropriate studies and direct the actual build. Preserve the earliest blockout and a matched view of the integrated work.
 
 ## Build one encounter before expanding
 
@@ -26,10 +38,13 @@ Write a sentence a new player can repeat without any title, lore or genre names.
 
 ## Write the handoff
 
-Replace brackets with playable specifics. Include the essential tests inline so a builder without the skill can follow them. Remove unused sections and adapt delivery to the request. For an existing game, retain its project, controls, progress and visual identity.
+Replace brackets with playable specifics. Include the essential tests inline so a builder without the skill can follow them. Keep the production board in every handoff. Adapt its contents and remove unrelated sections. For an existing game, retain its project, controls, progress and visual identity.
 
 ~~~text
 Build [title, platform, engine and scope]. Preserve [fixed answers and image traits]. Use [seed and chosen rule] throughout. I [action] to [goal] before [consequence]. Use [reference] for [specific property]. Carry [state] from [first action] into [next decision]. Leave out [distracting extras]. Run, playtest, fix and package.
+
+PRODUCTION BOARD
+Use [medium, style, scale, features and exclusions]. Master prompt [complete composition for the signature decision, its close detail and smallest intended output]. Inventory [named asset and cue IDs by system and scene]. For each distinct job include [ID, areas, role, states, source, owner, dependencies, standalone prompt with shared traits, and test]. Explain [inapplicable areas and why]. Use equivalent reading, listening or timing studies for nonvisual play. Produce or reuse the actual master board and studies where possible. Identify unavailable rendering and any fallback. Build to those targets and compare [matched route, captures, repair and replay]. Include the filled board here even when films are omitted.
 
 FIRST PLAYABLE
 Start at [landmark]. When [cue], use [input] to choose between [two tactics and costs]. Show [changed world state]. From [checkpoint], compare [passive or repeated input], [mistake and recovery] and [skilled variation]. Expect [distinct visible results]. If one thoughtless tactic dominates, change [rule] and retry before expanding. Test response, weight, contact, camera and restart at real speed.
@@ -60,10 +75,12 @@ Adapt this template to the medium. A finite story can close with no restart. A w
 
 ## Verify a build
 
+- Check every asset in play. Set `status` to `verified` only with its own `observed` result. Identify the target or documented fallback in [the production review](production-board.md#export-compare-and-close). Complete `board.review` from a reproducible take, comparison, correction or justification, and retest. Keep the original design target distinct from delivery observations. Re-export the board after editing its targets, sources, dependencies or tests. Keep the board outside the game runtime.
+
 - From a clean package, identify the build and tested platform. Complete `requirements` and `modules` from observed runs. In `play` record first input, a meaningful variation, system interaction, recovery or interruption, outcome, visuals, motion, sound, controls and access, and performance. Give actual observations and reproducible evidence. Where a channel is intentionally absent, explain the design choice and how you tested the alternative. Use `internet` for `connection` only after a separate-network session passes.
 - Complete [matched trials](depth.md#record-matched-trials) from real play. Check both predicted outcomes against actual results. Keep failures visible until repaired. A passing isolated damage, scoring or save test still needs its full player interaction checked.
 - Fill `films` from the final exports. Paths are relative to the JSON. For each [named beat](launch-films.md) record its start in seconds, a line actually spoken and what the viewer sees. In `review`, log the continuous player take and time range, what you heard in the encoded mix, and what reads muted at phone size. For a sound-led game check its visual or tactile alternative and also listen without picture.
-- Run `node <skill>/scripts/one-shot.mjs check proof.json` with Node 22.12+ and FFmpeg/FFprobe. It checks record completeness, module lists, ordered cues, distinct files, picture length, framing and audio coverage. It cannot establish that the tests happened, identify speech, or judge sync and quality. Replay and listen. Fix failures before claiming completion.
+- Run `node <skill>/scripts/one-shot.mjs check proof.json` with Node 22.12+ and FFmpeg/FFprobe. It checks the current board export, asset coverage and reported evidence, module lists, ordered cues, distinct files, picture length, framing and audio coverage. It cannot establish that the tests happened, identify speech, or judge sync and quality. Replay and listen. Fix failures before claiming completion.
 - Use `--game-only` on initialization for game-only work. For an explicitly different film brief, run the game check with that flag and separately verify the requested cuts against the user's durations, format, sound and branding. Keep equivalent review notes. If tools, hosting or tests are unavailable, record what remains unverified. Never substitute a narrower brief just to pass.
 
 ## Example of one rule doing several jobs

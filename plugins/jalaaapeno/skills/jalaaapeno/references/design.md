@@ -2,7 +2,7 @@
 
 ## GDD.md
 
-Keep only sections that serve this game. For a one-shot, use [full-game scope](full-game.md) to plan the connected systems and tests before building the first encounter. Keep the user's limits fixed.
+Keep only sections that serve this game. For every one-shot, plan the [full-game scope](full-game.md) and make the [production board](production-board.md) before implementation. Include it in standalone handoffs with the filled prompts and replay instructions. For nonvisual games use the equivalent cue, flow and timing board. Keep the user's limits fixed.
 
 ```
 # <Name>
@@ -15,7 +15,8 @@ The three touch buttons:
 The loop: show the cue, input, tradeoff, changed state and next decision.
 Influences: what to take from each and what to leave out.
 First encounter: same setup, different tactics, visible outcomes, retry.
-Art target: normal camera and closest view, asset choices, difficult pose, defects to fix.
+Production board · shared style and scale · named asset or cue IDs used in this decision
+First comparison · planned player view or timing · actual capture or playback · repair and retest
 
 ## Full run
 Launch, setup, first choice, development, recovery, result and return where relevant.
@@ -62,18 +63,20 @@ For [one-shot games and handoffs](one-shot.md), fill these choices before assign
 
 ## Image sheets, for Nano Banana or any other image tool
 
-Start from the multi-view evidence and scale ledger in the materials guide. Make original art from the observations. One sheet for one job. Modular means every piece can be cut out and used alone, so ask for clear space round each one. Keep one style line and paste it into every prompt.
+Start with the [reference observations and scale ledger](materials.md). Generate or draw original studies when possible. Give each distinct job its own ready-to-use prompt. Include the identity traits, view, size and shared style in each prompt so it works on its own. Keep IDs in filenames and notes. Use a neutral field for isolated parts and the game's actual lighting for play views.
 
-**Style line:** `<look>, <three colours>, neutral grey background, even soft light, no text, no logos, nothing cropped`
+**Shared style line** — `<medium and mark or surface>, <shape language>, <palette and accent meaning>, <scale reference>, <features to preserve>`
 
-1. **Turnaround:** "Character sheet of <who>, in plain fitted underlayer, relaxed A-pose, arms 30 degrees out, fingers apart, front, left side, back and three-quarter view at the same height, orthographic. <style line>"
-2. **Wardrobe:** "The same character's clothes laid out as separate pieces, one to a cell: hat, coat, shirt, trousers, boots, gloves, belt, pack. Each shown empty as if worn, front and back. <style line>"
-3. **Face:** "The same face: neutral, talking, pain, joy, eyes closed. Front view. <style line>"
-4. **Props:** "Nine separate objects from <place>, one to a cell, three-quarter view, same scale. <style line>"
-5. **Material:** "Flat photograph straight down on <material>, 1 metre across, even overcast light, no shadows, no objects." Use this as a study. Author matching albedo, height, bump and surface masks, then check the assembled tile in motion.
-6. **Key frame:** "Film still: <the one picture this game is for>, <hour>, <lens>."
+Adapt these six patterns to the board. Repeat a pattern for each applicable subject, location, part or state sequence.
 
-Check hands, seams, straps that go nowhere, and that front and back agree. Use the finished turnaround as the reference picture for sheets 2 and 3, so it stays the same person.
+1. **Subject and attachments.** "Show <subject> at rest from front, side and back at equal scale, plus one assembled three-quarter view. Keep <defining landmarks> aligned." Give each detachable garment, tool or prop a separate study showing its reverse, fastener and fit against the same reference.
+2. **Motion and 2D.** "Show <action or expression> from anticipation through contact and recovery in <count> equal cells. Fix <camera, pixel grid, pivot and baseline>. Leave padding for <extreme pose>." Show the interrupted branch separately. For layered scenery, align the horizon, edges and cutouts across planes.
+3. **Modular pieces.** "Isolate <one part> on <unit grid>. Show its footprint, profile, mating faces and the joint with <neighbor ID>. Keep <socket and dimensions> fixed across variants." Check corners, ends and moving clearances by assembling the kit.
+4. **Material.** "Show <surface and physical span> straight on in diffuse light, with <repeat feature> and no cast shadow." Author coordinated relief and surface masks from shared geometry. Test the tile in motion.
+5. **Interface and states.** "At <device size> show <control or game piece> idle, focused, active and unavailable in aligned cells. Preserve <hit area and icon>. Distinguish states by shape as well as color." Set real text in the game and check the longest label.
+6. **Play view and effects.** "At <actual camera and aspect>, frame <choice> with <cue, obstacle and outcome> clear at play size." For each effect issue a second prompt. "Isolate <effect> at warning, peak and decay on <compositing background>. Match <origin, timing and extent>. Leave <critical cue> clear."
+
+Check seams, contacts, anatomy where relevant and agreement between views. Validate generated guides against real dimensions, animation and gameplay before reuse.
 
 **From sheet to game**
 

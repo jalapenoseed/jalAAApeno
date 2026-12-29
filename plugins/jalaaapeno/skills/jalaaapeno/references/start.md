@@ -29,6 +29,8 @@ Run one draw for a new design. Keep the seed through implementation, debugging, 
 2. **Any creative constraints.** First write three complete, compatible alternatives for the open part in a private working JSON file. Give each a distinct decision, cost and visible consequence. If the mechanic is fixed, vary encounters or routes that use it. If only art is open, vary a visual approach to the same event. Drop anything that contradicts the answers, image traits, audience, format or available tools. Avoid recent games by meaning, even if renamed. Run `node <skill>/scripts/seed.mjs choices.json` to select one whole row. Never splice winners from different games. If everything is specified, preserve the exact design.
 3. **Use the result.** Put the seed, ordered choices or built-in version, selected rule, image traits and one-sentence game in private design notes. For handoffs include the seed and resolved direction inline. State the chosen idea briefly and continue without another approval step. Tie the lead model, control, first encounter, later twist, sound and trailer payoff to that rule. Run the [one-shot brief](one-shot.md) next.
 
+For every one-shot, turn those decisions into a [production board](production-board.md) before implementation, even without supplied images. Use the same named assets and style across the game. For nonvisual play map the cues, flow and timing. A prompt-only handoff carries the board, individual prompts and planned playback checks inline. Continue without another interview or sign-off.
+
 Example input for a game about flying one cargo glider to a mountain hospital. The pilot, location and delivery stay fixed.
 
 ```json

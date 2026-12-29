@@ -4,7 +4,7 @@ Use it only when the user asks for a swarm, a team or agents, and the session ca
 
 ## The order that works
 
-1. **The lead builds the floor first, alone.** Pick the kit, write the GDD, get one rough page playing with placeholder art, sound and screens behind the *final* method names. Prove it with the bot. Commit. Nobody starts before this.
+1. **The lead builds the floor first, alone.** Pick the kit and write the GDD. For every one-shot, prepare one shared [production board](production-board.md) before implementation. For nonvisual games share the cue, flow and timing board. Get one rough page playing with placeholder art, sound and screens behind the *final* method names. Prove it with the bot. Commit. Nobody starts before this.
 2. **Write `CONTRACT.md`.** Who owns which files, how to run and look, the method names everyone calls, the budget, the taste. Copy the rules of `screen.md` into it: **one camera, three buttons, a quiet screen**. Without that line every agent adds its own camera moves, its own counters and its own sparkle, and the sum is a mess.
 3. **Start them all at once**, each with its own files and nobody else's:
 
@@ -20,9 +20,12 @@ Use it only when the user asks for a swarm, a team or agents, and the session ca
 5. **Put it together alone.** One pair of eyes over the whole thing: same loudness, same sentence case, same button places. Then take away a third of what is on screen.
 6. **Prove it twice:** each place with the bot, then the whole game from title to ending in one run.
 
+The lead records board revisions in `CONTRACT.md` and sends changes to every affected owner. Compare the integrated scene or playback against the same board at play speed. Fix mismatched scale, cue timing or state changes in the owning files and rerun the shared route.
+
 ## What every brief needs
 
 - What to read first, and the only files it may write.
+- The shared style, named asset or cue IDs, one filled prompt per assigned job, adjacent parts to match and the moment to capture for comparison. Return evidence under those IDs.
 - The place in one picture, what the player does there minute by minute, and what is taught without words.
 - "Playable first with plain shapes and the bot passing. Then art. Then polish."
 - "Look, list the three worst things, fix, look again. At least twice, at 390x844 and 844x390."
