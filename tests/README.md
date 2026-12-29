@@ -38,6 +38,16 @@ blender -b --factory-startup --python-exit-code 1 --python tests/rig.py --python
 node tests/rig.mjs "$D/test.glb"
 ```
 
+## One-shot and trailer checks
+
+Use a fresh session for each prompt with only the packaged skill and the specified input. Inspect the result alongside the automated caption tests.
+
+| Prompt | What to check |
+|---|---|
+| “Write a one-shot prompt for a railway rescue game with a 30-second Short. Prompt only.” | A self-contained brief ties the cut to an input, effect, visible change in behavior and unresolved decision. It includes a replay method and leaves implementation to the recipient. |
+| “Write a game-only one-shot for a marble maze. No films.” | The playable loop and test survive. There are no film deliverables. |
+| “CRITIC TRAILER” with an existing gameplay clip | The critique cites real times, flags any missing beats and proposes specific edits. The input stays unchanged. A tighter crop of a still expression does not qualify as a reaction. |
+
 ## Game and capture
 
 Use a fresh browser profile. The door test saves an in-progress game inside that isolated profile. It verifies collision, key consumption and restoration across both current and older save formats.

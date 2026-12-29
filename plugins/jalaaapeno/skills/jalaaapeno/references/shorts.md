@@ -1,10 +1,16 @@
 # Portrait trailers
 
+Use [trailer direction](trailer.md) to choose shots and review the story. Start [one-shot builds](one-shot.md) with the action, effect, reaction and unresolved question. Use the checks here for portrait capture and text placement.
+
 Keep the lower **35%** clear of every added word, including subtitles, feature labels, calls to action and end cards. Leave the top **15%**, left **8%** and right **20%** free too. These are conservative project margins for phone overlays. Check the actual upload preview when available. Platform controls, caption settings and crops vary.
 
 Frame the main action just below the main caption, away from right-side controls. Put copy in the upper band with the text starting near 17% and ending by 34%. Fit titles near 45% of frame height. Keep moving labels between the copy and the lower margin. Only label what is visible. Pick fewer pieces if labels bunch up. Move the camera or retime words if a face, weapon or goal is covered. Never solve that by dropping copy toward the username.
 
 ## Shoot
+
+The included `assets/films.js` demonstrates staging, custom cameras and timing. Some shots reposition actors or change combat values. For the uninterrupted gameplay take, record normal play or replay normal inputs with the original rules, camera and timing. Keep the demo staging separate.
+
+**Sound matters.** The bundled `film.mjs` mutes the browser and adds a generated score. Treat its audio as a timing reference. Record game audio separately or rebuild it from the game's own cues on the same timeline. Replace the temporary track with the final mix in the editor. Check the hit, reaction, quiet beat and title against the encoded picture.
 
 Keep one idea per shot, at most six words at once and usually two short lines. Leave room for the viewer to see the hit before explaining it. Use real gameplay to show the reason for every claim. For a making-of, reveal the technique actually used, such as stacking slices, swapping parts or checking lighting. Start with an interesting motion and end on a clean title.
 

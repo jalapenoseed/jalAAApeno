@@ -4,6 +4,8 @@ Treat these as ordinary requests, including case changes, misspellings and synon
 
 ## Plan, run and check
 
+- **ONE SHOT / ONESHOT** — follow the [one-shot brief](one-shot.md). For a handoff, write the filled prompt and stop. For a full build, design trailer moments with the game and rehearse them at first playable unless films are excluded.
+- **TRAILER** — use [trailer direction](trailer.md) and the [capture guide](shorts.md). Prove the core action, feature the effect and reaction, then leave one new question open. For **CRITIC TRAILER**, give timecoded findings and specific recuts or missing takes without editing.
 - **PREP** — identify the main action and write a test the player can see. For multiple changes, give each a short ticket in the project's existing tracker or `TICKETS.md`. Include owner, files, dependencies and evidence of success. **TICKETS** shows status. **LEFTOVERS** resumes against the current files and unresolved tests.
 - **ZERG n / SWARM n** — split into independent tasks and run the ready ones in parallel where possible. Assign one writer per file. Agree on interfaces first. Combine the work and replay it together. Without parallel workers, do the same tasks in dependency order.
 - **BOSS “condition” / LOOP n** — reproduce the failure first, make a change, run the same test again. Default to three attempts when asked to loop. Stop on success. Identify any remaining failure and its evidence when the limit is reached.

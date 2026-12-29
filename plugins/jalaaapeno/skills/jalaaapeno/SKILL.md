@@ -1,6 +1,6 @@
 ---
 name: jalaaapeno
-description: Build, review and polish games with jalAAApeno. Use for one-shot games, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and 9:16 gameplay trailers or making-of films. Use VISUALS for 12-model instancing, reference-driven PBR materials, sun shadows, dust particles, volumetric light and color grading. Use GRAPHICS to search 512 technical terms or choose techniques by style, hardware and frame budget.
+description: Build, review and polish games with jalAAApeno. Use for one-shot game prompts and builds, existing prototypes, game-feel passes, JalapeñoScript game commands, POLISH, REALISM, HYPERREALISM, sprite stacking, Asset Forge, Blender, rigged GLB, browser and native engine work, and cinematic gameplay trailers, demo reels, 9:16 Shorts or making-of films. Plan signature effects, character expressions and an unanswered question during design. Show a complete gameplay payoff in the trailer. Use VISUALS for 12-model instancing, reference-driven PBR materials, sun shadows, dust particles, volumetric light and color grading. Use GRAPHICS to search 512 technical terms or choose techniques by style, hardware and frame budget.
 ---
 
 # jalAAApeno
@@ -18,13 +18,15 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 | VISUALS or a rendering request | [Six rendering checks](references/game-feel.md#visual-pass) and, for the browser kit, [controls and test scene](references/look.md#six-rendering-checks). Keep changes within the requested scene or effect. |
 | Movement, action, camera, audio or performance | `references/motion.md` for transitions, touch curves, contact, framing, replay and memory tests. |
 | MEGACOOK, PREP, SWARM, LOOP, BOSS, SKIN, GLOW, WIGGLE, NITRO or other JalapeñoScript | `references/commands.md` for dependencies, exclusion words and acceptance tests. |
+| One-shot prompt, handoff or full game from an idea | Use the [one-shot brief](references/one-shot.md) before production. For a prompt, return a filled standalone handoff. For a build, implement and test it. |
 | New game, story, characters or props | `references/design.md` for the GDD, modular sheets and animation slots. |
 | Every new 3D material, modular set or whole object | `references/materials.md`, then `scripts/pbr.py` and `assets/pbr.js` for map packing and loading. |
 | Asset Forge, Blender, skeletons, GLB or Unreal imports | `references/production.md` and `scripts/blender_export.py` for production and round-trip checks. |
 | Native game | `references/engines.md` and the target folder in `engines/`. Use the engine's own project, controller and build tools. |
 | Sprite stacking, rotating pixel sprites or layered pixel art | `references/sprite-stacking.md` and `assets/sprite-stack.js`. Use actual slices. |
 | Browser 3D, graphics or console looks | `references/kit.md` for the runtime, `references/look.md` for the rendering order, styles and budgets. |
-| Every gameplay trailer, making-of or vertical short | `references/shorts.md` for shot timing, captions, protected margins and final checks. |
+| Gameplay trailer, demo cut, TRAILER or trailer review | Use [trailer direction](references/trailer.md) for the story, effects, acting, edit, sound and timecoded review. |
+| Capture, making-of or vertical short | Use [capture and framing](references/shorts.md) for timing, captions, protected margins and final checks. |
 
 ## Start
 
@@ -36,12 +38,12 @@ Use these bundled guides directly. The game-feel pass and game commands work wit
 
 ## Build in playable steps
 
-1. Write a short `GDD.md` for a new game. Choose a hook, rules, world history, human stakes, objective, ending, visual language, sound and one test for the main verb. Share a clear design choice or visual early.
+1. Write a short `GDD.md` for a new game. Choose a hook, rules, world history, human stakes, objective, ending, visual language, sound and one test for the main verb. For builds with a trailer, plan a repeatable action, a signature effect, a visible reaction and a later unanswered question here. Share a clear design choice or visual early.
 2. **Research before generating.** Build a multi-view reference set and follow details into narrower searches. Include orthographic and exploded views, close-ups, surface relief, material channels, scale, wear and lighting. Use depth or Gaussian splats where useful. Reconcile conflicting views against a measured blockout. Tell the available AI to make original project geometry and maps from these observations. Generate tighter references for unresolved joints and surfaces. Keep source and rights notes outside the runtime.
 3. **Keep libraries private.** Never collect a creator's texture library into the skill, a default game or a repository. Include only freshly authored project outputs and explicitly cleared game assets. Keep raw reference images, scans, splats and private paths out. If external references are unavailable, flag estimated details and use original generated studies or the kit's 16 procedural surfaces. Never label an estimate as a scan.
 4. Block out the world in real units. Make silhouettes readable from the approach. For a third-person adventure, give the player at least two working interiors. Use `world.js` for terrain, weather, places, dressing and objective logic. Align waypoints to traversable doors and real interactables. Use stable IDs for doors and unique objects. Test returning after the key is consumed.
 5. Build a hero and a contrasting opponent or obstacle. For modular work test swappable parts on shared pivots and sockets. For whole assets inspect the full silhouette, UVs, weights and collision. Check a moving close-up in engine. Give each attack a visible anticipation, contact, recovery and interruption. Support both full-speed inputs and near misses.
-6. Make a first playable loop. For an adventure, set up quest steps, talk, items, loot, weapons, enemies, an ending and a restart. Give steps a visible destination, a completion condition and a hint if needed. For a physical game, log the last supported step, launch, free motion, collision and recovery. Show real gameplay at this point.
+6. Make a first playable loop. For an adventure, set up quest steps, talk, items, loot, weapons, enemies, an ending and a restart. Give steps a visible destination, a completion condition and a hint if needed. For a physical game, log the last supported step, launch, free motion, collision and recovery. Show real gameplay at this point. For a planned trailer, save the route and check the effect and performance in a rough take now.
 7. Run the integrated feel and art passes below. Drive footsteps, swings, impacts, surface changes and camera cues from shared events. Give quiet actions room. Test danger transitions, separate levels, mute and reduced motion.
 8. Build a studio card, title over the world, settings, pause, loading, help, creator and ending as the scope calls for. For a story game, keep the opening short, skippable and visually clear. Check touch reach, safe areas, left-handed controls, keyboard focus and resume. Verify the complete loop again before capture.
 
@@ -71,9 +73,11 @@ Require zero script errors and a completed objective. Inspect a close face, cont
 
 ## Film and hand over
 
-For a complete game, make a 9:16 gameplay cut and a making-of unless the user narrows the deliverables. Rewrite `films.js` around this game's action, including a clean hit, a viewpoint change and a quiet beat. Show the actual production steps. Use an original or authorized score. Apply the same margins in every editing or capture tool.
+For a complete game, make a 9:16 gameplay trailer and a separate making-of unless the user narrows the deliverables. Follow [trailer direction](references/trailer.md) for every gameplay cut. Open on a hook. Show one player decision through payoff uncut at normal speed in the actual gameplay camera. Let an effect change the scene and an actor's expression or behavior change in response. Give that reaction space in the mix. Escalate to a different choice and cut before its answer. End on the title and a verified next step when available.
 
-**Keep the bottom 35% clear of all added text.** Keep 15% free above, 8% on the left and 20% on the right. Set captions near the upper fifth, with six words or fewer. Put the title near 45% height. Preview both cuts with guides, then check a clean export at phone size. Reframe or split words if they cover action. Never move a caption down into the username area.
+When using the browser sample, rewrite `films.js` for this game. Follow [capture and sound notes](references/shorts.md). Use real production steps for the making-of. Check each final export at viewing size with sound and muted. In the trailer review, record times for the payoff, effect, reaction and unresolved setup. Fix missing beats within scope and recheck.
+
+**For portrait cuts, keep the bottom 35% clear of all added text.** Keep 15% free above, 8% on the left and 20% on the right. Set captions near the upper fifth, with six words or fewer. Put the title near 45% height. Preview both cuts with guides, then check a clean export at phone size. Reframe or split words if they cover action. Never move a caption down into the username area.
 
 ```sh
 node <skill>/scripts/film.mjs index.html hype guide 540x960 30 --stills --guides

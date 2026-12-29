@@ -6,8 +6,10 @@ A game production skill for Claude by Jalapeño Seed Productions. Start with a p
 
 **[Watch the 32-second trailer with sound](previews/jalaaapeno-trailer.mp4).** It shows two games: **BRAD: Best of Three**, which started as an idea about rock paper scissors, and **Low Water**, which started with no game idea at all. Low Water is included here to play.
 
-## Version 0.4.0
+## Version 0.5.0
 
+- **One-shot games and handoffs.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) ties trailer moments to playable events before animation and effects work begins. Use it to build a game or write a self-contained prompt for another builder.
+- **Cinematic gameplay trailers.** [Direct the cut](plugins/jalaaapeno/skills/jalaaapeno/references/trailer.md) around one uninterrupted gameplay payoff, a signature effect, a change in expression or behavior and a new question left open at the title. Review the encoded result at phone size with sound and muted.
 - **Game Graphics Field Guide.** Search [512 terms in 22 topics](plugins/jalaaapeno/skills/jalaaapeno/references/graphics-catalog.md). Each entry includes a practical test and a reference. Use [GRAPHICS](plugins/jalaaapeno/skills/jalaaapeno/references/graphics.md) for recommendations that fit the art direction, hardware and frame budget.
 - **Six rendering checks.** Run [VISUALS](plugins/jalaaapeno/skills/jalaaapeno/references/look.md#six-rendering-checks) on a playable route for 12-model instancing, PBR materials, sun shadows, dust particles, volumetric light and color grading. The bundled [browser test](plugins/jalaaapeno/skills/jalaaapeno/scripts/visuals.mjs) generates 12 unique shapes, places four copies of each and compares the same scene with each layer switched individually.
 - **Game feel is included.** Play the core action, score nine checks, address the weakest three and replay. The [complete pass](plugins/jalaaapeno/skills/jalaaapeno/references/game-feel.md) includes 12 genres, TypeScript helpers, accessibility, realism and the blind photo comparison. No second skill install is required.
@@ -48,6 +50,9 @@ The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. Wi
 - “GRAPHICS. My pixel game's camera jitters on phones. Pick two techniques, a fallback and a test I can repeat.”
 - “GRAPHICS. What are the two meanings of VSM and which one is my renderer using?”
 - “One shot me a game about a lighthouse keeper who steals ships.”
+- “Write a one-shot prompt for a storm rescue game with a 30-second gameplay trailer. Prompt only.”
+- “TRAILER. Show the rescue from the player camera, the wave hitting the deck and the captain’s reaction. Leave the second flare unanswered.”
+- “CRITIC TRAILER. Which shots repeat, where does the emotion land and what would you reshoot?”
 - “MEGACOOK the ski jump. Keep my speed off the lip and show the same landing before and after.”
 - “Run VISUALS from the hangar to the runway. Show the six comparisons, count models and instances separately, and report draw calls and frame times.”
 - “Build a little courier van from pixel slices. Let me swap the roof rack and rotate it.”

@@ -15,7 +15,7 @@ out = root / 'jalaaapeno.zip'
 entries = {'SKILL.md'}
 for directory, names in {
     'assets': 'index.html stack.html films.js game.js kit.js play.js world.js sprite-stack.js pbr.js',
-    'references': 'kit.md design.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md shorts.md sprite-stacking.md graphics.md graphics-catalog.md graphics.html NOTICE.txt',
+    'references': 'kit.md design.md look.md engines.md game-feel.md commands.md motion.md materials.md production.md one-shot.md trailer.md shorts.md sprite-stacking.md graphics.md graphics-catalog.md graphics.html NOTICE.txt',
     'scripts': 'check.mjs visuals.mjs graphics.mjs playthrough.mjs film.mjs shorts.mjs doctor.mjs bundle.mjs pbr.py blender_export.py',
     'engines': 'godot/jal_jump.gd roblox/JalJump.lua unity/JalJump.cs unreal/JalJump.h unreal/import_glb.py',
 }.items():

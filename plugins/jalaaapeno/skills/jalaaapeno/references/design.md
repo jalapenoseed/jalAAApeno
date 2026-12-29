@@ -24,10 +24,17 @@ Weapons (how each one feels different) · healing · keys · letters · the usel
 Three colours and one that is only for what matters. Hour. Weather. Three surfaces.
 ## Sound
 Air · ground · the one sound people will remember · when there is no music
+## Trailer moments (when delivering a film)
+Opening image · player decision and full payoff · later complication · question to leave open
+For each moment, record the trigger · change on screen · camera · sound · replay setup
+Signature effect and aftermath · expression or behavior before and after the trigger
+First playable check · final build and take · time in the reviewed export
 ## Not in this version
 ```
 
 Before you write it: list the five ideas anybody would have, and use none of them for the hook, the name or the ending.
+
+For [one-shot games and handoffs](one-shot.md), fill these choices before assigning work. Give the reaction an animation slot. Verify the transition in motion from the intended camera. Keep the gameplay payoff visible and reserve a separate outcome for the [trailer](trailer.md).
 
 ## Image sheets, for Nano Banana or any other image tool
 
