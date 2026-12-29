@@ -5,6 +5,7 @@ import {dirname, resolve} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
+import {makeTrials, checkTrials} from './depth.mjs'
 import {parseArgs} from 'node:util'
 
 const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs check proof.json'
@@ -31,7 +32,7 @@ function select(ids,add) {
 
 export function template(ids = [], add = [], gameOnly = false) {
   const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
-    build:'', unresolved:[], requirements:{'':{test:'',observed:''}}, play:entries(games)}
+    build:'', unresolved:[], requirements:{'[name the mechanic]':{test:'',observed:''}}, play:entries(games)}
   data.modules = entries(select(ids,add), id => {
     const {systems,test,minimums,internet} = modules[id]
     const row = {systems,test,observed:''}
@@ -44,6 +45,9 @@ export function template(ids = [], add = [], gameOnly = false) {
     cues:entries(cuts[name].beats, () => ({at:null, voice:'', screen:''})),
     review:{gameplay:'',listen:'',mutedPhone:''}
   }))
+  data.trials = makeTrials(Object.keys(data.modules),ids)
+  if (ids.includes('arena-fps')) data.modules.roles.kits = Array.from({length:4},
+    () => ({name:'',primary:'',pistol:'',knife:'',job:'',cost:'',observed:''}))
   return data
 }
 
@@ -89,6 +93,23 @@ export async function check(data, directory = '.') {
     for (const [key,min] of Object.entries(minimums ?? {})) inventory(id+'.'+key,row?.inventory?.[key],min)
     if (internet && row?.connection !== 'internet')
       errors.push('Internet play unverified. Record loopback or LAN honestly until separate networks complete a session.')
+  }
+  errors.push(...checkTrials(data.trials,selected,data.recipes,filled))
+  if (data.recipes.includes('arena-fps')) {
+    const kits = data.modules?.roles?.kits
+    if (!Array.isArray(kits) || kits.length < 4) errors.push('Define at least four playable class kits')
+    else {
+      const primaries = new Set((Array.isArray(data.modules?.arsenal?.inventory?.guns)
+        ? data.modules.arsenal.inventory.guns : []).filter(filled).map(normalize))
+      for (const key of ['name','primary','job']) inventory('kits.'+key,kits.map(k => k?.[key]),kits.length)
+      for (const [i,k] of kits.entries()) {
+        for (const key of ['pistol','knife','cost','observed']) need(k?.[key],'kits.'+i+'.'+key)
+        if (filled(k?.primary) && !primaries.has(normalize(k.primary)))
+          errors.push('kits.'+i+'.primary needs a weapon from the tested arsenal')
+        if (new Set([k?.primary,k?.pistol,k?.knife].filter(filled).map(normalize)).size !== 3)
+          errors.push('kits.'+i+' needs separate primary, pistol and knife slots')
+      }
+    }
   }
   if (data.delivery !== 'both') return errors
   const seen = new Set()

@@ -10,7 +10,7 @@ One sentence a stranger would repeat.
 Fixed answers, image traits and exclusions · defaults chosen by the builder
 Design seed, selected rule and version · private record of ordered options and runtime streams
 Verb: what the hands do most.        Look:        Length:
-Camera: from above, or behind the shoulder. One, for the whole game.
+Use the requested camera throughout play. Default to above or behind the shoulder.
 The three touch buttons:
 The loop: show the cue, input, tradeoff, changed state and next decision.
 Influences: what to take from each and what to leave out.
@@ -18,7 +18,9 @@ First encounter: same setup, different tactics, visible outcomes, retry.
 Art target: normal camera and closest view, asset choices, difficult pose, defects to fix.
 
 ## Full run
-Launch, setup, first choice, pressure, recovery, result, different next run.
+Launch, setup, first choice, development, recovery, result and return where relevant.
+For matched trials record the starting state, one changed input or cue, both
+predictions, both observations, reproduction steps and what the player noticed.
 For each requirement or genre default, record input, state owner, consequence,
 interaction with another system, failure case, repeatable test and observed result.
 What persists and resets. For online play, record join, contest, reconnect and rematch.

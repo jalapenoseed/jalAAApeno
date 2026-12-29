@@ -19,6 +19,12 @@ function fill(data) {
   data.requirements = {tide:{test:'Wait on the pier for a full tide.',observed:'The route closed and reopened.'}}
   for (const key in data.play) data.play[key] = 'Fixture result for '+key
   for (const [key,row] of Object.entries(data.modules)) row.observed = 'Recorded change in '+key
+  for (const [id,row] of Object.entries(data.trials)) {
+    if (row.expected[0] === null) row.expected = row.relation === 'same' ? ['state A','state A'] : ['state A','state B']
+    row.actual = [...row.expected]
+    row.reproduce = 'Replay fixture for '+id
+    row.impact = 'Visible consequence of '+id
+  }
   for (const cut of Object.values(data.films ?? {})) {
     let at = 0
     for (const [key,cue] of Object.entries(cut.cues)) {
@@ -56,8 +62,24 @@ try {
   assert.throws(() => template([],['constructor']), /Unknown module/)
   const custom = template([],[],true)
   assert.deepEqual(custom.modules,{})
+  assert.deepEqual(Object.keys(custom.trials),['signature'])
+  const garden = template([],['environment','farming'],true)
+  assert.deepEqual(Object.keys(garden.trials),['signature','environment'])
+  assert.ok(!('kits' in template([],['roles'],true).modules.roles))
+  assert.deepEqual(await check(fill(garden)),[])
   await expectErrors(custom,/requirement name/,/play.firstAction/)
   assert.deepEqual(await check(fill(custom)),[])
+  const sig = custom.trials.signature
+  sig.actual[1] = sig.actual[0]
+  await expectErrors(custom,/signature observed results/)
+  sig.expected[1] = ' STATE  A '
+  await expectErrors(custom,/signature predictions must be different/)
+  sig.actual[1] = sig.expected[1] = 'state B'
+  custom.trials.flow = {...sig,expected:[false,true],actual:[false,true]}
+  assert.deepEqual(await check(custom),[])
+  custom.trials.flow.actual[0] = null
+  await expectErrors(custom,/flow needs two predicted/)
+  delete custom.trials.flow
   const tide = custom.requirements.tide
   tide.minimum = 2
   tide.items = ['Flood',' flood ']
@@ -89,11 +111,29 @@ try {
   const fps = fill(template(['arena-fps'],[],true))
   const {arsenal,grenades,streaks,arenas,online} = fps.modules
   arsenal.inventory.guns = ['Rifle','Shotgun','Burst SMG','Scout']
+  const kits = fps.modules.roles.kits
+  kits.forEach((kit,i) => Object.assign(kit,{name:'Class '+i,primary:arsenal.inventory.guns[i],
+    pistol:'Sidearm',knife:'Blade',job:['Escort','Guard','Runner','Spotter'][i],
+    cost:'Limited reach or speed '+i, observed:'Completed fallback drill '+i}))
   grenades.inventory = {lethal:['Frag'],tactical:['Smoke']}
   streaks.inventory.killstreaks = ['Scan','Jammer','Strike']
   arenas.inventory = {maps:['Pier','Motel'],modes:['Tag','Zone']}
   online.connection = 'internet'
   assert.deepEqual(await check(fps),[])
+  kits[0].pistol = ''
+  kits[1].primary = 'Rifle'
+  kits[2].knife = kits[2].pistol
+  kits[3].primary = 'Untested gun'
+  fps.trials.opponents.actual = ['state A','state A']
+  fps.trials.replay.actual[1] = 'wrong attacker'
+  fps.trials.perception.actual[1] = 'tracked hidden movement'
+  fps.trials.vehicle.actual = [0,0]
+  fps.trials.equipment.expected = [true,false]
+  fps.trials.equipment.actual = [true,false]
+  delete fps.trials.danger
+  await expectErrors(fps,/kits.0.pistol/,/kits.primary/,/kits.2 needs separate/,/kits.3.primary/,
+    /opponents observed/,/replay observed/,/perception observed/,/vehicle observed/,
+    /equipment must preserve/,/danger is missing/)
   arsenal.inventory.guns[3] = ' BURST   smg '
   grenades.inventory = {lethal:[],tactical:['pending']}
   streaks.inventory.killstreaks.pop()

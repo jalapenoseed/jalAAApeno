@@ -16,7 +16,15 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.8.0
+## Version 0.9.0
+
+**What changes when the player tries something different?** The new [gameplay QA guide](plugins/jalaaapeno/skills/jalaaapeno/references/depth.md) pairs two runs from the same starting point. Change one input or cue, predict both outcomes and compare what actually happens. If a rival ignores a warning, measure its choice of route before impact. Damage alone tells you little about its intelligence.
+
+Select `environment`, `roles` and `replay` independently for reactive worlds, meaningful jobs and reviews of earlier actions. The [team arena example](plugins/jalaaapeno/skills/jalaaapeno/references/depth.md#arena-shooter-acceptance) uses all three for explosive cover, class kits and a skippable killcam, with separate checks for grenade placement and bot decisions.
+
+Existing projects can generate a fresh record at a new path and transfer their verified observations. Complete the new `trials` section before running the checker.
+
+### From 0.8.0
 
 ![Five looks of the drawn kit, from the game BRAD: Best of Three](previews/drawn.jpg)
 
@@ -31,7 +39,7 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
 
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
-- **Mix genres or invent one.** Start with [31 recipes and 45 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
+- **Mix genres or invent one.** Start with [31 recipes and 48 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
 - **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a 45-60 second game commercial and a 60-90 second technical explainer. Both default to narrated 9:16 video over gameplay. The explainer demonstrates a design or engineering choice, how jalAAApeno contributed and where to get it.
 

@@ -11,9 +11,11 @@ Start from what the player wants to do, discover or express. Follow the requeste
 
 **One shot means the full game in this request.** After intake use the [one-shot brief](references/one-shot.md), [full-game scope](references/full-game.md) and [modules](references/modules.md). Anticipate what would be missing after one minute of play. Cover the chosen experience from first input to satisfying result, including its natural variety, depth and reasons to return. Combine systems across genres or define original ones. A single mechanic can sustain a whole game. A hybrid needs its parts to affect each other. Treat the first playable as a checkpoint, then finish every essential and run the quality passes without waiting for a second prompt. For a prompt only, put the chosen systems, acceptance tests and film plans in a standalone handoff and stop.
 
+**Verify gameplay depth.** For full builds, QA and one-shot prompts, apply [the interaction tests](references/depth.md). From the same starting state change one player input or world cue. Predict what should change, compare the actual outcomes and check the player can use the difference. Include surprising uses of props, distinct roles, tool handling, opponent decisions and the explanation of success or failure where relevant. For a full team arena FPS include [the arena acceptance tests](references/depth.md#arena-shooter-acceptance) from the first prompt. Preserve the requested scope in other genres.
+
 ## Keep the view, thumbs and screen calm
 
-Players of earlier games made with this skill objected to the same three things. Apply these to every new game and polish pass unless the user asks otherwise. Numbers and tests are in [the screen guide](references/screen.md).
+Players of earlier games made with this skill objected to the same three things. Apply these to every new game and polish pass unless the user asks otherwise. An explicit first-person brief keeps first-person control. A labeled, skippable replay restores that view on return. Keep every essential action reachable when combining touch controls. Numbers and tests are in [the screen guide](references/screen.md).
 
 1. **One still camera.** From above (2.5D, the phone default) or behind the shoulder. It follows position only, never turns, zooms or slides by itself, and stands well back. Cut away whatever blocks the view.
 2. **At most three touch buttons** in one reachable corner, mirrored for left-handed players. The stick appears only under the thumb. Merge verbs until they fit.

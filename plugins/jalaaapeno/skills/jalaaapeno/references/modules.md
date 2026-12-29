@@ -22,9 +22,10 @@ Use a recipe only when its full set fits. To omit unrelated defaults, list just 
 ## Turn the plan into play
 
 1. Check `recipes` and `add` against the brief. The first array contains recipe IDs, the second lists additional module IDs. Inspect each `modules[id]` entry. Make its `systems` and `test` concrete for this game. Identify what changes for the player when a choice succeeds, fails or is interrupted.
-2. In the top-level `requirements` object, replace the blank key with a named original or user-specific mechanic. Add one entry per distinct promise with `test` and `observed` fields. Use these entries to cover **any unlisted game**, even if no module fits. Write the test now and fill observations only after play.
+2. In the top-level `requirements` object, replace `[name the mechanic]` with a named original or user-specific mechanic. Add one entry per distinct promise with `test` and `observed` fields. Use these entries to cover **any unlisted game**, even if no module fits. Write the test now and fill observations only after play.
 3. Give each system depth by varying a meaningful condition. In a rhythm lesson, teach a timing pattern, vary the cues and try it in an unfamiliar phrase. Check whether the player can apply what they learned. More levels with identical timing add little evidence.
 4. Prove the connection in `play.integration`. For the farm example, restore a wetland, observe pollinators returning, then check how harvest and a neighbor's offer change. Replay from the same morning without restoration. For a single interaction, trace input through state change to the perceptible result.
+5. Plan [matched trials](depth.md#record-matched-trials) before playing. Select `environment` for world reactions, `roles` for distinct jobs or kits and `replay` for reviewing a past action. These modules work independently in any genre. The `arena-fps` recipe combines them with its own [class and combat checks](depth.md#arena-shooter-acceptance).
 
 **Custom example.** In a wordless toy where holding one key bends a reflection, name the requirement `reflection memory`. Test a short hold, a long hold and release. Observe which ripples persist and whether the surface settles smoothly. Leave out scores, enemies and unlocks unless the brief calls for them.
 
