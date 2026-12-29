@@ -14,7 +14,7 @@ Record the comparison with the relevant module or custom requirement. Keep faile
 
 ## Record matched trials
 
-The [delivery record](one-shot.md#verify-a-build) includes `trials.signature` for every game. Other trials follow the selected systems. Name additional trials for risks unique to the game. Use a fresh record when upgrading an older project and carry verified observations forward.
+The [delivery record](one-shot.md#verify-a-build) includes `trials.signature` for every game. Before the board, predict the two `signature` states for repeating the original input under a changed condition and adapting to that condition, in that order. Test them at [first playable and delivery](gameplay.md). Make `signature.actual` match the final session exactly. Keep `connection` for multiple modules or multiple essential requirements. Show how changing one system changes the next choice in another. Other trials follow the selected systems. Name additional trials for risks unique to the game. Use a fresh record when upgrading an older project and carry verified observations forward.
 
 1. Before testing, choose the changing condition and predict the two outcomes in order. For `different`, choose a decision or effect that should change. For `same`, choose something that must stay fixed, such as what a witness knows when a hidden clue moves. Keep predefined criteria intact.
 2. Compare **the behavior you intended to influence**. For example, replay a bot's approach with and without a visible incoming hazard. Compare its path choice before impact. The resulting health difference alone cannot prove it saw danger. For noisy measurements choose meaningful categories or thresholds in advance.

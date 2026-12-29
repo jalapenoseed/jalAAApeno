@@ -7,7 +7,7 @@ Build a complete game in any genre, then show players why it is worth playing an
 Drop in a picture of a character, a place, an action or a mood if you have one. Say what you want to keep or avoid. You can answer in fragments, skip questions or say **“surprise me”** to get a fresh idea immediately.
 
 1. Who do you want to be, and where are you?
-2. What should feel great to do over and over?
+2. What should feel great to do over and over? What should you control directly?
 3. What are you trying to pull off, and what makes it hard?
 4. What should it look, sound and feel like?
 5. Where will you play and what should I deliver?
@@ -16,7 +16,21 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the saved choices again. For a completely open brief the [seed helper](plugins/jalaaapeno/skills/jalaaapeno/scripts/seed.mjs) draws from 24 gameplay patterns. For a specific idea the agent writes compatible alternatives and the tool selects one whole design. Each choice connects a move, a tradeoff and a consequence. The last 16 move and tradeoff fingerprints stay in local history to reduce repeats. Use the same option order and version for replay. Keep the project too, since the seed cannot recreate art or code.
 
-## Version 0.12.0
+## Version 0.13.0
+
+**Can one routine solve the game?** Before building a whole lake, play one cove. Cast into the same pocket from two angles. One line clears the stump. The other wraps around it. Can you see why, steer free and decide whether the fish is still worth chasing?
+
+[Gameplay checks](plugins/jalaaapeno/skills/jalaaapeno/references/gameplay.md) are mandatory for every one-shot, including game-only, hybrid and custom projects. A standalone prompt gives the next builder the plan, rejection criteria and tests.
+
+1. **Plan the decisions.** Choose a comparable game or form of play. Name the actions the player controls, what the game automates, the state each essential action changes and the choice it affects next. Commit to an engine and renderer. Prove depth in immersive 3D and use the appropriate test for sprite stacks, mixed media, 2D, tabletop, text or sound.
+2. **Test the first playable.** Predict what happens when a cue changes. Compare each fixed tactic with a player who responds. For creative play, show two intentions with different consequences. Stop, fix and replay a shallow encounter before expanding or cutting the trailer.
+3. **Repeat on the package.** The checker links both play sessions to the plan and actual build files. It catches missing evidence, changed predictions, stale builds and dominant routines in the reported tests. Play the game to judge quality and verify the reports.
+
+Use the new `fishing` and `golf` recipes or choose from [33 recipes and 56 systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Add `tournament` wherever the field matters. The [genre examples](plugins/jalaaapeno/skills/jalaaapeno/references/genre-tests.md) cover sports, action, strategy, creative tools, branching stories and more.
+
+**Upgrading an older project?** Start a [new record](#plan-and-check-a-one-shot) at a fresh path. Carry over verified evidence, fill the gameplay plan and run the two play sessions. Keep the original record. [Download the updated skill](jalaaapeno.zip).
+
+### From 0.12.0
 
 **Carve the same line twice.** The [snow guide](plugins/jalaaapeno/skills/jalaaapeno/references/snow.md) ties snow depth to the ground you see and touch. Wind shapes drifts, skis compress the surface and fresh snow fills the grooves. A second pass over packed snow throws less powder. The browser example also shows cool skylight, scattered light at the edges, crystal glints and a sun halo.
 
@@ -73,7 +87,7 @@ Existing projects can generate a fresh record at a new path and transfer their v
 A one-shot includes the whole playable experience, a narrated game commercial and a separate technical explainer by default. Tell the agent when you want a prototype, game only, a specific cut or just a handoff prompt.
 
 - **Plan the whole game.** The [one-shot brief](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md) asks what the player would immediately ask for after the first minute. The agent builds those essentials in the first pass and checks the result through normal controls.
-- **Mix genres or invent one.** Start with [31 recipes and 48 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
+- **Mix genres or invent one.** Start with [33 recipes and 56 reusable systems](plugins/jalaaapeno/skills/jalaaapeno/references/modules.md). Combine them, select only what fits or define your own. Each system includes a playtest. A hybrid also needs a test that shows how the systems affect one another.
 - **Refine the whole experience.** Compare [visuals, motion, sound and response](plugins/jalaaapeno/skills/jalaaapeno/references/full-game.md#raise-the-quality-of-the-whole-game) in the busiest playable moment. Set the target from the game's own medium, including intentional simplicity or silence.
 - **Tell two stories.** The [launch film guide](plugins/jalaaapeno/skills/jalaaapeno/references/launch-films.md) directs a game commercial of up to 30 seconds and a 60–90 second creator walkthrough. Both default to narrated 9:16 video with separate scripts and shots.
 
@@ -84,16 +98,22 @@ Run from your game directory with Node 22.12+ and set `S` to the installed skill
 ```sh
 node "$S/scripts/one-shot.mjs" list
 node "$S/scripts/one-shot.mjs" init proof.json --recipe=mystery --modules=vehicles
-# Fill board in proof.json from the design. Export before implementation.
+# Fill gameplay, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
 # Once you have recorded the rough crossing, save it before adding the art.
 node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
-# Also save assets, motion, gameplay and verification. Fill proof.json from the final edits.
+# Save the playable project as rough.zip and test through its normal controls.
+node "$S/scripts/one-shot.mjs" session proof.json prototype rough.zip
+# Record observed attempts in prototype.play.json. Repair and retest before expanding.
+node "$S/scripts/one-shot.mjs" playable proof.json
+# Finish the game. Set build in proof.json to game.zip and test that exact package.
+node "$S/scripts/one-shot.mjs" session proof.json final game.zip
+# Complete final.play.json and proof.json. Archive assets, motion, gameplay and verification.
 node "$S/scripts/checkpoint.mjs" check evidence
 node "$S/scripts/one-shot.mjs" check proof.json
 ```
 
-The export writes `proof.board.md` beside the record. Omit `--prompts` to skip the extra folder of individual text files. Keep project references private. For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
+Use the [session instructions](plugins/jalaaapeno/skills/jalaaapeno/references/gameplay.md#3-keep-two-play-sessions) for the attempts, balanced comparison and receipt. The export writes `proof.board.md` beside the record. Omit `--prompts` to skip the extra folder of individual text files. Keep project references private. For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
 
 ### Foundations from 0.6.0
 

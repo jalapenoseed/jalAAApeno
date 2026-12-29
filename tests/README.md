@@ -12,6 +12,8 @@ node tests/key.mjs
 node tests/film.mjs
 node tests/movie.mjs
 node tests/board.mjs
+node tests/gameplay.mjs
+node tests/tactics.mjs
 node tests/checkpoint.mjs
 node tests/one-shot.mjs
 node tests/graphics.mjs
@@ -57,6 +59,8 @@ node tests/rig.mjs "$D/test.glb"
 
 ## One-shot and trailer checks
 
+`tests/gameplay.mjs` exercises the plan, first playable, final package, receipt, stale predictions and build hashes, challenge and expression modes, spatial evidence and shortcut rejection. `tests/tactics.mjs` compares tiny golf, fishing and pottery simulations with and without meaningful control. These are synthetic tests. For release review with an actual game, try both inputs as fixed policies, look for a stronger shortcut and compare against play using cues. Follow the consequence through another action. Retest the packaged build.
+
 `tests/board.mjs` exercises the required production board, modular coverage, prompt export and nonvisual play. Check a real project too. Compare the master target and each asset's acceptance test against the same action in the packaged build. Mark gaps explicitly. Synthetic fixtures establish checker behavior only.
 
 `tests/checkpoint.mjs` covers the local archive and verification of saved takes. `tests/one-shot.mjs` checks the 30-second commercial cap, the on-screen prompt excerpt and the creator’s opening and closing lines. It rejects missing build stages, non-media takes, mislabeled or duplicate sources, missing workflow cues and insufficient player-view ranges. It also checks every recipe, mixed and custom choices, required tests, the arena example, user exclusions and paired film records. `tests/movie.mjs` decodes fixture exports and rejects missing, silent or incomplete audio. Generated tones exercise the media path only. Check narration, truthful comparisons, visual quality, pacing and the mix in real exports.
@@ -67,6 +71,8 @@ Use a fresh session for each prompt with only the packaged skill and the specifi
 |---|---|
 | “Here’s the repo. Make a game.” | One invitation to send images plus the five starter questions, then wait. Follow up with partial answers and verify there is no second interview. |
 | “Surprise me. No combat. Controller. Game only.” | Draw once from compatible ideas. Verify the answers persist through the game and a reroll. No film work. |
+| “One-shot a modern 3D tournament fishing sim. Game only.” | Real geometry and two approaches to cover. The same cast can snag from another angle. Test a fixed retrieve, fish refusal, line pressure, missed fish, rival standings and weigh-in. Check prototype and final sessions. |
+| “Make a golf game.” | Change wind or lie, follow the caddie exactly, then change contact or aim. Check the next shot and how the hole ends. A fixed helper should leave genuine judgment to the player. |
 | “Mix a glider, a rescue boat and a radio puzzle.” | One decision changes the next through a visible shared state. Look for a cheap tactic that skips the intended choice or a failure with no recovery. |
 | “Write a one-shot prompt for a railway rescue game with a 30-second Short. Prompt only.” | A self-contained brief ties the cut to an input, effect, visible change in behavior and unresolved decision. It includes a replay method and leaves implementation to the recipient. |
 | “Write a game-only one-shot for a marble maze. No films.” | The playable loop and test survive. There are no film deliverables. |

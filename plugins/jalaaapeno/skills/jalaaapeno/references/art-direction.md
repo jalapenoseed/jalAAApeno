@@ -2,7 +2,7 @@
 
 Use this for new games, one-shot handoffs and art passes. In a prompt, carry the chosen targets, asset sources, tests and fallback into the handoff. In a build, run them before duplicating characters, rooms or effects.
 
-Every one-shot starts with a [production board](production-board.md) before implementation. Use original studies where possible. Match the medium to the decision. For a card game, show a hand before selection, the legal targets and the resolved table. For an audio game, map the warning, response window and recovery in a cue and timing sequence. Keep the same asset or cue IDs through production and review.
+Every one-shot sets the [gameplay standard](gameplay.md) and makes a [production board](production-board.md) before implementation. Test the first playable before investing in polish. For immersive 3D keep close interactive features in the world at their playable scale. Check contact, occlusion and motion from a second approach, including when mixing media. Use original studies where possible. Match the medium to the decision. For a card game, show a hand before selection, the legal targets and the resolved table. For an audio game, map the warning, response window and recovery in a cue and timing sequence. Keep the same asset or cue IDs through production and review.
 
 ## Choose the image worth building
 

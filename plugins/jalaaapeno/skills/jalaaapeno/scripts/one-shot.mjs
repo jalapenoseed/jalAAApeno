@@ -8,9 +8,10 @@ import {inspectMovie} from './movie.mjs'
 import {modules, recipes} from './modules.mjs'
 import {makeTrials, checkTrials} from './depth.mjs'
 import {makeBoard, checkBoard, exportBoard, checkExport} from './board.mjs'
+import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from './gameplay.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--recipe=id,...] [--modules=id,...] [--game-only]\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
@@ -30,7 +31,8 @@ function select(ids,add) {
 
 export function template(ids = [], add = [], gameOnly = false) {
   const data = {recipes:ids, add, delivery:gameOnly ? 'game-only' : 'both',
-    board:makeBoard(), build:'', unresolved:[], requirements:{'[name the mechanic]':{test:'',observed:''}}, play:entries(games)}
+    gameplay:makeGameplay(), board:makeBoard(), build:'', unresolved:[],
+    requirements:{'[name the mechanic]':{input:'',state:'',next:'',test:'',observed:''}}, play:entries(games)}
   data.modules = entries(select(ids,add), id => {
     const {systems,test,minimums,internet} = modules[id]
     const row = {systems,test,observed:''}
@@ -64,6 +66,7 @@ export async function check(data, directory = '.') {
   if (!record(data)) return ['Expected a JSON object']
   if (!['game-only','both'].includes(data.delivery)) errors.push('Choose game-only or both')
   errors.push(...checkBoard(data.board,true))
+  errors.push(...await checkGameplay(data, directory))
   need(data.build, 'build')
   if (!Array.isArray(data.unresolved) || data.unresolved.length)
     errors.push('List outstanding requirements in unresolved. Only an empty array passes.')
@@ -156,12 +159,12 @@ async function run([op,...args]) {
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
     recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},prompts:{type:'string'}
   }})
-  if (positionals.length !== 1) throw Error(usage)
+  if (positionals.length !== (op==='session' ? 3 : 1)) throw Error(usage)
   const [file] = positionals
   if (op === 'init' && v.prompts === undefined) {
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'])
     writeFileSync(file, JSON.stringify(data,null,2)+'\n',{flag:'wx'})
-    console.log('Created '+file+'. Plan the production board first. See references/production-board.md and references/one-shot.md.')
+    console.log('Created '+file+'. Before the board, fill gameplay, requirements and the signature prediction. See references/gameplay.md. Run session and playable before expanding the first encounter.')
     if (data.films) {
       console.log('Plan a 20-30s cinematic commercial with real gameplay. The entire export must fit in 30s.')
       console.log('For the 60-90s creator story, save the prompt and intercut gameplay with the build. Use checkpoint.mjs to archive blockout, assets, motion, gameplay and verification before replacing each stage. See references/launch-films.md.')
@@ -169,16 +172,30 @@ async function run([op,...args]) {
     return
   }
   const board = op === 'board'
-  if ((!board && op !== 'check') || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
+  if ((!board && !['check','playable','session'].includes(op)) || Object.keys(v).some(k => !board || k !== 'prompts')) throw Error(usage)
   const data = JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,''))
+  const dir=dirname(resolve(file))
   if (board) {
-    const path = exportBoard(data?.board,file,v.prompts)
+    const plan=[...planErrors(data),...checkBoard(data?.board)]
+    if (plan.length) throw Error('Incomplete plan\n- '+plan.join('\n- '))
+    const path = exportBoard(data?.board,file,v.prompts,data)
     return console.log('Production plan written to '+path+'. Verify against real play before delivery.')
   }
-  const problems = await check(data,dirname(resolve(file)))
-  problems.push(...checkExport(data?.board,file))
+  if (op==='session'||op==='playable') {
+    const problems = [...checkBoard(data?.board), ...checkExport(data?.board,file,data)]
+    if (problems.length) throw Error('Review the production board\n- '+problems.join('\n- '))
+    if (op==='session') {
+      const path=await createSession(data,dir,positionals[1],positionals[2])
+      return console.log('Fill '+path+' from actual play. See references/gameplay.md.')
+    }
+    const errors=await checkPrototype(data,dir,true)
+    if (errors.length) throw Error('Stop before expansion\n- '+errors.join('\n- '))
+    return console.log('First playable evidence is consistent. Review the uninterrupted run before expanding.')
+  }
+  const problems = await check(data,dir)
+  problems.push(...checkExport(data?.board,file,data))
   if (problems.length) throw Error('Incomplete one-shot\n- '+problems.join('\n- '))
-  console.log('Record checks passed for '+data.delivery+'. Verify play'+(data.delivery === 'both' ? ', speech and edit' : '')+' by hand.')
+  console.log('Record checks passed for '+data.delivery+'. This checks records and file integrity only. Verify play'+(data.delivery === 'both' ? ', speech and edit' : '')+' by hand.')
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
   run(process.argv.slice(2)).catch(e => { console.error(e.message); process.exitCode = 1 })

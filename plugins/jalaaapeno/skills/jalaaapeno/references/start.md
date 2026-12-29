@@ -9,7 +9,7 @@ Invite images and ask the missing questions together in the user's language. A b
 > Drop in any reference images you like. A character, place, gameplay view or mood shot all help. Tell me what to borrow or avoid in each. Images are optional.
 >
 > 1. **Who do you want to be, and where are you?** A person, creature, vehicle or something stranger?
-> 2. **What should feel great to do over and over?** Describe the move, how it should handle and any gear or abilities you want.
+> 2. **What should feel great to do over and over?** What should you control directly? Mention gear, abilities or a game that gets the feel right.
 > 3. **What are you trying to pull off, and what makes it hard?** Mention any must-have modes, rivals, teammates or reasons to come back.
 > 4. **What should it look, sound and feel like?** Think camera, art style, atmosphere or one shot you want in the trailer.
 > 5. **Where will you play and what should I deliver?** Include any device, controls, engine, online or offline needs, scope or format preferences. A full game includes a narrated game spot of up to 30 seconds and a separate first-person build story by default.
@@ -29,7 +29,7 @@ Run one draw for a new design. Keep the seed through implementation, debugging, 
 2. **Any creative constraints.** First write three complete, compatible alternatives for the open part in a private working JSON file. Give each a distinct decision, cost and visible consequence. If the mechanic is fixed, vary encounters or routes that use it. If only art is open, vary a visual approach to the same event. Drop anything that contradicts the answers, image traits, audience, format or available tools. Avoid recent games by meaning, even if renamed. Run `node <skill>/scripts/seed.mjs choices.json` to select one whole row. Never splice winners from different games. If everything is specified, preserve the exact design.
 3. **Use the result.** Put the seed, ordered choices or built-in version, selected rule, image traits and one-sentence game in private design notes. For handoffs include the seed and resolved direction inline. State the chosen idea briefly and continue without another approval step. Tie the lead model, control, first encounter, later twist, sound and trailer payoff to that rule. Run the [one-shot brief](one-shot.md) next.
 
-For every one-shot, turn those decisions into a [production board](production-board.md) before implementation, even without supplied images. Use the same named assets and style across the game. For nonvisual play map the cues, flow and timing. A prompt-only handoff carries the board, individual prompts and planned playback checks inline. Continue without another interview or sign-off.
+For every one-shot, set the [gameplay standard](gameplay.md) next. Use the player's reference or choose a comparable interaction. Describe what makes the tenth attempt interesting, which adjustments belong to the player and how the engine supports them. Carry these decisions into a [production board](production-board.md) before implementation, even without supplied images. Use the same named assets and style across the game. For nonvisual play map the cues, flow and timing. A prompt-only handoff carries the board, individual prompts and planned playback checks inline. Continue without another interview or sign-off.
 
 Example input for a game about flying one cargo glider to a mountain hospital. The pilot, location and delivery stay fixed.
 

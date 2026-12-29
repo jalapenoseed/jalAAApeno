@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {check, template} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs'
 import {modules, recipes} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/modules.mjs'
+import {playGame} from './gameplay-fixture.mjs'
 import {fixtureBoard} from './board-fixture.mjs'
 
 const cli = resolve('plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs')
@@ -15,10 +16,8 @@ function run(...args) {
   if (result.error) throw result.error
   return result
 }
-function fill(data) {
-  data.build = 'Local fixture version 3'
+async function fill(data) {
   data.board = fixtureBoard()
-  data.requirements = {tide:{test:'Wait on the pier for a full tide.',observed:'The route closed and reopened.'}}
   for (const key in data.play) data.play[key] = 'Fixture result for '+key
   for (const [key,row] of Object.entries(data.modules)) row.observed = 'Recorded change in '+key
   for (const [id,row] of Object.entries(data.trials)) {
@@ -51,6 +50,7 @@ function fill(data) {
     c.blockout.screen = 'Reconstruction of the first tile grid'
     data.films.explainer.cues.invitation.screen = 'github.com/jalapenoseed/jalAAApeno'
   }
+  await playGame(data,dir)
   return data
 }
 async function expectErrors(data,...reasons) {
@@ -85,11 +85,11 @@ try {
   assert.deepEqual(custom.modules,{})
   assert.deepEqual(Object.keys(custom.trials),['signature'])
   const garden = template([],['environment','farming'],true)
-  assert.deepEqual(Object.keys(garden.trials),['signature','environment'])
+  assert.deepEqual(Object.keys(garden.trials),['signature','connection','environment'])
   assert.ok(!('kits' in template([],['roles'],true).modules.roles))
-  assert.deepEqual(await check(fill(garden)),[])
+  assert.deepEqual(await check(await fill(garden),dir),[])
   await expectErrors(custom,/requirement name/,/play.firstAction/)
-  assert.deepEqual(await check(fill(custom)),[])
+  assert.deepEqual(await check(await fill(custom),dir),[])
   const sig = custom.trials.signature
   sig.actual[1] = sig.actual[0]
   await expectErrors(custom,/signature observed results/)
@@ -97,7 +97,7 @@ try {
   await expectErrors(custom,/signature predictions must be different/)
   sig.actual[1] = sig.expected[1] = 'state B'
   custom.trials.flow = {...sig,expected:[false,true],actual:[false,true]}
-  assert.deepEqual(await check(custom),[])
+  assert.deepEqual(await check(custom,dir),[])
   custom.trials.flow.actual[0] = null
   await expectErrors(custom,/flow needs two predicted/)
   delete custom.trials.flow
@@ -108,7 +108,7 @@ try {
   await expectErrors(custom,/requirements.tide needs at least 2/,/unresolved/)
   tide.items[1] = 'Ebb'
   custom.unresolved = []
-  assert.deepEqual(await check(custom),[])
+  assert.deepEqual(await check(custom,dir),[])
   tide.minimum = -1
   await expectErrors(custom,/positive integer/)
 
@@ -119,7 +119,7 @@ try {
   assert.equal(hybrid.delivery,'game-only')
   assert.equal(hybrid.films,undefined)
   assert.deepEqual(Object.keys(hybrid.modules).sort(),['deduction','exploration','persistence','puzzles','story','vehicles'])
-  fill(hybrid)
+  await fill(hybrid)
   writeFileSync(join(dir,proof),JSON.stringify(hybrid))
   assert.equal(run('init',proof).status,1)
   assert.deepEqual(JSON.parse(readFileSync(join(dir,proof),'utf8')),hybrid)
@@ -147,7 +147,7 @@ try {
   hybrid.requirements.tide.observed = ''
   await expectErrors(hybrid,/vehicles.systems/,/story.observed/,/requirements.tide.observed/)
 
-  const fps = fill(template(['arena-fps'],[],true))
+  const fps = await fill(template(['arena-fps'],[],true))
   const {arsenal,grenades,streaks,arenas,online} = fps.modules
   arsenal.inventory.guns = ['Rifle','Shotgun','Burst SMG','Scout']
   const kits = fps.modules.roles.kits
@@ -158,7 +158,7 @@ try {
   streaks.inventory.killstreaks = ['Scan','Jammer','Strike']
   arenas.inventory = {maps:['Pier','Motel'],modes:['Tag','Zone']}
   online.connection = 'internet'
-  assert.deepEqual(await check(fps),[])
+  assert.deepEqual(await check(fps,dir),[])
   kits[0].pistol = ''
   kits[1].primary = 'Rifle'
   kits[2].knife = kits[2].pistol
@@ -183,7 +183,7 @@ try {
     /streaks.killstreaks needs at least 3/,/arenas.maps needs at least 2/,/arenas.modes needs at least 2/,
     /Internet play unverified/)
 
-  const pair = fill(template())
+  const pair = await fill(template())
   const {commercial,explainer} = pair.films
   const archive = join(dir,'evidence')
   const keeper = join(resolve(cli,'..'),'checkpoint.mjs')

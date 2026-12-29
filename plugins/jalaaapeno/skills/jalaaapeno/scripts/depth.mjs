@@ -1,8 +1,17 @@
 // Compare meaningful states. A different frame number or a changed HUD label proves little.
 const general = {
-  signature: ['Use normal controls to change one input. Measure the resulting player-facing state.'],
+  signature: ['In the changed condition, repeat the baseline input and then adapt. Compare the gameplay state that shapes the next action.'],
 }
 const byModule = {
+  sport: ['Replay the same opportunity. Change execution alone and compare the next playable position, possession or recovery.'],
+  casting: ['From the same starting position vary the cast angle. Compare the first part of the retrieve that clears or catches cover.'],
+  retrieve: ['Land in the same water. Vary only retrieve speed and compare time in the feeding zone or contact with structure.'],
+  fish: ['With the same fish, habitat and lure, change one presentation cue. Record the fish’s response before a hook set or catch award.'],
+  landing: ['Repeat a run under pressure. Compare a fixed reel pattern with a response to the fish’s pull. Record slack, break or progress toward landing.'],
+  stroke: ['Keep club, aim, lie and wind fixed. Vary only swing contact and compare the resulting shot faced by the player.'],
+  lie: ['Repeat a stroke from comparable distances on different surfaces. Compare legal options, carry or the recovery now required.'],
+  putting: ['Repeat a breaking putt on the same line with different pace. Compare the return distance or the side of the cup reached.'],
+  tournament: ['Replay one round with a changed rival performance and the same player result. Compare the target to beat, cut status or final place.'],
   environment: ['Trigger or leave an inviting object alone. Compare its downstream effect on the route or world.'],
   roles: ['Swap roles on the same task. Compare the useful action each can take.'],
   opponents: ['Introduce a visible threat or block a preferred option. Record the opponent decision before resolution.'],
@@ -21,6 +30,7 @@ const arena = {
 
 export function makeTrials(selected,recipes) {
   const specs = {...general}
+  if (selected.length>1) specs.connection=['Change one system through normal input. Measure how a second system changes the next available decision.']
   for (const id of selected) if (Object.hasOwn(byModule,id)) specs[id] = byModule[id]
   if (recipes.includes('arena-fps')) Object.assign(specs,arena)
   const trials = {}
@@ -29,7 +39,10 @@ export function makeTrials(selected,recipes) {
   return trials
 }
 
-const scalar = (v,filled) => Number.isFinite(v) || typeof v === 'boolean' || Boolean(filled(v))
+// A blocked route is a valid observation even when "blocked" alone would
+// be insufficient as a test description or a completion report.
+const scalar = (v,filled) => Number.isFinite(v) || typeof v === 'boolean' ||
+  (typeof v === 'string' && v.trim().toLowerCase()==='blocked') || Boolean(filled(v))
 const key = v => String(v).normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ')
 const equal = (x,y) => key(x) === key(y)
 const pair = (v,filled) => Array.isArray(v) && v.length === 2 && v.every(x => scalar(x,filled))

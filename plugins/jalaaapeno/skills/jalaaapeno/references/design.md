@@ -2,16 +2,20 @@
 
 ## GDD.md
 
-Keep only sections that serve this game. For every one-shot, plan the [full-game scope](full-game.md) and make the [production board](production-board.md) before implementation. Include it in standalone handoffs with the filled prompts and replay instructions. For nonvisual games use the equivalent cue, flow and timing board. Keep the user's limits fixed.
+Keep only sections that serve this game. For every one-shot, plan the [full-game scope](full-game.md), specify the [gameplay checks](gameplay.md) and make the [production board](production-board.md) before implementation. Include it in standalone handoffs with the filled prompts and replay instructions. For nonvisual games use the equivalent cue, flow and timing board. Keep the user's limits fixed.
 
 ```
 # <Name>
 One sentence a stranger would repeat.
 Fixed answers, image traits and exclusions · defaults chosen by the builder
 Design seed, selected rule and version · private record of ordered options and runtime streams
+Benchmark and observable standard · what the player controls and what runs automatically
+Engine, renderer, simulation and a playable test for the chosen medium
+Each essential input → changed state → next decision · rejection test
+Predicted results of repeating and adapting · strongest shortcut or two creative intentions
 Verb: what the hands do most.        Look:        Length:
 Use the requested camera throughout play. Default to above or behind the shoulder.
-The three touch buttons:
+Touch inputs where applicable
 The loop: show the cue, input, tradeoff, changed state and next decision.
 Influences: what to take from each and what to leave out.
 First encounter: same setup, different tactics, visible outcomes, retry.

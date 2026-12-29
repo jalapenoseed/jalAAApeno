@@ -1,10 +1,10 @@
 # Camera, thumbs and a quiet screen
 
-These three rules come from people playing games made with this skill. They are the default for every new game and win over taste, over realism and over "but it looks good in the screenshot". The player's own answer about camera or controls wins over them, and so does the existing camera of a game you were only asked to review.
+Use these defaults where the game needs a camera, touch controls or HUD. Respect the requested view, accessibility needs, genre and [player decisions](gameplay.md). Preserve the camera of an existing game under review. A steady view can show a fully spatial simulation. Check actual geometry, depth and contact from two approach angles in immersive 3D.
 
 ## 1. The camera stays put
 
-A camera that turns, zooms or slides by itself makes people feel lost and a little sick. It is the first thing they complain about. Pick **one** of these for the whole game, and write it in the GDD:
+A camera that turns, zooms or slides by itself makes people feel lost and a little sick. It is the first thing they complain about. Where appropriate, pick one of these stable views and record it in the GDD.
 
 | Pick | When | Numbers to start from |
 |---|---|---|
@@ -28,7 +28,7 @@ Test: put the stick hard left for five seconds. If the horizon or the floor turn
 On a phone the hands are the clutter.
 
 - **At most three buttons**, in one corner, in reach of one thumb without letting go. The one used most sits where the thumb rests.
-- To get to three, merge: the verb that goes up is also the jump. The attack takes the nearest target. Doors and people work by walking up to them and tapping. Slow motion, aiming and running start by themselves when they are needed.
+- Combine compatible inputs. For example, tap to interact with a nearby door or person. Keep choices like aim, pacing and release under player control when they define the experience. Test alternate layouts and optional assists without letting defaults solve the encounter.
 - The stick appears under the thumb when it lands, faint, and goes away after. No drawn stick waiting on screen.
 - Buttons are 70 to 90 px, 80% solid, with a picture and no words. A small faint pause in the far corner. Nothing else.
 - Mirror it all for left-handed players, one switch in settings.
@@ -36,9 +36,9 @@ On a phone the hands are the clutter.
 
 ## 3. If they cannot say what to look at, take something away
 
-Look at a phone-sized picture for one second. You should see, in this order: him, what can hurt him, where to go. If anything else speaks first, remove it.
+Look at a phone-sized picture for a second. Can you see what you control, what is changing and the cue that matters next? Reduce anything competing for that attention.
 
-- **No** score, counter, bar, map, goal text or combo number while playing. Put numbers on the pause and end screens. Health is shown on him or on the button.
+- Keep information needed to make the current decision. That may mean line tension, sonar, tournament time, a wind cue, a hand of cards or the cost of a move. Move secondary statistics to the pause or results screen. Preserve accessible alternatives.
 - One voice at a time. A bubble closes when its speaker is off screen. A shouted word on screen only for the best moment and for losing.
 - Half the particles you want, then half again. A hit needs one flash, one ring and one sound.
 - Props go in groups with bare ground between them. The path is one flat, light colour and stays empty. Pickups: a third of what you first placed.
@@ -47,5 +47,5 @@ Look at a phone-sized picture for one second. You should see, in this order: him
 
 ## Before you hand it over
 
-- Pictures at 390x844 and 844x390 from five places, buttons on. List everything on screen that is not him, a threat, the way or a button. Remove a third of it. Look again.
-- Say in the message which camera you picked and that settings has the other one.
+- For mobile, check 390x844 and 844x390 at the busiest decisions with controls visible. Remove redundant elements, then replay to verify the player still has every important cue.
+- Identify the chosen camera and mention alternate views only if implemented.

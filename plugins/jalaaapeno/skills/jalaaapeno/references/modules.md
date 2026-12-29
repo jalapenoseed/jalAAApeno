@@ -12,6 +12,10 @@ node <skill>/scripts/one-shot.mjs list
 
 | Choose by fit | Example command |
 |---|---|
+| Fish from shore with casts, lure control, fish behavior and line management | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=fishing` |
+| Compete from a steerable boat against simulated anglers | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=fishing --modules=vehicles,sport,tournament,opponents` |
+| Play a solo round against par | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=golf` |
+| Play a golf tournament against a simulated field | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=golf --modules=tournament,opponents` |
 | Grow crops, restore habitats and build trust with neighbors | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=farm --modules=relationships,ecology` |
 | Combine two complete experiences, such as learning through rhythm | `node <skill>/scripts/one-shot.mjs init proof.json --recipe=educational,rhythm` |
 | Select only the needed systems for a physics mystery with no films requested | `node <skill>/scripts/one-shot.mjs init proof.json --modules=physics,deduction,story --game-only` |
@@ -19,15 +23,25 @@ node <skill>/scripts/one-shot.mjs list
 
 Use a recipe only when its full set fits. To omit unrelated defaults, list just the desired IDs with `--modules`. For a quiet habitat study, `--modules=ecology,exploration` leaves out farming, prices and crafting. Preserve every explicit requirement, including those missing from the catalog. Honor exclusions even when a familiar genre usually includes a feature.
 
-Every plan includes a [production board](production-board.md). Build the inventory from the actual interactions and content, even with a blank recipe or a hybrid. Link each player-facing element to its asset or cue ID in the design. Export the targets with `node <skill>/scripts/one-shot.mjs board proof.json` before implementation. Use an inline board and prompts for a prompt-only request.
+Every plan includes [gameplay checks](gameplay.md) and a [production board](production-board.md). Fill `gameplay`, `requirements`, the signature prediction and any connection question before exporting the board, even with a blank recipe or a hybrid. Build the inventory from the actual interactions and content. Link each player-facing element to its asset or cue ID in the design. Export the targets with `node <skill>/scripts/one-shot.mjs board proof.json` before implementation. For a prompt-only request include the plan, tests, board and prompts inline and leave observations for the builder.
+
+## Choose the action behind the sport
+
+Use `sport` for attempts, boundaries, scoring and recovery. Include the systems that define the specific sport as well. For an unlisted sport, write the equivalent action, changing conditions and next-play tests in `requirements` and `trials`. See [examples across genres](genre-tests.md).
+
+- **Fishing** combines `casting`, `retrieve`, `fish` and `landing`. A cast puts the lure in water the player can work. The fish responds to the lure's path and can leave. The line can still wrap around cover during a run. Compare two approaches to one spot and replay a fixed reeling rhythm against different fish runs. Keep a bank game on foot. Add `vehicles` for boat control and test how drift, approach angle or noise affects the same pocket.
+- **Golf** combines `sport`, `stroke`, `lie` and `putting`. Let a miss determine the surface, line and recovery facing the player. Check whether just following a suggested power value solves different lies. For a putting-only arcade game, select `--modules=sport,putting` and vary the slope or surface response.
+- **Competition** adds `tournament` when play changes a field of results. Choose `opponents` for decision-making rivals or the appropriate multiplayer modules for human entrants. A solo par or time target needs neither. Give each entrant a way to post a result under the same rules, including a missed attempt or penalty. Test a lead change, the tie rule and a reset. For a bass event, track legal keepers, replacement of the lightest fish at the bag limit and a final weigh-in. For golf, carry every stroke and penalty to the scorecard.
+
+These modules can stand alone in other genres. A wildlife photography game can use `fish` with a camera approach as its presentation cue. A puzzle league can add `tournament` to score solutions. Adapt each test to the actual controls and retain the consequence the player can observe.
 
 ## Turn the plan into play
 
 1. Check `recipes` and `add` against the brief. The first array contains recipe IDs, the second lists additional module IDs. Inspect each `modules[id]` entry. Make its `systems` and `test` concrete for this game. Identify what changes for the player when a choice succeeds, fails or is interrupted.
-2. In the top-level `requirements` object, replace `[name the mechanic]` with a named original or user-specific mechanic. Add one entry per distinct promise with `test` and `observed` fields. Use these entries to cover **any unlisted game**, even if no module fits. Write the test now and fill observations only after play.
+2. In the top-level `requirements` object, replace `[name the mechanic]` with a named mechanic. Add one entry per essential, even if no module fits. Describe the player's `input`, the `state` that changes, the `next` decision it affects and the `test` to run. Write these four strings at planning time. Fill `observed` only after play.
 3. Give each system depth by varying a meaningful condition. In a rhythm lesson, teach a timing pattern, vary the cues and try it in an unfamiliar phrase. Check whether the player can apply what they learned. More levels with identical timing add little evidence.
 4. Prove the connection in `play.integration`. For the farm example, restore a wetland, observe pollinators returning, then check how harvest and a neighbor's offer change. Replay from the same morning without restoration. For a single interaction, trace input through state change to the perceptible result.
-5. Plan [matched trials](depth.md#record-matched-trials) before playing. Select `environment` for world reactions, `roles` for distinct jobs or kits and `replay` for reviewing a past action. These modules work independently in any genre. The `arena-fps` recipe combines them with its own [class and combat checks](depth.md#arena-shooter-acceptance).
+5. Plan [matched trials](depth.md#record-matched-trials) before playing. For the final `signature` trial, predict the states after repeating and adapting to a changed condition, in that order. Also run the trials generated by each selected module. Select `environment` for world reactions, `roles` for distinct jobs or kits and `replay` for reviewing a past action. These modules work independently in any genre. The `arena-fps` recipe combines them with its own [class and combat checks](depth.md#arena-shooter-acceptance).
 
 **Custom example.** In a wordless toy where holding one key bends a reflection, name the requirement `reflection memory`. Test a short hold, a long hold and release. Observe which ripples persist and whether the surface settles smoothly. Leave out scores, enemies and unlocks unless the brief calls for them.
 
@@ -40,6 +54,9 @@ For every countable promise, add `minimum` and `items` to its entry under `requi
 ```json
 {
   "cases": {
+    "input": "Choose a lead and examine its evidence before questioning a witness.",
+    "state": "The case file gains a clue and unlocks a new question.",
+    "next": "Confront the witness with the clue or verify the alibi first.",
     "minimum": 3,
     "items": ["The stolen key", "The silent bell", "The missing keeper"],
     "test": "Solve each case in a different order of discovery.",
@@ -52,7 +69,7 @@ The checker counts distinct names. Test the differences yourself. A color swap c
 
 ## Verify the record
 
-Record the tested build. Compare actual play with the board, fill each asset observation and complete the review. Re-export after target changes. Fill each module's `observed` with the actual result and where to reproduce it. For any `inventory` minimum, list distinct playable items in the corresponding array. For `online`, record the verified `connection` using the [network test](full-game.md). Complete the remaining play checks and any [film evidence](launch-films.md).
+Run the [prototype and final checks](gameplay.md). Set `build` to the actual package path relative to the record, such as `dist/game.zip`. Compare actual play with the board, fill each asset observation and complete the review. Re-export after target changes. Fill each module's `observed` with the actual result and where to reproduce it. For any `inventory` minimum, list distinct playable items in the corresponding array. For `online`, record the verified `connection` using the [network test](full-game.md). Complete the remaining play checks and any [film evidence](launch-films.md).
 
 ```sh
 node <skill>/scripts/one-shot.mjs check proof.json

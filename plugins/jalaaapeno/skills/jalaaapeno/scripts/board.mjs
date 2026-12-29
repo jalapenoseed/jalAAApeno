@@ -107,8 +107,27 @@ function sheets(b) {
 
 const marker = '<!-- jalAAApeno production board. Edit the source record and generate again. -->'
 const clean = s => s.replace(/\s+/g,' ').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-export function renderBoard(board) {
+export function renderBoard(board,plan) {
   const lines = [marker,'# '+clean(board.title),'','Production targets and prompts. Record implementation and playtest evidence in the project record.','']
+  if (plan?.gameplay) {
+    const g = plan.gameplay
+    const row = (name,value) => lines.push('    '+name+'   '+clean(String(value)))
+    lines.push('## Play before expansion','')
+    for (const name of ['promise','benchmark','standard','playerControl','automatic','cue','carry','rejectIf','deliveryReason','mode'])
+      row(name,g[name])
+    if (g.mode==='challenge') row('maxRoutineRate',g.maxRoutineRate)
+    row('signature',plan.trials?.signature?.question)
+    row('repeat and adapt',JSON.stringify(plan.trials?.signature?.expected))
+    if (plan.trials?.connection) row('connection',plan.trials.connection.question)
+    for (const name of ['intent','engine','renderer','simulation','reason','probe']) row(name,g.route?.[name])
+    lines.push('','## Required interactions','')
+    for (const [name,r] of Object.entries(plan.requirements ?? {})) {
+      lines.push('### '+clean(name),'')
+      for (const field of ['input','state','next','test']) row(field,r?.[field])
+      if (r?.minimum!==undefined) row('minimum',r.minimum)
+      lines.push('')
+    }
+  }
   for (const [key,reason] of Object.entries(board.omissions))
     lines.push('- **'+key+'** — '+clean(reason))
   for (const {title,prompt,asset:a} of sheets(board)) {
@@ -125,7 +144,7 @@ export function boardPath(file) {
   return resolve(file).replace(/\.json$/i,'')+'.board.md'
 }
 
-export function exportBoard(board,file,prompts) {
+export function exportBoard(board,file,prompts,plan) {
   const errors = checkBoard(board)
   if (errors.length) throw Error('Incomplete production board\n- '+errors.join('\n- '))
   const path = boardPath(file)
@@ -139,17 +158,17 @@ export function exportBoard(board,file,prompts) {
   }
   const tmp = mkdtempSync(join(dirname(path),'.board-'))
   try {
-    writeFileSync(join(tmp,'board.md'),renderBoard(board))
+    writeFileSync(join(tmp,'board.md'),renderBoard(board,plan))
     renameSync(join(tmp,'board.md'),path)
   } finally { rmSync(tmp,{recursive:true,force:true}) }
   return path
 }
 
-export function checkExport(board,file) {
+export function checkExport(board,file,plan) {
   if (checkBoard(board).length) return [] // Report invalid inputs through checkBoard first.
   const path = boardPath(file)
   try {
-    if (readFileSync(path,'utf8').replaceAll('\r\n','\n') === renderBoard(board).replaceAll('\r\n','\n')) return []
+    if (readFileSync(path,'utf8').replaceAll('\r\n','\n') === renderBoard(board,plan).replaceAll('\r\n','\n')) return []
   } catch (e) { if (e.code !== 'ENOENT') throw e }
   return ['Missing or stale production board at '+path+'. Run one-shot.mjs board with this record.']
 }

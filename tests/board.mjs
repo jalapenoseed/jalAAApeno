@@ -7,6 +7,7 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {checkBoard, renderBoard} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/board.mjs'
 import {check, template} from '../plugins/jalaaapeno/skills/jalaaapeno/scripts/one-shot.mjs'
+import {planGame} from './gameplay-fixture.mjs'
 import {audioBoard, fixtureBoard} from './board-fixture.mjs'
 
 function rejected(board, reason, final = false) {
@@ -133,6 +134,8 @@ try {
   assert.equal(existsSync(output), false)
   assert.equal(existsSync(prompts), false)
   proof.board = plan
+  assert.match(run().stderr,/gameplay/)
+  planGame(proof)
   const json = JSON.stringify(proof)
   writeFileSync(file, json)
   writeFileSync(output,'Keep these notes.')
@@ -142,7 +145,8 @@ try {
   rmSync(output)
   const result = run()
   assert.equal(result.status, 0, result.stderr)
-  assert.equal(readFileSync(output,'utf8'), renderBoard(plan))
+  assert.equal(readFileSync(output,'utf8'), renderBoard(plan,proof))
+  assert.ok(readFileSync(output,'utf8').includes(proof.gameplay.rejectIf))
   assert.equal(readFileSync(file,'utf8'), json)
   const names = readdirSync(prompts).sort()
   assert.deepEqual(names, ['000-master.txt','001-tidal-lock.txt','002-pilot-boat.txt','003-tide-pulse.txt'])

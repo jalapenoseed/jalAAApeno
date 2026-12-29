@@ -6,6 +6,8 @@ These are the defaults for a full one-shot. Follow the user's scope for a single
 
 ## Before the first build
 
+For a one-shot, start saving evidence immediately. Use the [gameplay checks](gameplay.md) before expanding the scene or cutting promotional footage. Keep the uninterrupted input, response and subsequent choice. Show what changed after a failed trial where possible. Verify the finished play against the delivered package.
+
 1. **Pick one action that can survive the whole edit.** A pass between capsule players, the delivery of a line of dialogue or the sound of a successful connection should still be recognizable in the finished game.
 2. **Connect the [production board](production-board.md) to the shoot.** Save the target beside the first playable take. Label concept art as a concept. For each row below, record the owner, source, build or seed, input, camera, question, technique, expected result, actual change and saved take. Keep a short shot list beside the board. On a team, make the capture part of each contributor's handoff. Agree on a repeatable shot before art, animation and simulation diverge.
 3. **Save the work while it exists.** [Archive each take](checkpoints.md) outside the runtime before replacing placeholders, baking animation, flattening layers or deleting diagnostics. Keep the actual source recording with room for edits. The five stage names below connect those files to `proof.json`. Keep a short clean excerpt or representative frame for the checker.

@@ -6,8 +6,8 @@ For a [making-of](launch-films.md), agree on one replay, camera and test before 
 
 ## The order that works
 
-1. **The lead builds the floor first, alone.** Pick the kit and write the GDD. For every one-shot, prepare one shared [production board](production-board.md) before implementation. For nonvisual games share the cue, flow and timing board. Get one rough page playing with placeholder art, sound and screens behind the *final* method names. Prove it with the bot. Commit. Nobody starts before this.
-2. **Write `CONTRACT.md`.** Who owns which files, how to run and look, the method names everyone calls, the budget, the taste. Copy the rules of `screen.md` into it: **one camera, three buttons, a quiet screen**. Without that line every agent adds its own camera moves, its own counters and its own sparkle, and the sum is a mess.
+1. **The lead builds the floor first, alone.** Pick the kit and write the GDD. For every one-shot, define the [gameplay checks](gameplay.md) and prepare one shared [production board](production-board.md) before implementation. For nonvisual games share the cue, flow and timing board. Get one rough page playing with placeholder art, sound and screens behind the *final* method names. Test it through normal controls and run `playable` before expanding the work. Keep the prototype and its receipt.
+2. **Write `CONTRACT.md`.** Who owns which files, how to run and look, the method names everyone calls, the budget, the taste. Record the applicable camera, control and HUD decisions from `screen.md`. Without that line every agent adds its own camera moves, its own counters and its own sparkle, and the sum is a mess.
 3. **Start them all at once**, each with its own files and nobody else's:
 
 | Who | Owns |
@@ -20,7 +20,7 @@ For a [making-of](launch-films.md), agree on one replay, camera and test before 
 
 4. **While they work**, the lead reviews pictures, fixes the floor, and does not touch their files.
 5. **Put it together alone.** One pair of eyes over the whole thing: same loudness, same sentence case, same button places. Then take away a third of what is on screen.
-6. **Prove it twice:** each place with the bot, then the whole game from title to ending in one run.
+6. **Prove it twice:** each place with the bot, then the whole game from title to ending in one run. Repeat the gameplay checks on the final package.
 
 The lead records board revisions in `CONTRACT.md` and sends changes to every affected owner. Compare the integrated scene or playback against the same board at play speed. Fix mismatched scale, cue timing or state changes in the owning files and rerun the shared route.
 
