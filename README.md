@@ -16,7 +16,17 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the same ordered choices and seed. Save the project too, since the number alone cannot recreate the art or code.
 
-## Version 0.17.0
+## Version 0.18.0
+
+**What will the player try differently next time?** Every one-shot now requires a [behavior plan](plugins/jalaaapeno/skills/jalaaapeno/references/behavior.md). Trace a rule that amplifies change and another that brings it back under control. A larger harvest leaves more compost for the next crop. Denser planting also uses up soil moisture faster. The player can see the soil drying and decide whether to thin the rows or save water with mulch.
+
+- **Choose by action.** Explore [18 pairs of feedback loops](plugins/jalaaapeno/skills/jalaaapeno/references/feedback.json) across 50 recipes and 64 modules. Pick at least one of [18 behavioral hypotheses](plugins/jalaaapeno/skills/jalaaapeno/references/behavior.md#pick-a-behavioral-hypothesis) or write a custom one. Combine genres freely. For a finite story or a sound toy the payoff can be a new interpretation or a different arrangement.
+- **Plan before building.** Link the loops to a real control and the player's next decision. Cover immediate response, payoff, discovery, closure and lasting insight. Give the player a fair way to recover, revise and stop. Standalone prompts include the plan and tests inline.
+- **Check both builds.** The production board, first playable and final package each require the appropriate record. Test the two loops with ordinary controls and record what each hypothesis changed about the design. A replay can show a different outcome. A claim about how a player feels needs player evidence.
+
+[Download the updated skill](jalaaapeno.zip) or [try the workflow](#plan-and-check-a-one-shot). To upgrade, keep the original record, initialize a fresh one, transfer the design, complete `gameplay.behavior`, export the board and repeat both sessions.
+
+### From 0.17.0
 
 **Would you recognize the last game if we changed all the names?** The [originality check](plugins/jalaaapeno/skills/jalaaapeno/references/originality.md) starts each new game with three different directions. The agent removes the proper nouns and compares what sets events in motion, what the player changes and how it turns out.
 
@@ -162,9 +172,10 @@ Run from your game directory with Node 22.12+ and set `S` to the installed skill
 
 ```sh
 node "$S/scripts/one-shot.mjs" list
-node "$S/scripts/one-shot.mjs" init proof.json --draw=draw.json --recipe=mystery --modules=vehicles
+node "$S/scripts/one-shot.mjs" init proof.json --draw=draw.json --recipe=mystery --modules=vehicles --lenses=curiosity
+node "$S/scripts/behavior.mjs" --recipe=mystery --modules=vehicles
 node "$S/scripts/techniques.mjs" --recipe=mystery --modules=vehicles
-# Complete originality.review, gameplay including study, named requirements, trial predictions and board before implementation.
+# Complete originality.review, gameplay including study and behavior, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
 # Fill the visual question, framing cues and comparisons. Check the paper edit before mixing.
 node "$S/scripts/one-shot.mjs" storyboard proof.json
@@ -172,7 +183,7 @@ node "$S/scripts/one-shot.mjs" storyboard proof.json
 node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
 # Save the playable project as rough.zip and test through its normal controls.
 node "$S/scripts/one-shot.mjs" session proof.json prototype rough.zip
-# Record observed attempts in prototype.play.json. Repair and retest before expanding.
+# Record observed attempts, feedback loops and hypothesis results in prototype.play.json. Repair and retest before expanding.
 node "$S/scripts/one-shot.mjs" playable proof.json
 # Finish the game. Set build in proof.json to game.zip and test that exact package.
 node "$S/scripts/one-shot.mjs" session proof.json final game.zip
@@ -181,7 +192,7 @@ node "$S/scripts/checkpoint.mjs" check evidence
 node "$S/scripts/one-shot.mjs" check proof.json
 ```
 
-Use the [session instructions](plugins/jalaaapeno/skills/jalaaapeno/references/gameplay.md#3-keep-two-play-sessions) for the attempts, balanced comparison and receipt. The export writes `proof.board.md` beside the record. Omit `--prompts` to skip the extra folder of individual text files. Keep project references private. For a blank custom plan, omit both selection flags. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
+Use the [session instructions](plugins/jalaaapeno/skills/jalaaapeno/references/gameplay.md#3-keep-two-play-sessions) for the attempts, balanced comparison and receipt. The export writes `proof.board.md` beside the record. Omit `--prompts` to skip the extra folder of individual text files. Keep project references private. For a blank custom plan, omit the selection flags. The behavior plan still applies. To browse examples run `node "$S/scripts/behavior.mjs"` or filter with `--lens=curiosity`. Add `--game-only` at initialization for a game without films. The [delivery check](plugins/jalaaapeno/skills/jalaaapeno/references/one-shot.md#verify-a-build) reads test observations and uses FFmpeg and FFprobe to inspect the actual exports. It checks timing, framing, file duplication and audio coverage. Play the build and listen to the films to judge quality, speech and accuracy.
 
 ### Foundations from 0.6.0
 
@@ -242,6 +253,9 @@ node "$S/scripts/graphics.mjs" --plan particles --style realistic --device mobil
 The last example uses a 21 ms 95th-percentile frame time and a 60 FPS target. With only 16.67 ms available per frame, the guide starts with profiling and a lower-cost trial. Supply measurements from your own game or omit the timing flags. The selector offers starting points for 19 common problems. It leaves hardware detection and profiling to the project.
 
 ## Try it
+
+- “Design a sound toy I can play with one switch. Test how it responds when I leave a gap and how it lets me thin out a busy pattern. Prompt only.”
+- “Review the feedback loops in this game. Show when a player can run away with a lead, how another player could recover and how to test your change.”
 
 - “One shot a comic-book game on tiny planets, seen from above. Swarm it.”
 - “GRAPHICS. My pixel game's camera jitters on phones. Pick two techniques, a fallback and a test I can repeat.”

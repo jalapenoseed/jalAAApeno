@@ -1,0 +1,182 @@
+[
+  {
+    "id": "carry-speed",
+    "recipes": ["racing", "downhill", "time-trial", "flight-sim", "marble-run", "pinball"],
+    "title": "Carry speed into a faster line",
+    "modules": ["flight", "terrain", "vehicles", "racing"],
+    "reinforcing": "More speed clears a gap to a steeper line that builds still more speed.",
+    "balancing": "Faster travel increases drag, which bleeds speed away even with the controls held steady.",
+    "test": "Repeat the same approach just above and below the gap speed, then compare how much speed each loses while coasting on level ground.",
+    "lenses": ["flow", "emergent-mastery"]
+  },
+  {
+    "id": "chain-swings",
+    "recipes": ["platformer", "metroidvania", "physics-toy", "grappling"],
+    "title": "Chain swings without losing height",
+    "modules": ["tether", "traversal", "physics", "recovery"],
+    "reinforcing": "A higher release puts a higher anchor within reach, allowing an even higher release.",
+    "balancing": "A long drop increases line tension, which opens the clutch and pays out slack until tension falls.",
+    "test": "Release early and late from the same swing, compare reachable anchors and check that a deep fall still allows a recovery swing.",
+    "lenses": ["self-efficacy", "shaping"]
+  },
+  {
+    "id": "open-lanes",
+    "recipes": ["sport", "team-sport", "baseball", "party-game"],
+    "title": "Keep a passing lane open",
+    "modules": ["sport", "possession", "tournament", "opponents"],
+    "reinforcing": "Each open lane lets the ball move faster than the defense can rotate, opening more lanes.",
+    "balancing": "Repeated passes to one wing draw extra coverage there, cutting passes to that wing.",
+    "test": "Replay one possession against the same rotation, first forcing the wing and then switching sides when the second defender arrives.",
+    "lenses": ["pattern-recognition", "operant-learning"]
+  },
+  {
+    "id": "read-feeding",
+    "recipes": ["fishing"],
+    "title": "Read a feeding school",
+    "modules": ["casting", "retrieve", "fish", "landing"],
+    "reinforcing": "Feeding fish disturb the surface and draw more fish into the feeding group.",
+    "balancing": "As more fish feed, they deplete the bait, leaving fewer fish feeding in the pocket.",
+    "test": "Replay the same school and cast, pause the lure once at the boil and once after it fades, then compare follows and strikes.",
+    "lenses": ["curiosity", "variable-rewards", "pattern-recognition"]
+  },
+  {
+    "id": "read-the-break",
+    "recipes": ["golf"],
+    "title": "Learn a slope from the return shot",
+    "modules": ["stroke", "lie", "putting", "replay"],
+    "reinforcing": "A cleaner read leaves shorter returns, making the next roll easier to interpret and refining the read.",
+    "balancing": "A wider miss calls for a larger aim correction in the opposite direction, reducing the next miss.",
+    "test": "From the same lie, compare a repeated stroke with one adjusted from the last roll and measure the remaining sideways error.",
+    "lenses": ["counterfactual", "self-efficacy"]
+  },
+  {
+    "id": "signal-pressure",
+    "recipes": ["fighter", "arena-fps", "beat-em-up", "base-defense", "tower-defense"],
+    "title": "Decide when to reveal a position",
+    "modules": ["combat", "waves", "arsenal", "grenades", "streaks", "arenas"],
+    "reinforcing": "Accurate tags charge a scan that exposes nearby targets for more tags.",
+    "balancing": "Frequent scans expose the sender to flanking attacks that interrupt scanning.",
+    "test": "Replay the same wave with immediate and delayed scans, then check whether a warned rival can reach the sender before the next scan.",
+    "lenses": ["positive-reinforcement", "tension-release"]
+  },
+  {
+    "id": "break-pursuit",
+    "recipes": ["stealth", "horror"],
+    "title": "Break a pursuit",
+    "modules": ["perception", "stealth", "horror"],
+    "reinforcing": "Alert pursuers call nearby patrols, whose calls bring more pursuers into the search.",
+    "balancing": "Louder search calls warn the player to break contact, reducing the number of patrols still calling.",
+    "test": "From the first call, compare sprinting in sight with slipping behind cover and verify when the last patrol stops searching.",
+    "lenses": ["conditioning", "negative-reinforcement", "tension-release"]
+  },
+  {
+    "id": "serve-a-rush",
+    "recipes": ["time-management", "delivery"],
+    "title": "Serve a rush without burying the counter",
+    "modules": ["service", "logistics"],
+    "reinforcing": "Each fast delivery brings a referral, creating more chances for fast deliveries and referrals.",
+    "balancing": "A long queue slows new arrivals as customers pick a shorter line, letting the queue shrink.",
+    "test": "Start with the same order list, compare batching with serving in arrival order and follow both queues through the next rush.",
+    "lenses": ["goal-gradient", "flow"]
+  },
+  {
+    "id": "reinvest-output",
+    "recipes": ["idle", "factory", "city"],
+    "title": "Reinvest production or open a new outlet",
+    "modules": ["economy", "idle", "simulation"],
+    "reinforcing": "Selling output funds extra machines whose output pays for more machines.",
+    "balancing": "Growing stock lowers the sale price and draws more buyers, bringing stock back down.",
+    "test": "From the same inventory, add a machine or a buyer and compare stock, price and cash after equal simulated time, including a pause and resume.",
+    "lenses": ["operant-learning", "counterfactual"]
+  },
+  {
+    "id": "share-tools",
+    "recipes": ["party-game", "social-rpg", "escort"],
+    "title": "Share tools across roles",
+    "modules": ["roles", "online", "local", "async", "coop", "social"],
+    "reinforcing": "Sharing a working tool lets a partner make more tools to share with the group.",
+    "balancing": "A growing surplus frees partners to switch from copying tools to using them up on repairs, reducing the surplus.",
+    "test": "Repeat a handoff with one partner accepting and then declining, checking that each tool changes hands once and both players retain a useful move.",
+    "lenses": ["reciprocity", "ownership"]
+  },
+  {
+    "id": "cross-check",
+    "recipes": ["adventure", "puzzle", "mystery", "precision-puzzle"],
+    "title": "Cross-check a theory",
+    "modules": ["puzzles", "deduction", "exploration", "environment"],
+    "reinforcing": "Each verified location reveals another sightline that helps verify more locations.",
+    "balancing": "Conflicting landmarks expose a wrong placement and prompt a revision that removes the conflict.",
+    "test": "Change one map pin, compare the resulting sightlines and check that a contradiction can be traced back and corrected.",
+    "lenses": ["curiosity", "prediction-error", "pattern-recognition"]
+  },
+  {
+    "id": "earn-trust",
+    "recipes": ["visual-novel", "life-sim", "party-rpg", "social-rpg"],
+    "title": "Spend trust on a difficult request",
+    "modules": ["story", "branching", "relationships", "quests"],
+    "reinforcing": "Trust opens more chances to keep a promise and build further trust.",
+    "balancing": "Rising trust makes larger favors available, and calling one in spends some of that trust.",
+    "test": "At the same conversation fork, call in a favor or keep a promise and compare which requests the character accepts later.",
+    "lenses": ["reciprocity", "counterfactual"]
+  },
+  {
+    "id": "carry-salvage",
+    "recipes": ["survival-craft", "roguelike", "action-rpg"],
+    "title": "Decide what to carry home",
+    "modules": ["equipment", "progression", "survival", "runs", "crafting"],
+    "reinforcing": "Recovered parts improve the salvage tool, letting it recover more parts per trip.",
+    "balancing": "Heavy cargo cuts the safe return range, prompting the player to unload cargo to regain range.",
+    "test": "Replay a route with the same tool, keep or cache the last load and compare the return margin and parts available for the next upgrade.",
+    "lenses": ["variable-rewards", "tension-release", "goal-gradient"]
+  },
+  {
+    "id": "feed-the-soil",
+    "recipes": ["farm"],
+    "title": "Feed the soil across harvests",
+    "modules": ["ecology", "farming"],
+    "reinforcing": "A larger harvest leaves more scraps for compost that increases the next harvest.",
+    "balancing": "A denser crop draws down soil moisture faster, slowing growth until water demand falls.",
+    "test": "Give two equal beds the same water, return scraps to just one and follow both yields and soil moisture through a second harvest.",
+    "lenses": ["ownership", "operant-learning"]
+  },
+  {
+    "id": "layer-patterns",
+    "recipes": ["sandbox", "physics-toy"],
+    "title": "Build an arrangement by ear",
+    "modules": ["building", "creation", "persistence"],
+    "reinforcing": "Each saved phrase can combine with earlier phrases to produce more reusable phrases.",
+    "balancing": "As overlapping parts obscure the lead, the player can mute competing parts until the lead is clear again.",
+    "test": "From one saved phrase, make a sparse and a dense arrangement by ear, reopen both and isolate the lead without losing the other parts.",
+    "lenses": ["intrinsic-motivation", "ownership", "emergent-mastery"]
+  },
+  {
+    "id": "hold-ground",
+    "recipes": ["rts", "tactics", "swarm-tactics", "tower-defense", "base-defense", "escort"],
+    "title": "Stretch a supply line",
+    "modules": ["strategy", "command"],
+    "reinforcing": "Captured depots supply more units to capture further depots.",
+    "balancing": "Wider control stretches patrols thin, exposing outer depots to recapture and shrinking the perimeter.",
+    "test": "From one captured depot, order a second advance or reinforce the road and compare supplied territory after the same counterattack.",
+    "lenses": ["counterfactual", "emergent-mastery"]
+  },
+  {
+    "id": "read-the-hand",
+    "recipes": ["deckbuilder", "card-table", "tabletop"],
+    "title": "Read a public card value",
+    "modules": ["turns", "cards"],
+    "reinforcing": "Winning with a suit raises its public value, tempting players to use it and raise its value again.",
+    "balancing": "A high value invites a counter that resets the defeated suit to its starting value.",
+    "test": "Lock the same opposing play before revealing either hand, then compare chasing the high suit with anticipating its counter.",
+    "lenses": ["prediction-error", "pattern-recognition", "positive-reinforcement"]
+  },
+  {
+    "id": "hear-the-beat",
+    "recipes": ["rhythm", "educational"],
+    "title": "Recover the beat by ear",
+    "modules": ["rhythm", "learning"],
+    "reinforcing": "Accurate taps add audible subdivisions that help the player time more accurate taps.",
+    "balancing": "A larger timing error makes the early or late cue more pronounced, helping the player reduce the error on the next tap.",
+    "test": "Repeat the phrase with and without subdivisions, then try a new phrase and compare how quickly a late entry returns to time.",
+    "lenses": ["shaping", "conditioning", "self-efficacy"]
+  }
+]

@@ -17,6 +17,8 @@ node tests/techniques.mjs
 node tests/techniques-browser.mjs
 node tests/board.mjs
 node tests/gameplay.mjs
+node tests/behavior.mjs
+node tests/feedback.mjs
 node tests/tactics.mjs
 node tests/checkpoint.mjs
 node tests/one-shot.mjs
@@ -38,6 +40,12 @@ For the material render test, set `CHROME` explicitly on machines where Chromium
 `tests/originality.mjs` uses synthetic story, sports, expressive and hybrid designs. Check cross-role names, sequels, repeated themes, motif swaps, hidden plot reuse, exclusions, fixed facts, isolated history, replay and the import into a game-only record. For a manual check remove proper names from three pitches. Reject a paraphrase of the same cause and ending even if every word changed. Repeat with a non-narrative game. Confirm the production prompts follow one direction and omit review notes.
 
 `tests/seed.mjs` uses an isolated history and legacy move choices. It checks fresh draws, replay, recent exclusions, exhaustion and invalid inputs. `tests/key.mjs` runs the lock and key through a headless world with a real door, pickup and restore. `tests/film.mjs` needs FFmpeg and FFprobe. It uses a small local scene to decode and inspect frame count, overlay visibility, event audio sync and final mix replacement. It also rejects bad takes and short mixes. Run from the repo root.
+
+## Behavioral design
+
+`tests/feedback.mjs` checks [catalog](../plugins/jalaaapeno/skills/jalaaapeno/references/feedback.json) and guide coverage, recipe and module lookup, hybrid selection, valid and invalid lens IDs, custom initialization and master prompt content. `tests/behavior.mjs` checks the mandatory plan, custom nonvisual play, stale boards and reviews at both stages. `tests/gameplay.mjs` verifies that an incomplete plan blocks export and that incomplete observations block the first playable and delivery in both interaction modes.
+
+In the synthetic delivery test, play the same slow departure at ebb. Each delivery doubles the next order. Load adds a tick per pair of crates. Four crates miss the gate and reduce the order to two, allowing recovery. Check the sequence 1 → 2 → 4 → 2 → 4. In the expressive test try two distinct intentions, with no score or compulsory restart. Automated checks cover the reported evidence. Manually inspect the return paths, assess the clarity of the choice and verify that leaving feels complete.
 
 ## Mechanics and polish
 

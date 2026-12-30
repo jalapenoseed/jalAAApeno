@@ -1,7 +1,7 @@
 {
   "name": "jalaaapeno",
-  "version": "0.17.0",
-  "description": "Build complete games across genres from five starter questions and a seed. Check new names, themes and story or play patterns against prior designs. Use 50 genre recipes, 72 technique cards and an illustrated mechanics glossary. Require a reference study, benchmark, engine choice, production board, standalone asset prompts and gameplay checks on every one-shot. Test the first playable and final package. Refine art, motion and sound, then direct two narrated films. Show a player decision and its result in 30 seconds or less. Build the same scene in stages with matched materials, lighting and effects. Use focused comparisons to teach a rule or show a fix. Includes a still camera, a second engine for drawn looks, a delivery checker, the 522-term graphics guide, interactive snow, PBR, sprite stacks, Blender and native adapters.",
+  "version": "0.18.0",
+  "description": "Build complete games across genres from five starter questions and a seed. Check new names, themes and story or play patterns against prior designs. Use 50 genre recipes, 72 technique cards and an illustrated mechanics glossary. Require both feedback loops, a behavioral hypothesis, a reference study, benchmark, engine choice, production board, standalone asset prompts and gameplay checks on every one-shot. Test the first playable and final package. Refine art, motion and sound, then direct two narrated films. Show a player decision and its result in 30 seconds or less. Build the same scene in stages with matched materials, lighting and effects. Use focused comparisons to teach a rule or show a fix. Includes a still camera, a second engine for drawn looks, a delivery checker, the 522-term graphics guide, interactive snow, PBR, sprite stacks, Blender and native adapters.",
   "author": {
     "name": "Jalapeño Seed Productions",
     "url": "https://github.com/jalapenoseed"
@@ -29,6 +29,8 @@
     "gameplay-testing",
     "game-mechanics",
     "game-design",
+    "feedback-loops",
+    "behavioral-game-design",
     "reference-studies",
     "visual-explainer"
   ]

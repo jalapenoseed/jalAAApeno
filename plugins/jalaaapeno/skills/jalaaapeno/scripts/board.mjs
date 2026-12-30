@@ -3,6 +3,7 @@
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {dirname, join, resolve} from 'node:path'
 import {studyFields} from './techniques.mjs'
+import {writeBehaviorRows} from './behavior.mjs'
 
 export const areas = ['subjects','spaces','parts','motion','materials','interface','effects']
 const stages = ['planned','referenced','built','integrated','verified']
@@ -91,7 +92,7 @@ export function checkBoard(board, final = false) {
 
 // Give each prompt the shared art direction and the identities it must match.
 // Do not infer humanoids, 3D materials, image generation or even a screen.
-function sheets(b,identity) {
+function sheets(b,identity,behavior) {
   const names = new Map(b.assets.map(a => [a.id,a.name]))
   // The private review and rejected ideas never go to the asset team.
   const direction = identity ? [
@@ -101,7 +102,9 @@ function sheets(b,identity) {
   ].filter(Boolean) : []
   const shared = [b.title,...direction,b.medium,b.style,b.scale].join('\n')
   const jobs = [{stem:'000-master',title:'Master production board',prompt:[
-    shared,b.master.prompt,b.master.moment,b.master.detail,b.master.small
+    shared,b.master.prompt,b.master.moment,b.master.detail,b.master.small,
+    ...(behavior ? ['Make the decision legible — '+behavior.tradeoff,
+      'Immediate response — '+behavior.timing?.immediate,'After the action — '+behavior.timing?.action] : [])
   ].join('\n\n')}]
   for (const [i,a] of b.assets.entries()) {
     const align = a.dependsOn.map(d => names.get(d)+' ('+d+')').join(', ')
@@ -130,6 +133,8 @@ export function renderBoard(board,plan) {
     lines.push('','## Reference study','')
     for (const name of studyFields) row(name,g.study?.[name])
     if (g.study?.technique==='custom') row('term',g.study.term)
+    lines.push('','## Behavioral game design','')
+    writeBehaviorRows(g.behavior,row)
     lines.push('','## Required interactions','')
     for (const [name,r] of Object.entries(plan.requirements ?? {})) {
       lines.push('### '+clean(name),'')
@@ -140,7 +145,7 @@ export function renderBoard(board,plan) {
   }
   for (const [key,reason] of Object.entries(board.omissions))
     lines.push('- **'+key+'** — '+clean(reason))
-  for (const {title,prompt,asset:a} of sheets(board,plan?.originality)) {
+  for (const {title,prompt,asset:a} of sheets(board,plan?.originality,plan?.gameplay?.behavior)) {
     lines.push('','## '+clean(title),'')
     if (a) lines.push('**Areas** '+a.areas.join(', '),'','**Owner** '+clean(a.owner),'',
       '**Source** '+clean(a.source),'','**Test** '+clean(a.test),'')
@@ -163,7 +168,7 @@ export function exportBoard(board,file,prompts,plan) {
   if (prompts !== undefined) {
     if (resolve(prompts) === path) throw Error('Choose a prompt directory separate from the board file')
     mkdirSync(prompts) // Require a new folder, never merge into another prompt set.
-    for (const {stem,prompt} of sheets(board,plan?.originality))
+    for (const {stem,prompt} of sheets(board,plan?.originality,plan?.gameplay?.behavior))
       writeFileSync(join(prompts,stem+'.txt'),prompt+'\n',{flag:'wx'})
   }
   const tmp = mkdtempSync(join(dirname(path),'.board-'))

@@ -2,6 +2,8 @@
 
 Start with the [player promise](full-game.md). A **module** groups related player actions with a test. A **recipe** selects common modules for an experience. Both are planning aids. Implement the controls, content and consequences in the actual game.
 
+[Behavioral game design](behavior.md) applies to every selection and to a blank plan. Use `node <skill>/scripts/behavior.mjs --recipe=farm,rhythm --modules=coop` to find examples across systems. Select only relevant hypotheses or invent one. The paired loops and playtests belong to `gameplay.behavior` even when `modules` is empty.
+
 ## Choose a starting point
 
 The [mechanics guide](techniques.md) has an interaction benchmark for every recipe and techniques for all systems. Ask for only what fits. After initialization inspect the suggested IDs with `node <skill>/scripts/techniques.mjs --recipe=ID`. For hybrids, pass the same comma-separated recipes and extra modules you used to initialize the record. For original work, use a term search or choose a custom study.

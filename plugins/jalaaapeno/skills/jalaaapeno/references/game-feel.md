@@ -2,6 +2,8 @@
 
 AI-built games often feel off because each mechanic is the most literal version of the request: a jump that is exact math, a tutorial that is a wall of text, an attack with no reaction. This skill replaces the literal version with the forgiving, readable one that experienced developers build.
 
+For every one-shot, connect the cue to [both feedback loops](behavior.md). A landing sound confirms contact. Landing speed changes which jump is reachable. Test the next jump with the sound muted, then restore the mix and check whether the cue helps anticipate the choice. Use the equivalent accessible channel for nonvisual play.
+
 ## Choose the pass
 
 Follow the user's scope first. Treat the names below as ordinary language, in any case. A request for a review means report only. A request about one mechanic, sound or surface stays focused on that part.

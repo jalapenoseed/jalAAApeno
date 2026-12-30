@@ -2,7 +2,7 @@
 
 ## GDD.md
 
-Keep only sections that serve this game. For every one-shot, plan the [full-game scope](full-game.md), specify the [gameplay checks](gameplay.md) and make the [production board](production-board.md) before implementation. Include it in standalone handoffs with the filled prompts and replay instructions. For nonvisual games use the equivalent cue, flow and timing board. Keep the user's limits fixed.
+Keep only sections that serve this game. For every one-shot, plan the [full-game scope](full-game.md), specify the [gameplay checks](gameplay.md) and [behavior plan](behavior.md), then make the [production board](production-board.md) before implementation. Include it in standalone handoffs with the filled prompts and replay instructions. For nonvisual games use the equivalent cue, flow and timing board. Keep the user's limits fixed.
 
 ```
 # <Name>
@@ -14,6 +14,9 @@ Benchmark and observable standard · what the player controls and what runs auto
 Engine, renderer, simulation and a playable test for the chosen medium
 Each essential input → changed state → next decision · rejection test
 Predicted results of repeating and adapting · strongest shortcut or two creative intentions
+Named requirement · what reinforces change · what balances it · next choice
+Hypothesis · contrasting test · immediate cue → outcome → discovery → closure → lasting insight
+Recovery or revision · fairness safeguard · clean exit · another approach worth trying
 Verb: what the hands do most.        Look:        Length:
 Use the requested camera throughout play. Default to above or behind the shoulder.
 Touch inputs where applicable

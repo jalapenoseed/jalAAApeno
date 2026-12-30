@@ -20,11 +20,17 @@ After [intake](start.md) and one seed draw, run `node <skill>/scripts/one-shot.m
 
 For a challenge define **`maxRoutineRate` before testing**, a fraction from 0 to 0.5. This is a diagnostic test for a specific decision. Balance the sample equally between two situations designed to need different actions. The ceiling applies only to those cases. It says nothing about how often players should win across the game. For instance, if the easy route should work on one of two equally common tides, use `0.5`. Define success as meeting the selected objective, such as reaching the landing safely or earning a turn advantage. Use a relevant local objective for a deliberately simple game. For a fixed beat, vary timing against the same beat. Preserve intended repetition and accessible assists. Never weaken the test to pass a poor design. Expression needs no score, loss or rate.
 
+### Mandatory behavior plan and review
+
+Fill [`gameplay.behavior`](behavior.md#plan-and-test-one-decision) before the board, including for custom and game-only work. Use the same ordinary inputs as the signature trial when possible. Trace both return paths and test a change in each. A score increment alone ends the chain. In expressive play try expanding a creation, then clarify or revise it and inspect what can be made next.
+
+Complete `behavior` in **each** session from that build. Record how pressure built and eased, what the player could actually sense, how to recover and when to stop. Include the result and design decision for every chosen hypothesis. If a test needs a person and you only have replay data, report that limit. Repair missing choices, false feedback or a blocked exit and repeat the test.
+
 ### Required reference study
 
 Follow the [worked example](techniques.md#worked-example) before exporting the board. Set `gameplay.study.technique` to a catalog ID or `custom` with a named `term`. Set `requirement` to an exact key in `requirements`. Give `reference`, `feature`, `parameter`, `feedback` and `comparison` concrete project-specific values. Describe the source by type and view. A planned study must be labeled as a target until it has been inspected. Use a nonvisual equivalent when it fits. In each generated session record `study.repeat`, `study.adapt` and `study.decision` from the actual attempts. The first two must describe the difference the player could perceive. The third explains the resulting design decision.
 
-For an older record, preserve it and initialize a new file. Transfer valid plans and board data, complete the study, export again and rerun both sessions. A changed study changes the identity of the plan.
+For an older record, preserve it and initialize a new file. Transfer valid plans and board data, complete the study and behavior plan, export again and rerun both sessions. A changed study changes the identity of the plan.
 
 ### Engine and rendering commitment
 

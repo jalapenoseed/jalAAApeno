@@ -25,10 +25,15 @@ function run(ok,...args) {
 try {
   for (const id of [...Object.keys(recipes),null]) for (const only of [true,false]) {
     const d=template(id?[id]:[],[],only)
+    assert.ok(d.gameplay.behavior, 'Every recipe and delivery starts with a behavior plan')
     assert.ok(planErrors(d).length)
     assert.ok((await check(d,dir)).some(e=>e.includes('gameplay')))
     planGame(d)
     assert.deepEqual(planErrors(d),[])
+    const {behavior}=d.gameplay
+    delete d.gameplay.behavior
+    assert.match(planErrors(d).join(),/behavior/i)
+    d.gameplay.behavior=behavior
     delete d.gameplay.playerControl
     assert.match(planErrors(d).join(),/playerControl/)
   }
@@ -139,6 +144,8 @@ try {
     record.requirements.tide.observed='Gate timing changed the crossing.'
     Object.assign(record.trials.signature,{actual:['state A','state B'],reproduce:'Repeat on flood.',impact:'The ferry reaches the other pier.'})
     for (const k in record.play) record.play[k]='Synthetic test for '+k
+    put(proof,{...record,gameplay:{...gp,behavior:undefined}})
+    assert.match(run(false,'board',proof),/behavior/i)
     put(proof,record)
     put(record.build,'throw Error("Never execute evidence")')
     put(id+'.early','Tiny synthetic prototype')
@@ -153,6 +160,7 @@ try {
       const file=gp[stage],session=get(file)
       assert.deepEqual(session,await makeSession(record,dir,stage,build))
       Object.assign(session,{source:'observed',platform:'test fixture',setup:'At ebb',changed:'At flood',review:'Compare travel rates',probe:'Gate contacts the prow',verdict:'ready',study:structuredClone(example.study),attempts:structuredClone(example.attempts)})
+      session.behavior=structuredClone(example.behavior)
       if (!spatial) {
         assert.equal(session.routine,undefined)
         for (const row of Object.values(session.attempts)) delete row.metGoal
@@ -164,6 +172,8 @@ try {
         else assert.match(run(false,'check',proof),/differ in effect/)
         session.spatial.positions[1].effect='Boat can reach the dock.'
       }
+      put(file,{...session,behavior:undefined})
+      assert.match(run(false,stage==='prototype'?'playable':'check',proof),/behavior/i)
       put(file,session)
       if (stage==='prototype') {
         assert.ok(!existsSync(path(file+'.ready.json')))

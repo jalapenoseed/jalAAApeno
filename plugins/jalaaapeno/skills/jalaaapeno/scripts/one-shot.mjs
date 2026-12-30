@@ -12,9 +12,10 @@ import {makeBoard, checkBoard, exportBoard, checkExport} from './board.mjs'
 import {makeGameplay,planErrors,createSession,checkPrototype,checkGameplay} from './gameplay.mjs'
 import {makeOriginality,fromDraw} from './originality.mjs'
 import {lookup} from './techniques.mjs'
+import {makeBehavior,suggestions,lenses} from './behavior.mjs'
 import {parseArgs} from 'node:util'
 
-const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--draw=draw.json] [--recipe=id,...] [--modules=id,...] [--game-only | --explainer=build|mechanism|fixes] [--no-narration]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
+const usage = 'one-shot.mjs list\n       one-shot.mjs init proof.json [--draw=draw.json] [--recipe=id,...] [--modules=id,...] [--lenses=id,...] [--game-only | --explainer=build|mechanism|fixes] [--no-narration]\n       one-shot.mjs storyboard proof.json\n       one-shot.mjs board proof.json [--prompts=new-directory]\n       one-shot.mjs session proof.json prototype rough.zip\n       one-shot.mjs playable proof.json\n       one-shot.mjs session proof.json final game.zip\n       one-shot.mjs check proof.json'
 const games = ['firstAction','breadth','variation','integration','recovery','outcome','visuals','motion','sound','controlsAndAccess','performance']
 const entries = (keys, fn = () => '') => Object.fromEntries(keys.map(k => [k,fn(k)]))
 const record = v => v && typeof v === 'object' && !Array.isArray(v)
@@ -166,13 +167,15 @@ export async function check(data, directory = '.') {
 async function run([op,...args]) {
   if (op === '--help') return console.log(usage)
   if (op === 'list' && !args.length) {
+    console.log('All plans require both feedback loops and at least one behavioral lens. See references/behavior.md.')
+    console.log('Lenses: '+[...Object.keys(lenses),'custom'].join(', '))
     for (const [id,group] of Object.entries(recipes)) console.log(id,'=>',group)
     console.log('\nMix modules or start with a blank custom game.')
     for (const [id,spec] of Object.entries(modules)) console.log(id,'-',spec.systems)
     return
   }
   const {values:v,positionals} = parseArgs({args,allowPositionals:true,options:{
-    draw:{type:'string'},explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},'game-only':{type:'boolean'},
+    draw:{type:'string'},explainer:{type:'string'},recipe:{type:'string'},modules:{type:'string'},lenses:{type:'string'},'game-only':{type:'boolean'},
     'no-narration':{type:'boolean'},prompts:{type:'string'}
   }})
   if (positionals.length !== (op==='session' ? 3 : 1)) throw Error(usage)
@@ -181,6 +184,7 @@ async function run([op,...args]) {
     if(v['game-only'] && (v.explainer!==undefined || v['no-narration'])) throw Error('Choose game-only or film options')
     // New CLI projects use the cumulative build film. Keep the imported template API stable.
     const data = template(v.recipe?.split(','),v.modules?.split(','),v['game-only'],v.explainer ?? 'build')
+    if (v.lenses!==undefined) data.gameplay.behavior=makeBehavior(v.lenses.split(','))
     if (v['no-narration']) for (const cut of Object.values(data.films)) cut.narration='user-opt-out'
     if (v.draw!==undefined) {
       data.originality = fromDraw(JSON.parse(readFileSync(v.draw,'utf8').replace(/^\uFEFF/,'')))
@@ -194,6 +198,10 @@ async function run([op,...args]) {
       console.log('Study candidates: '+guide.cards.map(c=>c.id).join(', '))
     }
     console.log('Use scripts/techniques.mjs to inspect candidates or define a custom technique. Link gameplay.study to a requirement. Compare the cue in both sessions.')
+    const ideas=suggestions(data.recipes,data.add)
+    console.log('Complete gameplay.behavior for a named requirement. Trace both feedback loops, plan a clean stop and test each selected lens twice. See references/behavior.md.')
+    if(ideas.length) console.log('Feedback examples: '+ideas.slice(0,3).map(p=>p.title+' ('+p.lenses.join(', ')+')').join(' / '))
+    console.log('Use scripts/behavior.mjs with the same recipes and modules for examples, or choose custom and name your own hypothesis.')
     if (data.films) {
       console.log('Commercial up to 30s including sound. Show the goal, decision and result. Change the risk on the next play.')
       console.log(v['no-narration']
@@ -223,7 +231,7 @@ async function run([op,...args]) {
     if (problems.length) throw Error('Review the production board\n- '+problems.join('\n- '))
     if (op==='session') {
       const path=await createSession(data,dir,positionals[1],positionals[2])
-      return console.log('Fill '+path+' from actual play. See references/gameplay.md.')
+      return console.log('Fill '+path+' from actual play. Record both loops, recovery, a clean stop and each lens result. See references/gameplay.md and references/behavior.md.')
     }
     const errors=await checkPrototype(data,dir,true)
     if (errors.length) throw Error('Stop before expansion\n- '+errors.join('\n- '))
