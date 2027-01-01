@@ -16,7 +16,18 @@ Drop in a picture of a character, a place, an action or a mood if you have one. 
 
 **“Reroll”** keeps the answers and changes the open parts. **“Replay that seed”** uses the same ordered choices and seed. Save the project too, since the number alone cannot recreate the art or code.
 
-## Version 0.18.0
+## Version 0.19.0
+
+**Logo splash → game title / Start screen → selections → opening cutscene → gameplay**
+
+Every new game transitions through that [opening sequence](plugins/jalaaapeno/skills/jalaaapeno/references/opening.md). A local race might need only a vehicle. A multiplayer adventure might ask for an account, a mode and a character, with a creator for an empty slot. A game with no setup goes from Start straight into its opening scene. The scene introduces the situation after the player confirms their choices. Control passes to the player when the scene ends or they deliberately skip it.
+
+- The [browser adventure](#play-the-browser-sample) uses a character creator. The [drawn sample](plugins/jalaaapeno/skills/jalaaapeno/references/drawn.md) lets the player choose a camera before the opening comic.
+- The production board, master prompt and standalone handoff include the opening. Both play sessions check each reported sequence against the planned route. Test the actual game from a cold launch to judge transitions and the first live input.
+
+[Download the updated skill](jalaaapeno.zip) or [plan a game](#plan-and-check-a-one-shot). To upgrade an older record, preserve the original, initialize a fresh record, transfer the design, fill `gameplay.opening`, export the board and test both builds again.
+
+### From 0.18.0
 
 **What will the player try differently next time?** Every one-shot now requires a [behavior plan](plugins/jalaaapeno/skills/jalaaapeno/references/behavior.md). Trace a rule that amplifies change and another that brings it back under control. A larger harvest leaves more compost for the next crop. Denser planting also uses up soil moisture faster. The player can see the soil drying and decide whether to thin the rows or save water with mulch.
 
@@ -175,7 +186,7 @@ node "$S/scripts/one-shot.mjs" list
 node "$S/scripts/one-shot.mjs" init proof.json --draw=draw.json --recipe=mystery --modules=vehicles --lenses=curiosity
 node "$S/scripts/behavior.mjs" --recipe=mystery --modules=vehicles
 node "$S/scripts/techniques.mjs" --recipe=mystery --modules=vehicles
-# Complete originality.review, gameplay including study and behavior, named requirements, trial predictions and board before implementation.
+# Complete originality.review, gameplay including opening, study and behavior, named requirements, trial predictions and board before implementation.
 node "$S/scripts/one-shot.mjs" board proof.json --prompts=art-prompts
 # Fill the visual question, framing cues and comparisons. Check the paper edit before mixing.
 node "$S/scripts/one-shot.mjs" storyboard proof.json
@@ -183,7 +194,7 @@ node "$S/scripts/one-shot.mjs" storyboard proof.json
 node "$S/scripts/checkpoint.mjs" add evidence blockout crossing.mp4 --source=live --technique="Time the two routes" --result="The detour misses the witness"
 # Save the playable project as rough.zip and test through its normal controls.
 node "$S/scripts/one-shot.mjs" session proof.json prototype rough.zip
-# Record observed attempts, feedback loops and hypothesis results in prototype.play.json. Repair and retest before expanding.
+# Record opening sequences, observed attempts, feedback loops and hypothesis results in prototype.play.json. Repair and retest before expanding.
 node "$S/scripts/one-shot.mjs" playable proof.json
 # Finish the game. Set build in proof.json to game.zip and test that exact package.
 node "$S/scripts/one-shot.mjs" session proof.json final game.zip

@@ -167,6 +167,7 @@ export async function check(data, directory = '.') {
 async function run([op,...args]) {
   if (op === '--help') return console.log(usage)
   if (op === 'list' && !args.length) {
+    console.log('Every new game opens with a logo splash → title screen → applicable selections → opening cutscene → gameplay. See references/opening.md.')
     console.log('All plans require both feedback loops and at least one behavioral lens. See references/behavior.md.')
     console.log('Lenses: '+[...Object.keys(lenses),'custom'].join(', '))
     for (const [id,group] of Object.entries(recipes)) console.log(id,'=>',group)
@@ -198,6 +199,7 @@ async function run([op,...args]) {
       console.log('Study candidates: '+guide.cards.map(c=>c.id).join(', '))
     }
     console.log('Use scripts/techniques.mjs to inspect candidates or define a custom technique. Link gameplay.study to a requirement. Compare the cue in both sessions.')
+    console.log('Complete gameplay.opening. Transition from the logo splash to the game title, through the screens each route needs, then into the opening cutscene and gameplay. See references/opening.md.')
     const ideas=suggestions(data.recipes,data.add)
     console.log('Complete gameplay.behavior for a named requirement. Trace both feedback loops, plan a clean stop and test each selected lens twice. See references/behavior.md.')
     if(ideas.length) console.log('Feedback examples: '+ideas.slice(0,3).map(p=>p.title+' ('+p.lenses.join(', ')+')').join(' / '))
@@ -231,7 +233,7 @@ async function run([op,...args]) {
     if (problems.length) throw Error('Review the production board\n- '+problems.join('\n- '))
     if (op==='session') {
       const path=await createSession(data,dir,positionals[1],positionals[2])
-      return console.log('Fill '+path+' from actual play. Record both loops, recovery, a clean stop and each lens result. See references/gameplay.md and references/behavior.md.')
+      return console.log('Fill '+path+' from actual play. Record each opening sequence, transitions, choices and first control. Record both loops, recovery, a clean stop and each lens result. See references/gameplay.md and references/behavior.md.')
     }
     const errors=await checkPrototype(data,dir,true)
     if (errors.length) throw Error('Stop before expansion\n- '+errors.join('\n- '))

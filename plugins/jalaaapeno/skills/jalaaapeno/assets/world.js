@@ -89,8 +89,27 @@ function fitBoathouseLock(G, house) {
 
 export default {
   id: 'low-water', name: 'Low Water', studio: 'Jalapeño Seed Productions', seed: 11, look: 'ps5', dust: '#a89a80',
-  logo: `<svg viewBox="0 0 640 210" style="width:min(560px,84vw);display:block;margin-bottom:18px" role="img" aria-label="Low Water"><g fill="#f4efe6" font-family="Georgia,serif" font-size="118" letter-spacing="-5"><text x="0" y="98">Low</text><text x="120" y="186">Water</text></g><path d="M0 122q28-13 56 0t52-3" fill="none" stroke="#ffb15c" stroke-width="3"/><path d="M238 88v-46a21 21 0 0 1 42 0v46l9 9h-60z" fill="none" stroke="#ffb15c" stroke-width="3"/><circle cx="259" cy="106" r="5" fill="#ffb15c"/></svg>`,
-  studioLogo: `<svg viewBox="0 0 300 200" style="width:min(300px,60vw)" role="img" aria-label="Jalapeño Seed Productions"><path d="M150 26c44 6 58 44 42 82-10 24-26 38-44 46 6-22 2-34-8-52-14-24-20-64 10-76z" fill="#3f7a35"/><path d="M150 26c-4-9-2-16 6-20" stroke="#6b8a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M162 42c18 8 24 26 20 46" stroke="#a8d080" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><text x="150" y="186" text-anchor="middle" fill="#f4efe6" font-family="Georgia,serif" font-size="17">Jalapeño Seed Productions</text></svg>`,
+  css: `
+    @keyframes draw-waterline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+    @keyframes pepper-swing{0%{transform:rotate(-17deg)}60%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+    @keyframes ripple-out{0%{transform:scale(.2);opacity:0}30%{opacity:.8}100%{transform:scale(1.2);opacity:0}}
+    @media(prefers-reduced-motion:no-preference){
+      .splash .pepper{transform-origin:156px 9px;animation:pepper-swing 1.3s ease-out both}
+      .splash .ripple{transform-origin:149px 154px;animation:ripple-out 1.5s .55s ease-out both}
+      .splash .ripple.second{animation-delay:.85s}
+      .title .waterline{stroke-dasharray:1;animation:draw-waterline .75s .45s ease-out both}
+    }
+  `,
+  logo: `<svg viewBox="0 0 640 210" style="width:min(560px,84vw);display:block;margin-bottom:18px" role="img" aria-label="Low Water"><g fill="#f4efe6" font-family="Georgia,serif" font-size="118" letter-spacing="-5"><text x="0" y="98">Low</text><text x="120" y="186">Water</text></g><path class="waterline" pathLength="1" d="M0 122q28-13 56 0t52-3" fill="none" stroke="#ffb15c" stroke-width="3"/><path d="M238 88v-46a21 21 0 0 1 42 0v46l9 9h-60z" fill="none" stroke="#ffb15c" stroke-width="3"/><circle cx="259" cy="106" r="5" fill="#ffb15c"/></svg>`,
+  studioLogo: `<svg viewBox="0 0 300 200" style="width:min(300px,60vw)" role="img" aria-label="Jalapeño Seed Productions">
+    <defs><linearGradient id="pod" x2=".85" y2=".45"><stop stop-color="#aac763"/><stop offset=".5" stop-color="#528d3b"/><stop offset="1" stop-color="#214e32"/></linearGradient></defs>
+    <g fill="none" stroke="#d9bd78" stroke-width="1.5" opacity=".4">
+      <ellipse class="ripple" cx="149" cy="154" rx="54" ry="8"/>
+      <ellipse class="ripple second" cx="149" cy="154" rx="36" ry="5"/>
+    </g>
+    <g class="pepper">
+    <path d="M150 26c44 6 58 44 42 82-10 24-26 38-44 46 6-22 2-34-8-52-14-24-20-64 10-76z" fill="url(#pod)"/><path d="M150 26c-4-9-2-16 6-20" stroke="#6b8a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M162 42c18 8 24 26 20 46" stroke="#a8d080" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <text x="150" y="186" text-anchor="middle" fill="#f4efe6" font-family="Georgia,serif" font-size="17">Jalapeño Seed Productions</text></svg>`,
   tips: ['The reservoir has dropped eleven metres since March.', 'Salvage crews work in pairs. Watch the one who has not moved yet.', 'Roll late, not early.', 'Nobody has rung the Sellen bell since the valley was flooded.'],
   sky: { hour: 17.6, haze: 2.4, cover: 0.5, turn: 0.75, ground: '#4a4436' }, fog: { density: 0.0032, height: 26, base: WATER }, wind: [0.9, 0, 0.4], water: WATER, music: { root: 49, scale: [0, 2, 3, 7, 10], bpm: 76 },
   height(x, z) { const r = Math.hypot(x, z + 10); let h = 1.1 + (fbm(x * 0.035 + 50, z * 0.035 + 50, 5) - 0.5) * 3.4 + ridge(x * 0.009 + 9, z * 0.009 + 5, 5) * 62 * smooth(46, 170, r); h -= bump(x, z, 30, -12, 17, 5.5) + bump(x, z, 24, 14, 13, 4); h = flat(h, x, z, ...PLACES.keeper, 5.5, 1.3); h = flat(h, x, z, ...PLACES.boat, 4.6, 0.35); h = flat(h, x, z, ...PLACES.camp, 6, 0.9); return flat(h, x, z, ...PLACES.bell, 6, 2.4); },

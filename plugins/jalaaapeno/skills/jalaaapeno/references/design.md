@@ -27,7 +27,9 @@ Production board · shared style and scale · named asset or cue IDs used in thi
 First comparison · planned player view or timing · actual capture or playback · repair and retest
 
 ## Full run
-Launch, setup, first choice, development, recovery, result and return where relevant.
+Logo splash → game title / Start screen → ordered choices for each route → opening cutscene → first action.
+Transition at each step · choices that persist · input handover · cold start tests on both builds
+Development, recovery, result and return where relevant.
 For matched trials record the starting state, one changed input or cue, both
 predictions, both observations, reproduction steps and what the player noticed.
 For each requirement or genre default, record input, state owner, consequence,

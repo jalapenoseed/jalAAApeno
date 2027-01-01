@@ -4,6 +4,7 @@ import {createReadStream, lstatSync, readFileSync, writeFileSync} from 'node:fs'
 import {isAbsolute, join, resolve} from 'node:path'
 import {originalityErrors} from './originality.mjs'
 import {studyFields,studyErrors} from './techniques.mjs'
+import {makeOpening,openingErrors,makeOpeningReview,openingReviewErrors} from './opening.mjs'
 import {makeBehavior,behaviorErrors,makeBehaviorReview,behaviorReviewErrors} from './behavior.mjs'
 
 const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -19,7 +20,7 @@ const route = ['intent','engine','renderer','simulation','reason','probe']
 const essentials = ['input','state','next','test']
 
 export function makeGameplay() {
-  return {mode:'', maxRoutineRate:null, ...fields(design), route:fields(route),
+  return {mode:'', maxRoutineRate:null, ...fields(design), route:fields(route), opening:makeOpening(),
     study:{...fields(studyFields),term:''}, behavior:makeBehavior(),
     prototype:'prototype.play.json', final:'final.play.json'}
 }
@@ -37,6 +38,7 @@ export function planErrors(data) {
     errors.push('A scored tournament requires challenge mode and the fixed tactic test')
   if (g.mode==='challenge' && !(Number.isFinite(g.maxRoutineRate) && g.maxRoutineRate>=0 && g.maxRoutineRate<=0.5))
     errors.push('Set gameplay.maxRoutineRate from 0 to 0.5 on the balanced challenge test')
+  errors.push(...openingErrors(g.opening,concrete))
   errors.push(...studyErrors(g.study,data.requirements,concrete))
   errors.push(...behaviorErrors(g.behavior,data.requirements))
   const signature=data.trials?.signature
@@ -120,6 +122,7 @@ export async function makeSession(data,dir,stage,build) {
   if (stages.some(s=>key(g[s])===key(build))) throw Error('A session cannot be its own build')
   const run = {stage,build,sha256:await hashBuild(dir,build),plan:planId(data),
     source:'',platform:'',setup:'',changed:'',probe:'',review:'',verdict:'revise',
+    opening:makeOpeningReview(g.opening),
     behavior:makeBehaviorReview(g.behavior),study:fields(['repeat','adapt','decision']),attempts:{}}
   for (const id of cases) run.attempts[id] = {
     input:'',state:null,feedback:'',next:'',...(g.mode==='challenge'?{metGoal:null}:{})}
@@ -134,6 +137,7 @@ function compare(run,g,signature) {
   const errors = []
   requireFields(run,['platform','setup','changed','probe','review'],'session',errors)
   if (!['replay','observed'].includes(run.source)) errors.push('Use an input replay or observed play session')
+  errors.push(...openingReviewErrors(run.opening,g.opening,concrete))
   errors.push(...behaviorReviewErrors(run.behavior,g.behavior))
   requireFields(run.study,['repeat','adapt','decision'],'session.study',errors)
   if (object(run.study) && key(run.study.repeat)===key(run.study.adapt))

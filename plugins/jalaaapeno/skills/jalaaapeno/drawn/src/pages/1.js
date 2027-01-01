@@ -14,5 +14,8 @@ export default {
     const big = L.foe('rock', at(-16), { type: 'big', warn: 0.8 }); const out = L.hole(at(-38), { open: false }); big.onEnd = () => out.unlock();
     L.way({ at: at(56), r: 2.4 }, { at: at(48), r: 2.4 }, { at: at(36), r: 2.4 }, { at: at(24), r: 2.4 }, { at: () => foe.p, when: () => foe.dead || foe.gone }, { at: at(-6), r: 3 }, { at: () => big.p, when: () => out.open, hint: 'Three wins. It changes each time.' }, { at: posOf(at(-38)), r: 0.5 });
   },
-  intro: (L) => [{ shot: { from: posOf(L.start).add(V(14, 26, 30)), look: V(0, 8, 0), fov: 50 }, text: 'A small round park. One of each thing.' }],
+  intro: (L) => [
+    { shot: { from: V(22, 40, 56), look: V(0, 0, 0), up: V(0, 1, 0), fov: 53 }, text: 'Three gates block the path out of the park.' },
+    { shot: L.stage.cam.clone(), text: 'Scissors guard the first gate. Roll through as rock!' },
+  ],
 };

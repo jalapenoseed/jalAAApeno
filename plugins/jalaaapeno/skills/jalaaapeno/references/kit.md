@@ -25,10 +25,28 @@ Units are metres, seconds and radians. Y is up. People face +Z when `turn` is 0.
 | `loot` | `table: { always: [id or [id, n]], some: [[id, chance, n]] }` |
 | `kinds` `foes` | what a foe is; `{ kind, at: [x, z], turn, group, wait }`. `G.summon(group)` brings the waiting ones |
 | `folk` `talk` `quest` `rules` | see below |
-| `intro(G)` `ending(G)` | lists of shots |
+| `intro(G)` `ending(G)` | lists of shots. Author the opening for the confirmed choices |
+| `setup` | ordered new-game screens, defaulting to the creator unless disabled |
 | `creator` | `false` to skip the character creator |
 
 `G` is the game: `G.stage`, `G.land.at(x, z)`, `G.solids`, `G.hero`, `G.foes`, `G.folk`, `G.flags`, `G.time`, `G.tick.push((dt) => …)`.
+
+## Opening screens
+
+Follow the [opening sequence](opening.md). Cold launch displays the studio mark during loading and transitions into the title view. Begin opens the screens in `world.setup`. Use `[]` for a direct transition from title to cutscene. Without an explicit list, `creator: false` omits the default creator. Use `'creator'` in an explicit list where the custom character belongs. For a creator that appears only on an empty slot, use `{ type: 'creator', when: g => g.choices.slot === 'new' }` after the slot selection.
+
+```js
+setup: [
+  { id: 'mode', title: 'Choose a route', options: [
+    { id: 'solo', label: 'Solo' }, { id: 'crew', label: 'Crew' }
+  ] },
+  { id: 'role', title: 'Choose a position', when: g => g.choices.mode === 'crew',
+    options: [{ id: 'pilot', label: 'Pilot' }, { id: 'scout', label: 'Scout' }] },
+  'creator'
+]
+```
+
+Give steps and options unique string IDs within their lists. Each `when` can read earlier answers. Read `G.choices.mode`, `G.choices.role` and the confirmed appearance in `intro(G)` and the gameplay rules. Keep selection IDs safe to persist with a save. Add real account handling through the game's own service if required. Never put credentials in the list. Continue restores the saved run. Test the normal page separately from `?still` and capture routes.
 
 ## Seeded runs
 

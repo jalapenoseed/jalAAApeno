@@ -2,6 +2,8 @@
 
 Every [one-shot](one-shot.md), including game-only work, needs a board before asset production. Choose the player action and point of view first. Include the [mechanics study](techniques.md) in the master moment or a matching cue. Show the feature that reveals the changed variable in the chosen medium. Cover the decisions the actual game offers.
 
+Include the [opening sequence](opening.md) in the master prompt. Sketch the logo reveal, distinct title screen, transitions for each setup path, the opening cutscene and the first frame under player control. Include the relevant art, motion, interface and sound cues in the inventory. Show where a confirmed selection appears in the cutscene or in play. The board and master text export read these targets from `gameplay.opening`.
+
 Show the [feedback loops](behavior.md) around one real choice. On the master board make the tradeoff, immediate cue and result perceptible. Keep plans for testing motivation out of asset prompts. The exported board carries the full behavior plan separately.
 
 **Prompt-only handoff.** Include the filled master board, asset list, individual prompts, omissions and acceptance tests inline, even without this repository or tools. The next builder must be able to start from that text alone. Leave future observations open. Stop there unless the user also asks for rendered assets.

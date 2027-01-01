@@ -42,6 +42,8 @@ Fill `gameplay.route` with `intent`, `engine`, `renderer`, `simulation`, `reason
 
 ## 2. Map the whole experience
 
+Fill [`gameplay.opening`](opening.md) for each distinct new-game path. Transition from logo splash to title, then through the required selection screens in game order. The opening cutscene comes after all confirmations. Enable the HUD and gameplay controls only at handover.
+
 Create one named `requirements` row per essential, including anything missing from the catalog. For each, fill `input`, `state`, `next` and `test` with concrete strings. Set any `minimum` now. Leave `observed` and playable inventory for tested results. Tie each requirement to the corresponding board asset or cue. Include the preparation, execution, response, recovery and subsequent choice. Explicitly cover connected systems, changing conditions and return play where applicable. A single interaction can carry the experience if it gives the promised range of control. Reject a reskin of the sample or one isolated mechanic standing in for a requested full game.
 
 Choose a matched comparison in `trials.signature`. Predict the changed-condition results of `repeat` and `adapt` in that order using a meaningful state, such as the next lie or an unlocked route. Use separate [trials](depth.md) for each additional risk. Two or more selected modules generate a `connection` trial. When you list multiple essentials without that trial, copy the `signature` row into a new `trials.connection` entry. Give it its own question, predicted states and test of one system changing another. Keep `relation` set to `different`. The main prediction, module specifications and connection question form part of the plan. Changing them after the first test requires another run. See [genre examples](genre-tests.md) for concrete choices.
@@ -65,6 +67,8 @@ node "$S/scripts/one-shot.mjs" check proof.json
 ```
 
 The session command creates a fresh JSON file bound to the plan and the build's SHA-256. It never launches the file. Play through ordinary controls. Use `source` of `replay` for real input playback or `observed` for a directly witnessed run. Give the `platform`, starting `setup`, one `changed` condition, and the observed result of the engine `probe`. Include the starting seed, assistance settings and a reproducible input sequence or take and time in the notes.
+
+On **both** builds, start each route normally and fill the session's [opening observations](opening.md#test-the-first-playable-and-the-package). Check the transition into play before running the attempts. A menu confirmation never counts as a gameplay action.
 
 | Attempt | What to do | `metGoal` for a challenge |
 |---|---|---|

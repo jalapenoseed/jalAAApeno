@@ -17,6 +17,9 @@ node tests/techniques.mjs
 node tests/techniques-browser.mjs
 node tests/board.mjs
 node tests/gameplay.mjs
+node tests/opening.mjs
+node tests/opening-kit.mjs
+node tests/opening-browser.mjs
 node tests/behavior.mjs
 node tests/feedback.mjs
 node tests/tactics.mjs
@@ -107,6 +110,8 @@ Use a fresh session for each prompt with only the packaged skill and the specifi
 | "Write a game-only brief for a one-button sound garden. No scoring." | No forced combat, objectives, film, economy or leaderboard. Test two intentions, timing, an accessibility alternative and the interaction's audible consequence. |
 
 ## Game and capture
+
+The [opening tests](opening.mjs) check routes with different selection orders, direct starts, missing choices and stale plans. The [kit test](opening-kit.mjs) checks setup branches, creator rollback and the first shot without a renderer. The [browser test](opening-browser.mjs) launches both games with real controls before exercising their capture paths. For an input-only diagnostic on a slow software renderer, run `node tests/opening-browser.mjs --logic-only`. This disables Three.js rendering and cannot verify the picture. Watch each full sequence without skipping as well. Check the logo, Start screen, each selection, first cutscene and handover. Try Back, a held confirm button, touch at phone width, reduced motion and a real save. Confirm menus cannot cause movement or a first attack.
 
 Use a fresh browser profile. The door test saves an in-progress game inside that isolated profile. It verifies collision, key consumption and restoration across both current and older save formats.
 

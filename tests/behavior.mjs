@@ -57,6 +57,13 @@ Object.assign(toy.gameplay,{
   study:{technique:'custom',term:'Echo spacing',requirement:'echo',reference:'Acoustic tap study.',
     feature:'Isolated reflections.',parameter:'Delay length.',feedback:'One tap follows another.',
     comparison:'Compare spacing on the same wall.'},
+  opening:{
+    splash:'An isolated pair of knocks.',toTitle:'Their return fades beneath the title.',
+    title:'The spoken title invites a tap to begin.',
+    routes:[{id:'new-game',selections:[],toCutscene:'Start leaves a single ringing knock.',
+      cutscene:'A step crosses a room and comes back as a distant footfall.',
+      toGameplay:'The last echo dies and a chime signals control.',firstAction:'Tap to place a new sound.'}]
+  },
   behavior:{
     requirement:'echo',
     reinforcing:{state:'Audible reflections.',effect:'Each return invites a matching tap.',

@@ -24,6 +24,16 @@ export function planGame(data) {
     carry:'The destination pier determines whether to retry or unload.',
     rejectIf:'A slow crossing always clears the gate.',
     deliveryReason:data.delivery === 'both' ? 'Default paired films.' : 'Requested game-only fixture.',
+    opening:{
+      splash:'The terminal prints a three-wave mark.',
+      toTitle:'The waves settle into an underline.',
+      title:'Last Ferry Home waits for a departure request.',
+      routes:[{id:'new-game',selections:[{id:'tide',enter:'Open the sailing timetable.',choice:'Select ebb or flood.'}],
+        toCutscene:'The timetable gives way to a dispatch.',
+        cutscene:'The gatekeeper warns of the incoming tide as the last ferry loads.',
+        toGameplay:'The gate lamp replaces the dispatch.',
+        firstAction:'Choose speed while the gate is open.'}]
+    },
     behavior:{
       requirement:'tide',
       reinforcing:{
@@ -111,6 +121,10 @@ console.log(crossing(process.argv[2], process.argv[3] || 'idle', Number(process.
     for (let i=0;i<4;i++) orders.push(crossing('Ebb','slow',orders.at(-1)).order)
     assert.deepEqual(orders,[1,2,4,2,4])
     Object.assign(run, {
+      opening:[{id:'new-game',sequence:['splash','title','tide','cutscene','gameplay'],
+        transitions:'The waves framed the title. The timetable closed before the dispatch and the gate lamp.',
+        control:'The first speed command moved the ferry from pier A.',
+        choices:'Flood gave the ferry one tick at departure.'}],
       behavior:{
         reinforcing:'Deliveries at ebb grew the order from one to two and then four.',
         balancing:'The four-crate load missed the gate and reduced the order to two.',

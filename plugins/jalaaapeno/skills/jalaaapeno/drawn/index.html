@@ -10,7 +10,19 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="boot">Loading</div>
+<div id="boot" role="status">
+  <svg viewBox="0 0 220 200" aria-hidden="true">
+    <circle cx="110" cy="100" r="78" fill="#f7c81e"/>
+    <g stroke="#16121f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#e23b2a" d="M142 52C93 22 73 120 31 128Q14 131 30 141C79 175 188 133 163 72Z"/>
+      <path d="M47 140Q109 143 141 89Q110 155 47 140" fill="#93223a" stroke="none"/>
+      <path d="M81 109Q98 91 106 76" stroke="#fffaf0" stroke-width="8"/>
+      <path fill="#61bb70" d="M139 49Q149 25 177 24L181 36Q162 32 155 56Q183 62 174 100L154 81L142 96L136 73L110 58Q119 44 139 49Z"/>
+    </g>
+    <path d="M34 48L61 67M21 80L49 86M64 23L76 49M177 135L201 143M164 153L179 174" stroke="#fffaf0" stroke-width="6"/>
+  </svg>
+  <strong></strong>
+</div>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
